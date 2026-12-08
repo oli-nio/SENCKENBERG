@@ -90,6 +90,9 @@ body[data-mode=hybrid] .console .panel{flex:none;aspect-ratio:9/16;min-height:37
 .table-guide ol{margin:0;padding-left:1.2em;font-size:.86rem;line-height:1.35}
 .table-guide li{padding-left:.15em}.table-guide li+li{margin-top:5px}.table-guide li::marker{color:#7b4425;font-weight:700}
 body[data-mode=analog] .monitor-guide,body:not([data-mode=analog]) .paper-guide{display:none}
+#context{font-size:.86rem;color:var(--soft);margin:0 0 9px}#context summary{cursor:pointer}#context p{margin:5px 0;font-size:inherit}
+#box[data-outcome]{border-left:3px solid var(--rust);padding:7px 0 4px 10px}
+@media(min-width:651px) and (max-width:1120px){body[data-mode=hybrid] .console .panel{min-height:505px}}
 </style></head><body><main>
 <header class="controls"><div class="station-name"><small>Steppenwächter</small><h1>Weideroute</h1></div>
 <div class="mode-picker" role="group" aria-label="Ausführung des Tisches"><button id="hybridMode" type="button" aria-pressed="true">Monitor + Schnur</button><button id="paperMode" type="button" aria-pressed="false">100 % analog</button></div></header>
@@ -122,14 +125,15 @@ body[data-mode=analog] .monitor-guide,body:not([data-mode=analog]) .paper-guide{
 <aside class="console" aria-label="Bedienfeld des Tisches">
 <section class="panel" id="display" aria-label="Hochkantmonitor"><div class="screen"><div class="monitor-copy"><div class="bar"><span class="step" id="step"></span><span class="turn" id="turn"></span></div>
 <h2 id="title"></h2><p id="body"></p><div class="infobox" id="box"><strong id="boxhead"></strong><span id="boxtext"></span></div>
+<details id="context" hidden><summary>Orte abwägen</summary><p id="contextText"></p></details>
 <div class="message" role="status" aria-live="polite" id="message"></div>
 <div class="infobox" id="firstChoice" hidden><strong>Erster Weg · auf der Karte gestrichelt</strong><span id="firstPath"></span><p id="firstOutcome" style="margin:6px 0 0"></p></div>
-<div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="action" class="primary"></button><button type="button" id="back" class="secondary" hidden></button><button type="button" id="returnFirst" class="secondary" hidden>Vergleich beenden</button></div>
+<div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="returnFirst" class="secondary" hidden>Vergleich beenden</button></div>
 <details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Der erste Weg bleibt zum Vergleich gespeichert. Legt den zweiten Weg mit den Stiften.</p><div class="actions"><button class="secondary" id="same" type="button">Dasselbe Ereignis</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details><div class="actions" id="eventControl"><button type="button" id="nextEvent" class="primary">Neues Ereignis</button></div></div></section>
 <div id="paperTray" class="tray" hidden><div id="register" hidden><span class="deck-label">Befestigter Kartenfächer</span><div class="leaf-nav"><button type="button" id="prevLeaf">Zurückblättern</button><button type="button" id="nextLeaf">Weiterblättern</button></div></div></div>
 <section class="table-guide" aria-labelledby="guide-title"><h2 id="guide-title">So spielt ihr</h2>
-<ol class="monitor-guide"><li>Tippt auf „Neues Ereignis“.</li><li>Lasst die Route liegen oder versetzt bis zu zwei Stifte.</li><li>Tippt auf „Folgen ansehen“ oder startet gleich das nächste Ereignis.</li></ol>
-<ol class="paper-guide"><li>Lest das offene Blatt oder blättert weiter.</li><li>Lasst die Route liegen oder versetzt bis zu zwei Stifte.</li><li>Lest auf demselben Blatt die Folge für euren gewählten Ort.</li></ol></section>
+<ol class="monitor-guide"><li>Tippt auf „Neues Ereignis“. Die Route bleibt liegen. Jetzt gelten die Bedingungen dieses Ereignisses.</li><li>Beobachtet die Folge für euren Weg. Probiert, was sich mit einem oder zwei Stiften ändern lässt.</li><li>Wenn alle Stifte wieder sitzen, zeigt der Monitor die Folge für die Herde.</li></ol>
+<ol class="paper-guide"><li>Lest das offene Blatt. Für jedes Blatt gelten eigene Bedingungen.</li><li>Lasst die Route liegen oder probiert einen Umweg mit einem oder zwei Stiften.</li><li>Lest auf demselben Blatt die Folge für euren gewählten Ort.</li></ol></section>
 </aside></div>
 <footer><span>Spielprototyp · Erfundene Spielfälle</span></footer>
 </main><script>
@@ -156,7 +160,7 @@ const cards={
  G:{name:'Nasser Boden in der Senke',text:'Nach dem Regen stehen Teile der Senke unter Wasser. Wo lasst ihr die Herde grasen?',detail:'In der Senke gibt es hohe Grasbüschel, die Tiere müssen zwischen nassen Stellen laufen. In der Ebene ist es trocken, das Gras steht dort lichter.',out:{G:'Die Tiere finden zwischen den nassen Stellen reichlich Gras. Ihr müsst sie durch die Senke langsamer führen.',C:'In der Ebene kann die Herde auf trockenem Boden weiden. Für das lichter stehende Gras müssen die Tiere weiter auseinanderlaufen.'},variant:{question:'Was, wenn das Wasser versickert?',detail:'Der Boden in der Senke trägt wieder. Das Gras ist dort weiterhin dicht, in der Ebene steht es lichter.',out:{G:'Die Herde erreicht die dichten Grasbüschel jetzt auf tragfähigem Boden.'}}},
  D:{name:'Wind zur Nacht',text:'Für den Abend ist kräftiger Wind angekündigt. Wo soll die Herde die Nacht verbringen?',detail:'Auf dem offenen Lagerplatz hat die Herde viel Platz, ist aber dem Wind ausgesetzt. Am Hangfuß bietet das Gelände Windschutz. Die ebene Liegefläche ist dort kleiner.',out:{D:'Auf dem offenen Platz kann sich die Herde verteilen. In dieser Nacht ist sie dem Wind ausgesetzt.',I:'Am Hangfuß liegt die Herde windgeschützt. Auf der kleineren Liegefläche rücken die Tiere zusammen.'},variant:{question:'Was, wenn die Nacht windstill wird?',detail:'Die Vorhersage ändert sich. Für heute Nacht ist es windstill. Der offene Platz ist weiterhin größer als die ebene Liegefläche am Hangfuß.',out:{D:'Bei Windstille kann sich die Herde über den großen offenen Platz verteilen.',I:'Am Hangfuß rückt die Herde auf der kleinen Liegefläche zusammen. Der Wind spielt heute Nacht keine Rolle.'}}},
  I:{name:'Ein zweites Nachtlager',text:'Ein benachbarter Haushalt ist mit seinen Tieren schon am Hangfuß angekommen. Wo schlagt ihr euer Lager auf?',detail:'Der Haushalt bietet an, den windgeschützten Platz zu teilen. Auf dem offenen Platz hat eure Herde mehr Raum, ist aber dem Nachtwind ausgesetzt.',out:{I:'Ihr teilt nach Absprache den Windschutz am Hangfuß. Die Herden haben dort weniger Platz.',D:'Auf dem offenen Lagerplatz hat eure Herde Raum für sich. Sie verbringt die Nacht im Wind.'},variant:{question:'Was, wenn die Nachbarn weiterziehen?',detail:'Der geschützte Hangfuß steht eurer Herde heute allein zur Verfügung. Der offene Platz bietet weiterhin mehr Raum, dort weht der Nachtwind.',out:{I:'Die Herde nutzt den geschützten Platz heute allein.'}}},
- B:{name:'Der Brunnen fällt aus',text:'Heute lässt sich am Brunnen kein Wasser schöpfen. Wo kann die Herde trinken?',detail:'An der gemeinsamen Tränke könnt ihr nach einem anderen Haushalt Wasser holen. Die Quelle am Südrand ist sofort frei. Prüft, wie weit eure Schnur reicht.',blocked:'B',out:{B:'Am Brunnen bekommt die Herde heute kein Wasser. Versetzt den Wasserstift zur gemeinsamen Tränke oder zur Quelle am Südrand.',E:'Nach Absprache wartet ihr an der Tränke, bis die andere Herde fertig ist. Dann können eure Tiere trinken.',F:'An der Quelle am Südrand kann die Herde gleich trinken.'},variant:{question:'Was, wenn die Tränke schon frei ist?',detail:'Der Brunnen ist weiter ausgefallen. Nach der Absprache könnt ihr die gemeinsame Tränke sofort nutzen. An der Quelle ist Wasser wie zuvor verfügbar.',out:{E:'Dank der Absprache kann eure Herde an der gemeinsamen Tränke sofort trinken.'}}},
+ B:{name:'Der Brunnen fällt aus',text:'Heute lässt sich am Brunnen kein Wasser schöpfen. Wo kann die Herde trinken?',detail:'An der gemeinsamen Tränke könnt ihr nach einem anderen Haushalt Wasser holen. Die Quelle am Südrand ist sofort frei. Prüft, wie weit eure Schnur reicht.',blocked:'B',out:{B:'Am Brunnen bekommt die Herde heute kein Wasser. An der gemeinsamen Tränke oder an der Quelle am Südrand kann sie trinken.',E:'Nach Absprache wartet ihr an der Tränke, bis die andere Herde fertig ist. Dann können eure Tiere trinken.',F:'An der Quelle am Südrand kann die Herde gleich trinken.'},variant:{question:'Was, wenn die Tränke schon frei ist?',detail:'Der Brunnen ist weiter ausgefallen. Nach der Absprache könnt ihr die gemeinsame Tränke sofort nutzen. An der Quelle ist Wasser wie zuvor verfügbar.',out:{E:'Dank der Absprache kann eure Herde an der gemeinsamen Tränke sofort trinken.'}}},
  E:{name:'Zwei Herden an der Tränke',text:'An der gemeinsamen Tränke ist heute schon eine andere Herde. Wo wollt ihr Wasser holen?',detail:'Nach Absprache könnt ihr hier warten. Am Brunnen müsst ihr das Wasser selbst schöpfen. An der Quelle am Südrand können die Tiere direkt trinken.',out:{E:'Ihr teilt euch die Tränke zeitlich mit dem anderen Haushalt. Eure Tiere kommen nach dessen Herde an die Reihe.',B:'Am Brunnen bestimmt ihr den Zeitpunkt selbst. Ihr müsst das Wasser für die Tiere schöpfen.',F:'An der Quelle kann die Herde gleich trinken. Ihre Lage am Südrand bestimmt euren weiteren Weg.'},variant:{question:'Was, wenn ihr zuerst dran seid?',detail:'Der andere Haushalt bietet euch den ersten Platz an. Brunnen und Quelle bleiben zugänglich.',out:{E:'Nach der Absprache trinken eure Tiere zuerst, dann überlasst ihr die Tränke dem anderen Haushalt.'}}},
  F:{name:'Die Quelle fließt schwach',text:'An der Quelle am Südrand sammelt sich das Wasser heute nur langsam. Welchen Wasserhalt wählt ihr?',detail:'An der Quelle brauchen die Tiere länger zum Trinken. Am Brunnen könnt ihr schöpfen. Der benachbarte Haushalt bietet euch an, seine Tränke am Nachmittag mitzunutzen.',out:{F:'Eure Herde bleibt an der Quelle. Bis alle getrunken haben, vergeht heute mehr Zeit.',B:'Ihr schöpft am Brunnen Wasser für eure Tiere und bestimmt den Zeitpunkt selbst.',E:'Ihr könnt die Tränke des benachbarten Haushalts nutzen. Dafür richtet ihr euren Weg auf den vereinbarten Nachmittag aus.'},variant:{question:'Was, wenn ihr die Uhrzeit frei wählen könnt?',detail:'Der benachbarte Haushalt kann euch die Tränke jederzeit überlassen. Die Quelle fließt weiterhin schwach. Am Brunnen könnt ihr schöpfen.',out:{E:'Der Haushalt überlässt euch die Tränke zu einer Zeit, die zu eurem Weg passt.'}}}
 };
@@ -176,7 +180,10 @@ function firstVisit(route=defaultRoute,round=1){return {route:[...route],before:
 function restore(){
  try{
   const v=JSON.parse(localStorage.getItem(storageKey));
-  if(v&&validRoute(v.route)&&validRoute(v.before)&&Number.isSafeInteger(v.round)&&v.round>0&&['ready','play','result'].includes(v.phase)&&(v.mode==='analog'||v.route.filter((k,i)=>k!==v.before[i]).length<=2)&&(v.phase==='ready'||v.card===v.before[stageOrder[(v.round-1)%stageOrder.length]]))return v;
+  if(v&&validRoute(v.route)&&validRoute(v.before)&&Number.isSafeInteger(v.round)&&v.round>0&&['ready','play','result'].includes(v.phase)&&(v.phase==='ready'||v.card===v.before[stageOrder[(v.round-1)%stageOrder.length]])){
+   if(v.phase==='result')v.phase='play';
+   return v;
+  }
   const old=JSON.parse(localStorage.getItem('formikat.weideroute.tisch.1'));
   if(old&&Array.isArray(old.route)&&old.route.length===4&&Number.isSafeInteger(old.round)&&old.round>0){
    let options=[[]];
@@ -201,7 +208,7 @@ function startTurn(number){
  const lying=state.route.slice();
  reference=null;comparison=null;
  Object.assign(table,{before:lying,round:number,phase:'play',card:lying[stageOrder[(number-1)%stageOrder.length]]});
- notice='';selected=null;suggestion=null;$('extra').open=false;
+ notice='';selected=null;suggestion=null;$('extra').open=false;$('context').open=false;
 }
 function nextRound(){return table.round+(table.phase==='ready'?0:1)}
 function turnLeaf(step){
@@ -216,7 +223,11 @@ function save(){
 }
 
 function svg(tag,attrs={},content=''){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(content)e.textContent=content;return e}
-function changed(route=state.route){return route.reduce((n,k,i)=>n+Number(k!==state.before[i]),0)}
+function reachableFrom(route,stageIndex){
+ return stages[stageIndex].sites.filter(site=>{
+  const probe=route.slice();probe[stageIndex]=site;return fits(probe);
+ });
+}
 function selectPlace(k){
  if(k==='S')return;
  const i=state.route.indexOf(k);
@@ -228,18 +239,26 @@ function move(i,k){
  if(!Object.hasOwn(places,k)||k==='S'||state.route.includes(k))return;
  if(!stages[i].sites.includes(k)){notice='Stift '+(i+1)+' steht für '+stages[i].name+'. Passend sind '+stages[i].sites.map(id=>places[id].n).join(' oder ')+'.';draw();return}
  const proposed=state.route.slice();proposed[i]=k;
- if(mode==='hybrid'&&state.phase!=='ready'&&changed(proposed)>2){notice='Zwei Halte sind schon verändert. Du kannst einen dieser beiden Stifte noch einmal umsetzen.';draw();return}
  if(!fits(proposed)){
   if(mode==='analog'){notice='Die Schnur ist gespannt. Für diesen Umweg müsst ihr an einem anderen Halt Weg einsparen.';draw();return}
   const excess=Math.ceil((cordLength(proposed)/cordLimit-1)*100);
   const helpers=stages.filter((stage,j)=>j!==i&&stage.sites.some(site=>{
    const intermediate=state.route.slice();intermediate[j]=site;
    const destination=proposed.slice();destination[j]=site;
-   return fits(intermediate)&&fits(destination)&&changed(intermediate)<=2&&changed(destination)<=2;
+   return fits(intermediate)&&fits(destination);
   }));
   notice='Für diesen Umweg reicht die Schnur nicht. Es fehlen '+excess+' % der Schnurlänge. '+(helpers.length?'Ihr könnt zuerst den Stift „'+helpers[0].name+'“ umsetzen und so den Weg verkürzen.':'Probiert einen kürzeren Weg oder steckt einen Stift an seinen vorherigen Ort.');draw();return;
  }
- state.route=proposed;if(state.phase==='ready')state.before=proposed.slice();selected=null;suggestion=null;notice='Halt '+(i+1)+' liegt jetzt bei „'+places[k].n+'“.';
+ notice='';
+ if(mode==='hybrid'&&state.phase==='play'){
+  const eventStage=stages.findIndex(stage=>stage.sites.includes(state.card));
+  if(i!==eventStage){
+   const oldSites=reachableFrom(state.route,eventStage);
+   const gained=reachableFrom(proposed,eventStage).filter(site=>!oldSites.includes(site));
+   if(gained.length)notice='Jetzt mit der Schnur erreichbar: '+gained.map(site=>places[site].n).join(' und ')+'.';
+  }
+ }
+ state.route=proposed;if(state.phase==='ready')state.before=proposed.slice();selected=null;suggestion=null;
  save();draw();
 }
 function initMap(){
@@ -289,7 +308,7 @@ function renderMap(){
  $('cordValue').textContent=percent+' %';$('cordMeter').value=percent;
  const pos=k=>[places[k].x*w,places[k].y*h];
  paintCord(['S',...state.route].map(pos));
- const reveal=comparison&&state.phase==='result';
+ const reveal=mode==='hybrid'&&comparison;
  $('earlier').setAttribute('d',reveal?['S',...reference].map((k,i)=>(i?'L':'M')+pos(k).join(' ')).join(' '):'');
  for(const [k,n] of nodes){
   const i=state.route.indexOf(k),pin=i>=0,mark=mode==='hybrid'&&state.phase!=='ready'&&k===state.card;
@@ -309,65 +328,48 @@ function renderMap(){
  }
 }
 
-function assess(route=state.route,site=state.card,varied=comparison==='variant'){
- const card=cards[site],index=stages.findIndex(s=>s.sites.includes(site)),choice=route[index];
- return {ok:card.blocked!==choice,text:(varied?card.variant.out[choice]:null)||card.out[choice]};
+function outcome(route,site,varied=false){
+ const card=cards[site],index=stages.findIndex(stage=>stage.sites.includes(site)),choice=route[index];
+ return (varied&&card.variant.out[choice])||card.out[choice];
 }
-
 function draw(){
- $('box').hidden=false;
- const ready=state.phase==='ready',play=state.phase==='play',evt=cards[state.card];
- $('turn').textContent='Besuch '+state.round;$('step').textContent=ready?'Übernommener Weg':play?'Ereignis':'Eure Entscheidung';
- $('title').textContent=ready?'Übernehmt die Route':play?evt.name:changed()?'Ihr habt umgeplant.':'Die Route bleibt.';
- $('body').textContent=ready?'Die Schnur zeigt den geplanten Weg. Tippt auf „Neues Ereignis“. Was verändert sich für eure Herde?':play?evt.text:assess().text;
- $('boxhead').textContent=ready?'Die vier Halte':play?'Was ihr vor der Wahl wisst':'So liegt die Schnur jetzt';
- $('boxtext').textContent=play?evt.detail:state.route.map(k=>places[k].n).join(' · ');
- $('hint').textContent=ready?'Die Schnur liegt schon. Startet am Monitor ein Ereignis.':!play?'Diese vier Halte übernimmt die nächste Person.':selected===null?'Tippe einen nummerierten Stift an oder ziehe ihn auf einen freien Ort.':'Halt '+(selected+1)+' gewählt. Tippe auf den neuen Ort.';
- $('message').textContent=notice;
- $('action').textContent=play?'Folgen ansehen':'';
- $('back').hidden=state.phase!=='result';$('back').textContent='Ereignis lesen';
- renderMap();
- $('extra').hidden=state.phase!=='result'||!!comparison;
- $('returnFirst').hidden=!comparison;
- $('firstChoice').hidden=!(comparison&&state.phase==='result');
- if(play&&selected===null)$('hint').textContent='Stift antippen und versetzen. Einen freien Ort könnt ihr vorher als Vorschlag markieren.';
- if(play&&selected!==null)$('hint').textContent='Stift '+(selected+1)+' · '+stages[selected].name+'. Wähle '+stages[selected].sites.filter(k=>k!==state.route[selected]).map(k=>places[k].n).join(' oder ')+'.';
- if(comparison){
-  $('step').textContent=comparison==='variant'?'Vergleich · geänderte Lage':'Vergleich · gleiche Lage';
-  if(play&&comparison==='variant'){
-   $('title').textContent=evt.variant.question;
-   $('body').textContent=evt.variant.detail;
-   $('boxhead').textContent='Eure Frage';$('boxtext').textContent='Was ändert sich dadurch an eurer Wahl?';
-  }
-  if(state.phase==='result'){
-   $('firstPath').textContent=reference.map(k=>places[k].n).join(' · ');
-   $('firstOutcome').textContent=assess(reference,state.card,false).text;
-   $('boxhead').textContent='Zweiter Weg · orange Schnur';
-   $('title').textContent=state.route.every((k,i)=>k===reference[i])?'Beide Wege stimmen überein.':'So unterscheiden sich eure Wege.';
-   $('hint').textContent='Gestrichelt ist der erste Weg. Die orange Schnur führt zum nächsten Ereignis.';
-  }
- }
- renderDevices();
- const face=[mode,state.phase,state.card,state.paperCard,comparison].join('/');
- if(face!==lastFace){$('display').querySelector('.monitor-copy').scrollTop=0;lastFace=face}
-}
-function renderDevices(){
- const analog=mode==='analog',ready=state.phase==='ready',play=state.phase==='play';
+ const analog=mode==='analog',active=state.phase==='play',event=cards[state.card],variant=comparison==='variant';
  document.body.dataset.mode=mode;
  $('hybridMode').setAttribute('aria-pressed',String(!analog));$('paperMode').setAttribute('aria-pressed',String(analog));
  $('display').setAttribute('aria-label',analog?'Offenes Blatt im befestigten Kartenfächer':'Hochkantmonitor');
- $('paperTray').hidden=!analog;$('register').hidden=!analog;
- $('eventControl').hidden=analog;$('nextEvent').className=play?'secondary':'primary';
- $('action').hidden=!play||analog;$('paperOutcomes').hidden=true;
- if(!analog){
+ $('paperTray').hidden=!analog;$('register').hidden=!analog;$('eventControl').hidden=analog;
+ $('nextEvent').disabled=Boolean(drag?.moved);
+ $('context').hidden=analog||!active||variant;$('extra').hidden=analog||!active||!!comparison;
+ $('returnFirst').hidden=analog||!comparison;$('firstChoice').hidden=analog||!comparison;
+ $('paperOutcomes').hidden=!analog;
+ $('box').toggleAttribute('data-outcome',active&&!analog);
+ $('boxtext').setAttribute('aria-live',analog?'off':'polite');
+ $('hint').textContent=selected!==null?'Stift '+(selected+1)+' · '+stages[selected].name+'. Wählt '+stages[selected].sites.filter(k=>k!==state.route[selected]).map(k=>places[k].n).join(' oder ')+'.':active?'Stift antippen und versetzen. Einen freien Ort könnt ihr vorher als Vorschlag markieren.':'Die Schnur liegt schon. Startet am Monitor ein Ereignis.';
+ $('message').textContent=notice;
+ if(analog)renderPaper();
+ else{
   $('turn').textContent='Zug '+state.round;
-  if(state.phase==='result'&&!comparison)$('hint').textContent='Legt die Schnur um, um die Folgen eines anderen Weges zu sehen.';
-  return;
+  $('step').textContent=comparison?(variant?'Vergleich · geänderte Lage':'Vergleich · gleiche Lage'):active?'Ereignis':'Übernommener Weg';
+  $('title').textContent=active?(variant?event.variant.question:event.name):'Übernehmt die Route';
+  $('body').textContent=active?(variant?event.variant.detail:event.text):'Die vier Stifte zeigen den Weg vom Morgenlager bis zur Nacht. Tippt auf „Neues Ereignis“.';
+  $('boxhead').textContent=active?'Folge eures Wegs':'Euer Weg';
+  const text=active?(drag?.moved?'Setzt den Stift ein, um die Folge zu sehen.':outcome(state.route,state.card,variant)):state.route.map(k=>places[k].n).join(' · ');
+  if($('boxtext').textContent!==text)$('boxtext').textContent=text;
+  if(active)$('contextText').textContent=event.detail;
+  if(comparison){
+   $('firstPath').textContent=reference.map(k=>places[k].n).join(' · ');
+   $('firstOutcome').textContent=outcome(reference,state.card);
+   if(selected===null)$('hint').textContent='Gestrichelt ist der erste Weg. Die orange Schnur zeigt eure aktuelle Route.';
+  }
  }
+ renderMap();
+ const face=[mode,state.round,state.phase,state.card,state.paperCard,comparison].join('/');
+ if(face!==lastFace){$('display').querySelector('.monitor-copy').scrollTop=0;lastFace=face}
+}
+function renderPaper(){
  const site=table.paperCard,card=cards[site],stage=stages.find(group=>group.sites.includes(site));
  $('turn').textContent='Blatt '+(leaves.indexOf(site)+1)+' / '+leaves.length;
  $('step').textContent=stage.name;$('title').textContent=card.name;$('body').textContent=card.text;
- $('extra').hidden=true;$('back').hidden=true;$('returnFirst').hidden=true;$('firstChoice').hidden=true;
  $('box').hidden=false;$('boxhead').textContent='Was vor Ort zählt';$('boxtext').textContent=card.detail;
  $('paperOutcomes').hidden=false;$('paperOutcomes').replaceChildren();
  const heading=document.createElement('h3');heading.textContent='Welche Folge hat euer Weg?';$('paperOutcomes').append(heading);
@@ -393,26 +395,14 @@ $('hybridMode').onclick=()=>switchMode('hybrid');$('paperMode').onclick=()=>swit
 $('nextEvent').onclick=()=>{if(mode!=='hybrid')return;startTurn(nextRound());save();draw();$('display').focus({preventScroll:true})};
 $('prevLeaf').onclick=()=>turnLeaf(-1);$('nextLeaf').onclick=()=>turnLeaf(1);
 $('display').tabIndex=-1;
-function beginComparison(mode){
- if(table.phase!=='result'||comparison)return;
- comparison=mode;reference=state.route.slice();state.phase='play';save();
- selected=null;suggestion=null;notice='';$('extra').open=false;draw();$('action').focus({preventScroll:true});
+function beginComparison(kind){
+ if(mode!=='hybrid'||table.phase!=='play'||comparison)return;
+ comparison=kind;reference=state.route.slice();save();
+ selected=null;suggestion=null;notice='';$('extra').open=false;$('context').open=false;draw();$('display').focus({preventScroll:true});
 }
 $('same').addEventListener('click',()=>beginComparison('same'));
 $('vary').addEventListener('click',()=>beginComparison('variant'));
 $('returnFirst').addEventListener('click',()=>{comparison=null;reference=null;selected=null;suggestion=null;notice='';save();draw();$('display').focus({preventScroll:true})});
-$('action').addEventListener('click',()=>{
- if(mode!=='hybrid'||state.phase!=='play')return;
- notice='';selected=null;suggestion=null;
- const result=assess();
- if(result.ok)state.phase='result';else notice=result.text;
- save();draw();
-});
-$('back').addEventListener('click',()=>{
- if(mode!=='hybrid'||state.phase!=='result')return;
- state.phase='play';
- selected=null;suggestion=null;notice='';save();draw();
-});
 // Older paper sessions can be left on either face or at the card register.
 if(mode==='analog'){
  if(!leaves.includes(table.paperCard))table.paperCard=leaves.includes(table.card)?table.card:leaves[0];
