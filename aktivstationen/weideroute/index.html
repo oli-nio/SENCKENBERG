@@ -80,6 +80,16 @@ body[data-mode=analog] .panel{border-top:5px solid #856d52;box-shadow:1px 2px #d
 body[data-mode=analog] .bar{padding-top:5px}
 
 body[data-mode=hybrid] .console .panel{flex:none;aspect-ratio:9/16;min-height:370px}#eventControl{padding-top:8px}#nextEvent{min-height:44px}
+.board{container-type:inline-size}
+.boardhint{min-block-size:calc(2lh + 19px)}
+@container(max-width:460px){.boardhint{min-block-size:calc(3lh + 19px)}}
+.pairnote{position:relative;width:fit-content;max-width:100%}
+.pairnote p{position:absolute;z-index:2;inset-inline-start:8px;bottom:100%;width:min(36ch,calc(100cqw - 20px));padding:10px 13px;margin:0 0 5px;background:#f7f1e4;border:1px solid #a59880;border-radius:3px;box-shadow:0 2px 8px #3a2f2426}
+.table-guide{padding:12px 13px 10px;color:#3c3329;border-top:1px solid #ac9577}
+.table-guide h2{font:700 1rem/1.1 var(--head);text-transform:uppercase;margin:0 0 8px}
+.table-guide ol{margin:0;padding-left:1.2em;font-size:.86rem;line-height:1.35}
+.table-guide li{padding-left:.15em}.table-guide li+li{margin-top:5px}.table-guide li::marker{color:#7b4425;font-weight:700}
+body[data-mode=analog] .monitor-guide,body:not([data-mode=analog]) .paper-guide{display:none}
 </style></head><body><main>
 <header class="controls"><div class="station-name"><small>Steppenwächter</small><h1>Weideroute</h1></div>
 <div class="mode-picker" role="group" aria-label="Ausführung des Tisches"><button id="hybridMode" type="button" aria-pressed="true">Monitor + Schnur</button><button id="paperMode" type="button" aria-pressed="false">100 % analog</button></div></header>
@@ -108,7 +118,7 @@ body[data-mode=hybrid] .console .panel{flex:none;aspect-ratio:9/16;min-height:37
 <path id="earlier" class="history" aria-hidden="true"/><g id="cord" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path class="rope-shadow" transform="translate(0 2)"/><path class="rope"/><path class="rope-thread"/></g>
 <g id="pins"></g></svg></div>
 <div class="boardfoot"><div class="stages"><span><svg aria-hidden="true" viewBox="-9 -9 18 18"><use href="#hill" x="-9" y="-9" width="18" height="18"/></svg>1 Durchgang</span><span><svg aria-hidden="true" viewBox="-9 -9 18 18"><use href="#water" x="-9" y="-9" width="18" height="18"/></svg>2 Wasser</span><span><svg aria-hidden="true" viewBox="-9 -9 18 18"><use href="#grass" x="-9" y="-9" width="18" height="18"/></svg>3 Futter</span><span><svg aria-hidden="true" viewBox="-9 -9 18 18"><use href="#camp" x="-9" y="-9" width="18" height="18"/></svg>4 Nachtlager</span></div><div class="length"><label for="cordMeter">Schnur belegt</label><meter id="cordMeter" max="100" value="0"></meter><b id="cordValue"></b></div></div>
-<p class="boardhint" id="hint"></p><details id="team" class="pairnote" hidden><summary>Zu zweit spielen</summary><p>Eine Person liest die Nachricht vor. Die andere schaut auf die Karte und tippt einen passenden Ausweichort als Vorschlag an. Besprecht, was für den Weg spricht, und versetzt dann den Stift.</p></details></section>
+<p class="boardhint" id="hint"></p><details id="team" class="pairnote"><summary>Zu zweit spielen</summary><p>Eine Person liest das Ereignis vor, die andere schlägt einen Weg für die Herde vor. Besprecht, was für diesen Weg spricht. Dann versetzt ihr gemeinsam den Stift.</p></details></section>
 <aside class="console" aria-label="Bedienfeld des Tisches">
 <section class="panel" id="display" aria-label="Hochkantmonitor"><div class="screen"><div class="monitor-copy"><div class="bar"><span class="step" id="step"></span><span class="turn" id="turn"></span></div>
 <h2 id="title"></h2><p id="body"></p><div class="infobox" id="box"><strong id="boxhead"></strong><span id="boxtext"></span></div>
@@ -117,8 +127,11 @@ body[data-mode=hybrid] .console .panel{flex:none;aspect-ratio:9/16;min-height:37
 <div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="action" class="primary"></button><button type="button" id="back" class="secondary" hidden></button><button type="button" id="returnFirst" class="secondary" hidden>Zur ersten Entscheidung</button></div>
 <details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Probiert es vom selben Ausgangsweg aus noch einmal.</p><div class="actions"><button class="secondary" id="same" type="button">Gleiche Karte für Gruppe zwei</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details><div class="actions" id="eventControl"><button type="button" id="nextEvent" class="primary">Neues Ereignis</button></div></div></section>
 <div id="paperTray" class="tray" hidden><div id="register" hidden><span class="deck-label">Befestigter Kartenfächer</span><div class="leaf-nav"><button type="button" id="prevLeaf">Zurückblättern</button><button type="button" id="nextLeaf">Weiterblättern</button></div></div></div>
+<section class="table-guide" aria-labelledby="guide-title"><h2 id="guide-title">So spielt ihr</h2>
+<ol class="monitor-guide"><li>Tippt auf „Neues Ereignis“.</li><li>Lasst die Route liegen oder versetzt bis zu zwei Stifte.</li><li>Tippt auf „Folgen ansehen“ oder startet gleich das nächste Ereignis.</li></ol>
+<ol class="paper-guide"><li>Lest das offene Blatt oder blättert weiter.</li><li>Lasst die Route liegen oder versetzt bis zu zwei Stifte.</li><li>Lest auf demselben Blatt die Folge für euren gewählten Ort.</li></ol></section>
 </aside></div>
-<footer><details><summary>So spielt ihr</summary><p id="guide">Tippt auf „Neues Ereignis“. Der Monitor zeigt, was sich auf der liegenden Route verändert. Versetzt bis zu zwei Stifte und schaut euch die Folgen an.</p></details><span>Spielprototyp · Erfundene Spielfälle</span></footer>
+<footer><span>Spielprototyp · Erfundene Spielfälle</span></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -308,7 +321,6 @@ function draw(){
  $('action').textContent=play?'Folgen ansehen':'';
  $('back').hidden=ready||(play&&!changed());$('back').textContent=play?'Meine Änderungen zurücknehmen':'Entscheidung überdenken';
  renderMap();
- $('team').hidden=!play;
  $('extra').hidden=state.phase!=='result'||!!comparison;
  $('returnFirst').hidden=!comparison;
  $('firstChoice').hidden=!(comparison&&state.phase==='result');
@@ -326,8 +338,7 @@ function draw(){
    $('firstOutcome').textContent=assess(table.route,table.card,false).text;
    $('boxhead').textContent='Zweiter Weg · orange Schnur';
    $('title').textContent=state.route.every((k,i)=>k===table.route[i])?'Beide Wege stimmen überein.':'So unterscheiden sich eure Wege.';
-   $('hint').textContent='Durchgezogen seht ihr den zweiten Weg. Gestrichelt erscheinen abweichende Abschnitte der ersten Wahl.';
-   $('hint').textContent+=' Das nächste Ereignis übernimmt den durchgezogenen Weg.';
+   $('hint').textContent='Gestrichelt ist der erste Weg. Die orange Schnur führt zum nächsten Ereignis.';
   }
  }
  renderDevices();
@@ -344,7 +355,6 @@ function renderDevices(){
  $('action').hidden=!play||analog;$('paperOutcomes').hidden=true;
  if(!analog){
   $('turn').textContent='Zug '+state.round;
-  $('guide').textContent='Tippt auf „Neues Ereignis“. Der Monitor zeigt eine Veränderung an einem Ort eurer Route. Versetzt bis zu zwei Stifte oder behaltet den Weg bei. Über „Folgen ansehen“ könnt ihr eure Entscheidung nachlesen. Ein neues Ereignis beginnt jederzeit mit der Route, die gerade liegt.';
   if(state.phase==='result'&&!comparison)$('hint').textContent='Ihr könnt die Entscheidung überdenken oder am Monitor ein neues Ereignis starten.';
   return;
  }
@@ -358,7 +368,6 @@ function renderDevices(){
  for(const dest of stage.sites){
   const row=document.createElement('p'),name=document.createElement('strong');name.textContent=places[dest].n;row.append(name,document.createTextNode(card.out[dest]));$('paperOutcomes').append(row);
  }
- $('guide').textContent='Die neun Blätter sind am Tisch befestigt. Beginnt mit dem offenen Blatt oder blättert zu einem anderen Ereignis. Die Schnur zeigt eure Ausgangsroute. Wählt einen Weg und lest auf demselben Blatt den Absatz zu eurem gewählten Ort. Schnur und Fächer bleiben für die nächsten Gäste genau so liegen.';
  if(selected===null)$('hint').textContent='Nutzt die liegende Schnur und das offene Blatt. Für ein anderes Ereignis blättert im Fächer weiter.';
 }
 function switchMode(next){
@@ -403,5 +412,8 @@ if(mode==='analog'){
  if(!leaves.includes(table.paperCard))table.paperCard=leaves.includes(table.card)?table.card:leaves[0];
  table.phase='play';table.card=table.before[stageOrder[(table.round-1)%stageOrder.length]];
 }
+const teamHelp=$('team');
+document.addEventListener('click',event=>{if(teamHelp.open&&!teamHelp.contains(event.target))teamHelp.open=false});
+teamHelp.addEventListener('keydown',event=>{if(event.key==='Escape'&&teamHelp.open){teamHelp.open=false;teamHelp.querySelector('summary').focus()}});
 initMap();draw();window.addEventListener('resize',renderMap);
 </script></body></html>
