@@ -124,8 +124,8 @@ body[data-mode=analog] .monitor-guide,body:not([data-mode=analog]) .paper-guide{
 <h2 id="title"></h2><p id="body"></p><div class="infobox" id="box"><strong id="boxhead"></strong><span id="boxtext"></span></div>
 <div class="message" role="status" aria-live="polite" id="message"></div>
 <div class="infobox" id="firstChoice" hidden><strong>Erster Weg · auf der Karte gestrichelt</strong><span id="firstPath"></span><p id="firstOutcome" style="margin:6px 0 0"></p></div>
-<div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="action" class="primary"></button><button type="button" id="back" class="secondary" hidden></button><button type="button" id="returnFirst" class="secondary" hidden>Zur ersten Entscheidung</button></div>
-<details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Probiert es vom selben Ausgangsweg aus noch einmal.</p><div class="actions"><button class="secondary" id="same" type="button">Gleiche Karte für Gruppe zwei</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details><div class="actions" id="eventControl"><button type="button" id="nextEvent" class="primary">Neues Ereignis</button></div></div></section>
+<div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="action" class="primary"></button><button type="button" id="back" class="secondary" hidden></button><button type="button" id="returnFirst" class="secondary" hidden>Vergleich beenden</button></div>
+<details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Der erste Weg bleibt zum Vergleich gespeichert. Legt den zweiten Weg mit den Stiften.</p><div class="actions"><button class="secondary" id="same" type="button">Dasselbe Ereignis</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details><div class="actions" id="eventControl"><button type="button" id="nextEvent" class="primary">Neues Ereignis</button></div></div></section>
 <div id="paperTray" class="tray" hidden><div id="register" hidden><span class="deck-label">Befestigter Kartenfächer</span><div class="leaf-nav"><button type="button" id="prevLeaf">Zurückblättern</button><button type="button" id="nextLeaf">Weiterblättern</button></div></div></div>
 <section class="table-guide" aria-labelledby="guide-title"><h2 id="guide-title">So spielt ihr</h2>
 <ol class="monitor-guide"><li>Tippt auf „Neues Ereignis“.</li><li>Lasst die Route liegen oder versetzt bis zu zwei Stifte.</li><li>Tippt auf „Folgen ansehen“ oder startet gleich das nächste Ereignis.</li></ol>
@@ -188,7 +188,10 @@ function restore(){
  return firstVisit();
 }
 const table=restore();
-let state=table,comparison=null,suggestion=null,selected=null,notice='',drag=null,skipClick=false;
+const state=table;
+let reference=validRoute(table.reference)&&['same','variant'].includes(table.comparison)?table.reference:null;
+let comparison=reference?table.comparison:null;
+let suggestion=null,selected=null,notice='',drag=null,skipClick=false;
 let mode=table.mode==='analog'?'analog':'hybrid';
 delete table.drawn; // Discard a pending card from the former reader-based version.
 let lastFace='';
@@ -196,8 +199,8 @@ let lastFace='';
 const leaves=stageOrder.flatMap(i=>stages[i].sites);
 function startTurn(number){
  const lying=state.route.slice();
- state=table;comparison=null;
- Object.assign(table,{route:lying,before:lying.slice(),round:number,phase:'play',card:lying[stageOrder[(number-1)%stageOrder.length]]});
+ reference=null;comparison=null;
+ Object.assign(table,{before:lying,round:number,phase:'play',card:lying[stageOrder[(number-1)%stageOrder.length]]});
  notice='';selected=null;suggestion=null;$('extra').open=false;
 }
 function nextRound(){return table.round+(table.phase==='ready'?0:1)}
@@ -207,12 +210,15 @@ function turnLeaf(step){
  startTurn(nextRound());save();draw();
 }
 const nodes=new Map();
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(table))}catch{}}
+function save(){
+ table.comparison=comparison;table.reference=reference;
+ try{localStorage.setItem(storageKey,JSON.stringify(table))}catch{}
+}
 
 function svg(tag,attrs={},content=''){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(content)e.textContent=content;return e}
 function changed(route=state.route){return route.reduce((n,k,i)=>n+Number(k!==state.before[i]),0)}
 function selectPlace(k){
- if(state.phase!=='play'||k==='S')return;
+ if(k==='S')return;
  const i=state.route.indexOf(k);
  if(i>=0){selected=selected===i?null:i;notice='';draw();return}
  if(selected===null){suggestion=suggestion===k?null:k;notice=suggestion?'Vorschlag: '+places[k].n+'. Was spricht für diesen Halt? Die Schnur liegt noch wie zuvor.':'';draw();return}
@@ -222,7 +228,7 @@ function move(i,k){
  if(!Object.hasOwn(places,k)||k==='S'||state.route.includes(k))return;
  if(!stages[i].sites.includes(k)){notice='Stift '+(i+1)+' steht für '+stages[i].name+'. Passend sind '+stages[i].sites.map(id=>places[id].n).join(' oder ')+'.';draw();return}
  const proposed=state.route.slice();proposed[i]=k;
- if(mode==='hybrid'&&changed(proposed)>2){notice='Zwei Halte sind schon verändert. Du kannst einen dieser beiden Stifte noch einmal umsetzen.';draw();return}
+ if(mode==='hybrid'&&state.phase!=='ready'&&changed(proposed)>2){notice='Zwei Halte sind schon verändert. Du kannst einen dieser beiden Stifte noch einmal umsetzen.';draw();return}
  if(!fits(proposed)){
   if(mode==='analog'){notice='Die Schnur ist gespannt. Für diesen Umweg müsst ihr an einem anderen Halt Weg einsparen.';draw();return}
   const excess=Math.ceil((cordLength(proposed)/cordLimit-1)*100);
@@ -231,9 +237,9 @@ function move(i,k){
    const destination=proposed.slice();destination[j]=site;
    return fits(intermediate)&&fits(destination)&&changed(intermediate)<=2&&changed(destination)<=2;
   }));
-  notice='Für diesen Umweg reicht die Schnur nicht. Es fehlen '+excess+' % der Schnurlänge. '+(helpers.length?'Ihr könnt zuerst den Stift „'+helpers[0].name+'“ umsetzen und so den Weg verkürzen.':'Probiert eine andere Kombination oder nehmt eure Änderungen zurück.');draw();return;
+  notice='Für diesen Umweg reicht die Schnur nicht. Es fehlen '+excess+' % der Schnurlänge. '+(helpers.length?'Ihr könnt zuerst den Stift „'+helpers[0].name+'“ umsetzen und so den Weg verkürzen.':'Probiert einen kürzeren Weg oder steckt einen Stift an seinen vorherigen Ort.');draw();return;
  }
- state.route=proposed;selected=null;suggestion=null;notice='Halt '+(i+1)+' liegt jetzt bei „'+places[k].n+'“.';
+ state.route=proposed;if(state.phase==='ready')state.before=proposed.slice();selected=null;suggestion=null;notice='Halt '+(i+1)+' liegt jetzt bei „'+places[k].n+'“.';
  save();draw();
 }
 function initMap(){
@@ -247,7 +253,7 @@ function initMap(){
   g.addEventListener('click',()=>{if(!skipClick)selectPlace(k)});
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPlace(k)}});
   g.addEventListener('pointerdown',e=>{
-   const i=state.route.indexOf(k);if(state.phase!=='play'||i<0||e.button!==0)return;
+   const i=state.route.indexOf(k);if(i<0||e.button!==0)return;
    drag={id:e.pointerId,i,x:e.clientX,y:e.clientY,moved:false};
    g.setPointerCapture(e.pointerId);
   });
@@ -277,22 +283,22 @@ function paintCord(points){
  document.querySelectorAll('#cord path').forEach(p=>p.setAttribute('d',d));
 }
 function renderMap(){
- const mobile=$('map').clientWidth<480,w=boardWidth,h=boardHeight,play=state.phase==='play';
+ const mobile=$('map').clientWidth<480,w=boardWidth,h=boardHeight;
  $('map').setAttribute('viewBox','0 0 '+w+' '+h);
  const percent=Math.ceil(cordLength(state.route)/cordLimit*100);
  $('cordValue').textContent=percent+' %';$('cordMeter').value=percent;
  const pos=k=>[places[k].x*w,places[k].y*h];
  paintCord(['S',...state.route].map(pos));
  const reveal=comparison&&state.phase==='result';
- $('earlier').setAttribute('d',reveal?['S',...table.route].map((k,i)=>(i?'L':'M')+pos(k).join(' ')).join(' '):'');
+ $('earlier').setAttribute('d',reveal?['S',...reference].map((k,i)=>(i?'L':'M')+pos(k).join(' ')).join(' '):'');
  for(const [k,n] of nodes){
   const i=state.route.indexOf(k),pin=i>=0,mark=mode==='hybrid'&&state.phase!=='ready'&&k===state.card;
   n.g.setAttribute('transform','translate('+pos(k).join(' ')+')');
-  n.g.setAttribute('class',['node',play&&k!=='S'?'active':'',pin?'pinned':'',mark?'marked':'',pin&&i===selected?'sel':'',play&&suggestion===k?'suggested':'',mode==='hybrid'&&play&&selected!==null&&!pin&&stages[selected].sites.includes(k)?'available':'',mode==='hybrid'&&play&&selected!==null&&!pin&&!stages[selected].sites.includes(k)?'ineligible':''].join(' '));
+  n.g.setAttribute('class',['node',k!=='S'?'active':'',pin?'pinned':'',mark?'marked':'',pin&&i===selected?'sel':'',suggestion===k?'suggested':'',mode==='hybrid'&&selected!==null&&!pin&&stages[selected].sites.includes(k)?'available':'',mode==='hybrid'&&selected!==null&&!pin&&!stages[selected].sites.includes(k)?'ineligible':''].join(' '));
   n.socket.setAttribute('class',pin?'peg':'socket');n.socket.setAttribute('r',mobile?(pin?23:19):(pin?14:12));n.halo.setAttribute('r',mobile?28:20);n.beacon.setAttribute('r',mobile?33:24);n.g.firstElementChild.setAttribute('r',mobile?40:29);n.icon.setAttribute('transform',mobile?'scale(1.4)':'scale(1)');
   n.icon.style.display=pin||k==='S'?'none':'';
   if(k==='S'){n.socket.setAttribute('style','fill:#51472f;stroke:#f6e5c1');n.num.textContent='•'}
-  else{n.g.setAttribute('tabindex',play?'0':'-1');n.g.setAttribute('role',play?'button':'img');n.g.setAttribute('aria-label',places[k].n+(pin?', Halt '+(i+1):', frei')+(mark?', vom Ereignis betroffen':''));if(play)n.g.setAttribute('aria-pressed',String(pin&&selected===i));else n.g.removeAttribute('aria-pressed');n.num.textContent=pin?String(i+1):''}
+  else{n.g.setAttribute('tabindex','0');n.g.setAttribute('role','button');n.g.setAttribute('aria-label',places[k].n+(pin?', Halt '+(i+1):', frei')+(mark?', vom Ereignis betroffen':''));n.g.setAttribute('aria-pressed',String(pin&&selected===i));n.num.textContent=pin?String(i+1):''}
   n.num.setAttribute('font-size',mobile?25:14);
   const font=mobile?22:16;
   n.label.setAttribute('font-size',font);
@@ -319,7 +325,7 @@ function draw(){
  $('hint').textContent=ready?'Die Schnur liegt schon. Startet am Monitor ein Ereignis.':!play?'Diese vier Halte übernimmt die nächste Person.':selected===null?'Tippe einen nummerierten Stift an oder ziehe ihn auf einen freien Ort.':'Halt '+(selected+1)+' gewählt. Tippe auf den neuen Ort.';
  $('message').textContent=notice;
  $('action').textContent=play?'Folgen ansehen':'';
- $('back').hidden=ready||(play&&!changed());$('back').textContent=play?'Meine Änderungen zurücknehmen':'Entscheidung überdenken';
+ $('back').hidden=state.phase!=='result';$('back').textContent='Ereignis lesen';
  renderMap();
  $('extra').hidden=state.phase!=='result'||!!comparison;
  $('returnFirst').hidden=!comparison;
@@ -334,10 +340,10 @@ function draw(){
    $('boxhead').textContent='Eure Frage';$('boxtext').textContent='Was ändert sich dadurch an eurer Wahl?';
   }
   if(state.phase==='result'){
-   $('firstPath').textContent=table.route.map(k=>places[k].n).join(' · ');
-   $('firstOutcome').textContent=assess(table.route,table.card,false).text;
+   $('firstPath').textContent=reference.map(k=>places[k].n).join(' · ');
+   $('firstOutcome').textContent=assess(reference,state.card,false).text;
    $('boxhead').textContent='Zweiter Weg · orange Schnur';
-   $('title').textContent=state.route.every((k,i)=>k===table.route[i])?'Beide Wege stimmen überein.':'So unterscheiden sich eure Wege.';
+   $('title').textContent=state.route.every((k,i)=>k===reference[i])?'Beide Wege stimmen überein.':'So unterscheiden sich eure Wege.';
    $('hint').textContent='Gestrichelt ist der erste Weg. Die orange Schnur führt zum nächsten Ereignis.';
   }
  }
@@ -355,7 +361,7 @@ function renderDevices(){
  $('action').hidden=!play||analog;$('paperOutcomes').hidden=true;
  if(!analog){
   $('turn').textContent='Zug '+state.round;
-  if(state.phase==='result'&&!comparison)$('hint').textContent='Ihr könnt die Entscheidung überdenken oder am Monitor ein neues Ereignis starten.';
+  if(state.phase==='result'&&!comparison)$('hint').textContent='Legt die Schnur um, um die Folgen eines anderen Weges zu sehen.';
   return;
  }
  const site=table.paperCard,card=cards[site],stage=stages.find(group=>group.sites.includes(site));
@@ -373,7 +379,7 @@ function renderDevices(){
 function switchMode(next){
  if(mode===next)return;
  const lying=state.route.slice(),previous=state.card,num=nextRound();
- state=table;comparison=null;table.route=lying;mode=next;table.mode=next;
+ comparison=null;reference=null;mode=next;table.mode=next;
  notice='';suggestion=null;selected=null;
  if(mode==='analog'){
   if(!leaves.includes(table.paperCard))table.paperCard=previous;
@@ -389,12 +395,12 @@ $('prevLeaf').onclick=()=>turnLeaf(-1);$('nextLeaf').onclick=()=>turnLeaf(1);
 $('display').tabIndex=-1;
 function beginComparison(mode){
  if(table.phase!=='result'||comparison)return;
- comparison=mode;state={...table,route:table.before.slice(),before:table.before.slice(),phase:'play'};
+ comparison=mode;reference=state.route.slice();state.phase='play';save();
  selected=null;suggestion=null;notice='';$('extra').open=false;draw();$('action').focus({preventScroll:true});
 }
 $('same').addEventListener('click',()=>beginComparison('same'));
 $('vary').addEventListener('click',()=>beginComparison('variant'));
-$('returnFirst').addEventListener('click',()=>{state=table;comparison=null;selected=null;suggestion=null;notice='';draw();$('action').focus({preventScroll:true})});
+$('returnFirst').addEventListener('click',()=>{comparison=null;reference=null;selected=null;suggestion=null;notice='';save();draw();$('display').focus({preventScroll:true})});
 $('action').addEventListener('click',()=>{
  if(mode!=='hybrid'||state.phase!=='play')return;
  notice='';selected=null;suggestion=null;
@@ -403,8 +409,8 @@ $('action').addEventListener('click',()=>{
  save();draw();
 });
 $('back').addEventListener('click',()=>{
- if(mode!=='hybrid')return;
- if(state.phase==='result')state.phase='play';else state.route=[...state.before];
+ if(mode!=='hybrid'||state.phase!=='result')return;
+ state.phase='play';
  selected=null;suggestion=null;notice='';save();draw();
 });
 // Older paper sessions can be left on either face or at the card register.
