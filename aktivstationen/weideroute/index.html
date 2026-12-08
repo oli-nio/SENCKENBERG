@@ -50,7 +50,7 @@ main{width:min(1300px,100%);padding:clamp(12px,2.6vw,35px)}
 .station-name small{font:650 .68rem/1 var(--type);text-transform:uppercase;letter-spacing:.15em;color:#655b4a}
 .station-name h1{margin:3px 0 0;font-size:clamp(26px,3.2vw,42px)}
 .mode-picker{display:flex;border:1px solid #a49784;border-radius:4px;overflow:hidden}
-.mode-picker button,.tray button,.reader{font-family:var(--type);cursor:pointer}
+.mode-picker button,.tray button{font-family:var(--type);cursor:pointer}
 .mode-picker button{color:#54493c;background:transparent;border:0;padding:9px 13px;font-size:.9rem}
 .mode-picker button[aria-pressed=true]{background:#453b31;color:#fff9ea}
 .mode-picker button:focus-visible{outline-offset:-4px}
@@ -61,26 +61,28 @@ main{width:min(1300px,100%);padding:clamp(12px,2.6vw,35px)}
 .screen{aspect-ratio:3/4;overflow:auto;padding:clamp(13px,1.4vw,19px);scrollbar-width:thin;scrollbar-color:#b0a38e transparent}
 .panel h2{font-size:clamp(22px,2.1vw,32px);margin:13px 0 9px}.panel p{font-size:.93rem;line-height:1.36}
 .infobox{padding-top:8px;font-size:.84rem}.actions button{font-size:.85rem;min-height:39px}.message{font-size:.82rem}
-.reader{display:flex;width:100%;min-height:57px;align-items:center;justify-content:center;gap:10px;background:#423d34;color:#f1e8d2;border:3px solid #aa9579;border-radius:5px;font-size:.86rem}.reader:disabled{cursor:default;color:#c9beaa}.reader:enabled{border-color:#a45227;background:#544537}.reader:enabled:hover{background:#674b35}
+
 .tray{background:#483e32;border:3px solid #ae9374;border-radius:4px;padding:8px 14px 0;overflow:hidden}
-#deck{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;border:1px solid #b19e83;border-radius:3px 3px 0 0;box-shadow:0 -3px #cdbfa8,0 -5px #8d7b64;background:#eee3cd;color:#312b23;text-align:left;min-height:54px;padding:9px 10px}
-#deck:enabled:hover{background:#fff5e2}#deck:disabled{cursor:default}.deck-label{font:700 .85rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.04em}#deckAction{font-size:.79rem;line-height:1.15;color:#824620;text-align:right}
+
+.deck-label{font:700 .85rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.04em}
 #register{background:#eee3cd;padding:6px 9px 12px}#register p{font-size:.86rem;margin:0 0 8px}#register button{padding:7px 9px;background:#fff7e8;border:1px solid #aa9474;border-radius:2px;margin:2px 3px 2px 0;min-height:36px}
 body[data-mode=analog] .length{display:none}body[data-mode=analog] .panel{background:#f3e5ca;border:1px solid #a28a68;border-radius:2px;box-shadow:1px 3px 0 #b49d7b}body[data-mode=analog] .screen{aspect-ratio:auto;overflow:visible;min-height:220px}
 #paperOutcomes p{font-size:.86rem;border-top:1px solid var(--rule);padding-top:7px;margin:0 0 9px}#paperOutcomes strong{display:block;color:#7c3e20}
 @media(max-width:790px){main{max-width:none}.table{grid-template-columns:minmax(0,1fr) 224px}.boardtop{padding:8px 9px}.screen{padding:12px}}
-@media(max-width:650px){main{padding:10px}.controls{padding:0 0 10px}.station-name h1{font-size:28px}.mode-picker button{padding:8px;font-size:.78rem}.table{grid-template-columns:minmax(0,1fr);padding:7px;gap:11px;border-width:3px 3px 6px}.console{width:min(100%,440px);margin:auto;grid-template-columns:minmax(0,1fr) minmax(96px,.55fr);gap:8px;align-items:start}.panel{grid-row:1/3}.reader{align-self:end;flex-direction:column;gap:2px;min-height:58px;font-size:.76rem}.tray{padding:7px 4px 0}.screen{aspect-ratio:3/4;padding:10px}.panel h2{font-size:22px}#deck{align-items:flex-start;flex-direction:column;padding:8px;min-height:57px}#deckAction{text-align:left}.deck-label{font-size:.75rem}.boardfoot{padding:9px 9px 0}.key{font-size:.74rem}.length{margin-left:auto}body[data-mode=analog] .console{align-items:start}body[data-mode=analog] .tray{grid-column:2}footer{padding-top:8px}}
-@media(max-width:650px){body .console{grid-template-columns:minmax(0,1fr);width:min(100%,310px)}body .panel,body[data-mode=analog] .tray{grid-column:auto;grid-row:auto}body .reader{flex-direction:row;gap:9px}body #deck{flex-direction:row;align-items:center}}
+@media(max-width:650px){main{padding:10px}.controls{padding:0 0 10px}.station-name h1{font-size:28px}.mode-picker button{padding:8px;font-size:.78rem}.table{grid-template-columns:minmax(0,1fr);padding:7px;gap:11px;border-width:3px 3px 6px}.console{width:min(100%,440px);margin:auto;grid-template-columns:minmax(0,1fr) minmax(96px,.55fr);gap:8px;align-items:start}.panel{grid-row:1/3}.tray{padding:7px 4px 0}.screen{aspect-ratio:3/4;padding:10px}.panel h2{font-size:22px}.deck-label{font-size:.75rem}.boardfoot{padding:9px 9px 0}.key{font-size:.74rem}.length{margin-left:auto}body[data-mode=analog] .console{align-items:start}body[data-mode=analog] .tray{grid-column:2}footer{padding-top:8px}}
+@media(max-width:650px){body .console{grid-template-columns:minmax(0,1fr);width:min(100%,310px)}body .panel,body[data-mode=analog] .tray{grid-column:auto;grid-row:auto}}
 
-.console{display:flex;flex-direction:column;align-self:stretch}.console .panel{flex:1;min-height:clamp(325px,30vw,430px)}.panel .screen{position:absolute;inset:0;height:100%;aspect-ratio:auto;display:flex;flex-direction:column;overflow:hidden}.monitor-copy{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#aa9a80 transparent}.screen>.actions{flex:none;padding-top:6px}.screen>.extras{flex:none;max-height:38%;overflow:auto}.console .reader{align-self:stretch}.console .tray{flex:none}.console .reader,.console .tray{margin-top:0}body[data-mode=analog] .console .panel{min-height:0;flex:none}body[data-mode=analog] .screen{position:static;height:auto;overflow:visible}body[data-mode=analog] .monitor-copy{overflow:visible}body[data-mode=analog] .console .tray{margin-top:auto}
+.console{display:flex;flex-direction:column;align-self:stretch}.console .panel{flex:1;min-height:clamp(325px,30vw,430px)}.panel .screen{position:absolute;inset:0;height:100%;aspect-ratio:auto;display:flex;flex-direction:column;overflow:hidden}.monitor-copy{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#aa9a80 transparent}.screen>.actions{flex:none;padding-top:6px}.screen>.extras{flex:none;max-height:38%;overflow:auto}.console .tray{flex:none}.console .tray{margin-top:0}body[data-mode=analog] .console .panel{min-height:0;flex:none}body[data-mode=analog] .screen{position:static;height:auto;overflow:visible}body[data-mode=analog] .monitor-copy{overflow:visible}body[data-mode=analog] .console .tray{margin-top:auto}
 @media(max-width:650px){body .console{display:flex}.console .panel{min-height:370px}body[data-mode=analog] .console .panel{min-height:0}}
 .table .console{align-items:stretch}
 #register{background:#eee3cd;padding:10px}#register .deck-label{display:block;margin-bottom:6px}.leaf-nav{display:flex;gap:4px;flex-wrap:wrap}.leaf-nav button{flex:1}#paperOutcomes h3{font:700 .85rem/1.2 var(--head);color:var(--rust);text-transform:uppercase;margin:4px 0 6px}
 body[data-mode=analog] .panel{border-top:5px solid #856d52;box-shadow:1px 2px #d0bea0,2px 4px #a18b68}
 body[data-mode=analog] .bar{padding-top:5px}
+
+body[data-mode=hybrid] .console .panel{flex:none;aspect-ratio:9/16;min-height:370px}#eventControl{padding-top:8px}#nextEvent{min-height:44px}
 </style></head><body><main>
 <header class="controls"><div class="station-name"><small>Steppenwächter</small><h1>Weideroute</h1></div>
-<div class="mode-picker" role="group" aria-label="Ausführung des Tisches"><button id="hybridMode" type="button" aria-pressed="true">Halbdigital</button><button id="paperMode" type="button" aria-pressed="false">100 % analog</button></div></header>
+<div class="mode-picker" role="group" aria-label="Ausführung des Tisches"><button id="hybridMode" type="button" aria-pressed="true">Monitor + Schnur</button><button id="paperMode" type="button" aria-pressed="false">100 % analog</button></div></header>
 <div class="table"><section class="board" aria-label="Spielplan">
 <div class="boardtop"><strong>Die Route der Herde</strong><span class="key">Eure Route</span></div>
 <div class="mapbox"><svg id="map" viewBox="0 0 760 450" role="group" aria-label="Karte mit einem festen Morgenlager und neun wählbaren Orten für vier Halte">
@@ -113,11 +115,10 @@ body[data-mode=analog] .bar{padding-top:5px}
 <div class="message" role="status" aria-live="polite" id="message"></div>
 <div class="infobox" id="firstChoice" hidden><strong>Erster Weg · auf der Karte gestrichelt</strong><span id="firstPath"></span><p id="firstOutcome" style="margin:6px 0 0"></p></div>
 <div id="paperOutcomes" hidden></div></div><div class="actions"><button type="button" id="action" class="primary"></button><button type="button" id="back" class="secondary" hidden></button><button type="button" id="returnFirst" class="secondary" hidden>Zur ersten Entscheidung</button></div>
-<details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Probiert es vom selben Ausgangsweg aus noch einmal.</p><div class="actions"><button class="secondary" id="same" type="button">Gleiche Karte für Gruppe zwei</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details></div></section>
-<button id="reader" class="device reader" type="button" disabled><svg viewBox="0 0 36 32" width="30" height="27" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 13q3 3 0 6m4-10q7 7 0 14m4-18q11 11 0 22"/><path d="m4 16 5-3 5 3-5 3z"/></g></svg><span id="readerLabel">Kartenleser</span></button>
-<div class="tray"><button id="deck" type="button"><span class="deck-label">Ereigniskarten</span><span id="deckAction">Karte ziehen</span></button><div id="register" hidden><span class="deck-label">Befestigter Kartenfächer</span><div class="leaf-nav"><button type="button" id="prevLeaf">Zurückblättern</button><button type="button" id="nextLeaf">Weiterblättern</button></div></div></div>
+<details id="extra" class="extras" hidden><summary>Zweiten Weg ausprobieren</summary><p>Probiert es vom selben Ausgangsweg aus noch einmal.</p><div class="actions"><button class="secondary" id="same" type="button">Gleiche Karte für Gruppe zwei</button><button class="secondary" id="vary" type="button">Eine Bedingung ändern</button></div></details><div class="actions" id="eventControl"><button type="button" id="nextEvent" class="primary">Neues Ereignis</button></div></div></section>
+<div id="paperTray" class="tray" hidden><div id="register" hidden><span class="deck-label">Befestigter Kartenfächer</span><div class="leaf-nav"><button type="button" id="prevLeaf">Zurückblättern</button><button type="button" id="nextLeaf">Weiterblättern</button></div></div></div>
 </aside></div>
-<footer><details><summary>So spielt ihr</summary><p id="guide">Die Schnur beginnt am Morgenlager. Vier Stifte halten den geplanten Weg für einen Tag. Zieht eine Karte. Besprecht, welche Folgen sie für eure Herde hat. Tippt einen Stift an, um seine Ausweichorte zu sehen, oder zieht ihn direkt dorthin. Bis zu zwei Halte könnt ihr ändern. Die Schnur muss bis zum Nachtlager reichen. Gebt euren Weg an die nächste Person weiter. Sie übernimmt die Lage der Stifte und zieht eine neue Karte für dieselbe Tagesetappe.</p></details><span>Spielprototyp · Erfundene Spielfälle</span></footer>
+<footer><details><summary>So spielt ihr</summary><p id="guide">Tippt auf „Neues Ereignis“. Der Monitor zeigt, was sich auf der liegenden Route verändert. Versetzt bis zu zwei Stifte und schaut euch die Folgen an.</p></details><span>Spielprototyp · Erfundene Spielfälle</span></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -176,14 +177,14 @@ function restore(){
 const table=restore();
 let state=table,comparison=null,suggestion=null,selected=null,notice='',drag=null,skipClick=false;
 let mode=table.mode==='analog'?'analog':'hybrid';
+delete table.drawn; // Discard a pending card from the former reader-based version.
 let lastFace='';
-// The reader starts a turn from the physical layout at the moment of scanning.
-// Drawing a card alone leaves the current event and the cord in place.
+// Each new event takes the route currently lying on the table as its starting point.
 const leaves=stageOrder.flatMap(i=>stages[i].sites);
 function startTurn(number){
  const lying=state.route.slice();
  state=table;comparison=null;
- Object.assign(table,{route:lying,before:lying.slice(),round:number,phase:'play',drawn:false,card:lying[stageOrder[(number-1)%stageOrder.length]]});
+ Object.assign(table,{route:lying,before:lying.slice(),round:number,phase:'play',card:lying[stageOrder[(number-1)%stageOrder.length]]});
  notice='';selected=null;suggestion=null;$('extra').open=false;
 }
 function nextRound(){return table.round+(table.phase==='ready'?0:1)}
@@ -297,21 +298,20 @@ function assess(route=state.route,site=state.card,varied=comparison==='variant')
 function draw(){
  $('box').hidden=false;
  const ready=state.phase==='ready',play=state.phase==='play',evt=cards[state.card];
- $('turn').textContent='Besuch '+state.round;$('step').textContent=ready?'Übernommener Weg':play?'Ereigniskarte':'Eure Entscheidung';
- $('title').textContent=ready?(state.round===1?'Die Herde ist unterwegs.':'Hier geht es weiter.'):play?evt.name:changed()?'Ihr habt umgeplant.':'Die Route bleibt.';
- $('body').textContent=ready?'Die orange Schnur zeigt den geplanten Weg. Unterwegs braucht die Herde Wasser und Futter. Zieh eine Karte und schau, was sich für diesen Weg ändert.':play?evt.text:assess().text;
+ $('turn').textContent='Besuch '+state.round;$('step').textContent=ready?'Übernommener Weg':play?'Ereignis':'Eure Entscheidung';
+ $('title').textContent=ready?'Übernehmt die Route':play?evt.name:changed()?'Ihr habt umgeplant.':'Die Route bleibt.';
+ $('body').textContent=ready?'Die Schnur zeigt den geplanten Weg. Tippt auf „Neues Ereignis“. Was verändert sich für eure Herde?':play?evt.text:assess().text;
  $('boxhead').textContent=ready?'Die vier Halte':play?'Was ihr vor der Wahl wisst':'So liegt die Schnur jetzt';
  $('boxtext').textContent=play?evt.detail:state.route.map(k=>places[k].n).join(' · ');
- $('hint').textContent=ready?'Die Schnur liegt schon. Zieht eine Ereigniskarte.':!play?'Diese vier Halte übernimmt die nächste Person.':selected===null?'Tippe einen nummerierten Stift an oder ziehe ihn auf einen freien Ort.':'Halt '+(selected+1)+' gewählt. Tippe auf den neuen Ort.';
+ $('hint').textContent=ready?'Die Schnur liegt schon. Startet am Monitor ein Ereignis.':!play?'Diese vier Halte übernimmt die nächste Person.':selected===null?'Tippe einen nummerierten Stift an oder ziehe ihn auf einen freien Ort.':'Halt '+(selected+1)+' gewählt. Tippe auf den neuen Ort.';
  $('message').textContent=notice;
- $('action').textContent=ready?'Ereigniskarte ziehen':play?(changed()?'Folgen ansehen':'Route beibehalten und prüfen'):'';
+ $('action').textContent=play?'Folgen ansehen':'';
  $('back').hidden=ready||(play&&!changed());$('back').textContent=play?'Meine Änderungen zurücknehmen':'Entscheidung überdenken';
  renderMap();
  $('team').hidden=!play;
  $('extra').hidden=state.phase!=='result'||!!comparison;
  $('returnFirst').hidden=!comparison;
  $('firstChoice').hidden=!(comparison&&state.phase==='result');
- if(ready){$('body').textContent='Am Morgenlager beginnt eure Tagesetappe. Die vier Stifte zeigen, wo die Herde durchzieht, trinkt, frisst und übernachtet. Zieht eine Karte. Was ändert sich für euren Weg?'}
  if(play&&selected===null)$('hint').textContent='Stift antippen und versetzen. Einen freien Ort könnt ihr vorher als Vorschlag markieren.';
  if(play&&selected!==null)$('hint').textContent='Stift '+(selected+1)+' · '+stages[selected].name+'. Wähle '+stages[selected].sites.filter(k=>k!==state.route[selected]).map(k=>places[k].n).join(' oder ')+'.';
  if(comparison){
@@ -327,7 +327,7 @@ function draw(){
    $('boxhead').textContent='Zweiter Weg · orange Schnur';
    $('title').textContent=state.route.every((k,i)=>k===table.route[i])?'Beide Wege stimmen überein.':'So unterscheiden sich eure Wege.';
    $('hint').textContent='Durchgezogen seht ihr den zweiten Weg. Gestrichelt erscheinen abweichende Abschnitte der ersten Wahl.';
-   $('hint').textContent+=' Die nächste Karte übernimmt den durchgezogenen Weg.';
+   $('hint').textContent+=' Das nächste Ereignis übernimmt den durchgezogenen Weg.';
   }
  }
  renderDevices();
@@ -339,23 +339,13 @@ function renderDevices(){
  document.body.dataset.mode=mode;
  $('hybridMode').setAttribute('aria-pressed',String(!analog));$('paperMode').setAttribute('aria-pressed',String(analog));
  $('display').setAttribute('aria-label',analog?'Offenes Blatt im befestigten Kartenfächer':'Hochkantmonitor');
- $('reader').hidden=analog;$('reader').disabled=!table.drawn;
- $('readerLabel').textContent=table.drawn?'Karte auflegen':ready?'Kartenleser':'Karte liegt auf';
- $('register').hidden=!analog;$('deck').hidden=analog;
- $('deck').disabled=!!table.drawn;
- $('deckAction').textContent=table.drawn?'Karte gezogen':ready?'Karte ziehen':'Neue Karte ziehen';
+ $('paperTray').hidden=!analog;$('register').hidden=!analog;
+ $('eventControl').hidden=analog;$('nextEvent').className=play?'secondary':'primary';
  $('action').hidden=!play||analog;$('paperOutcomes').hidden=true;
  if(!analog){
   $('turn').textContent='Zug '+state.round;
-  $('guide').textContent='Zieht eine Themenkarte und legt sie auf den Leser. Der Monitor zeigt das Ereignis zum belegten Ort. Versetzt bis zu zwei Stifte. Die Folgen könnt ihr nachlesen. Sobald eine neue Karte aufliegt, beginnt das nächste Ereignis auf der dann liegenden Route.';
-  if(ready){
-   $('step').textContent='Weideroute';$('title').textContent=table.drawn?'Karte auflegen':'Übernehmt die Route';
-   $('body').textContent=table.drawn?'Legt die gezogene Karte auf den Leser unter dem Monitor.':'Die vier Stifte zeigen den geplanten Weg. Zieht unten eine Ereigniskarte.';
-   $('boxhead').textContent='Euer Weg';$('boxtext').textContent=state.route.map(k=>places[k].n).join(' · ');
-   $('hint').textContent='Die Schnur liegt schon. Zieht unten am Kartenstapel eine Karte.';
-  }
-  if(state.phase==='result')$('hint').textContent='Ihr könnt die Entscheidung überdenken oder mit einer neuen Karte auf dieser Route weiterspielen.';
-  if(table.drawn)$('hint').textContent='Karte gezogen. Legt sie auf den Leser. Die neue Karte übernimmt die Schnur so, wie sie dann liegt.';
+  $('guide').textContent='Tippt auf „Neues Ereignis“. Der Monitor zeigt eine Veränderung an einem Ort eurer Route. Versetzt bis zu zwei Stifte oder behaltet den Weg bei. Über „Folgen ansehen“ könnt ihr eure Entscheidung nachlesen. Ein neues Ereignis beginnt jederzeit mit der Route, die gerade liegt.';
+  if(state.phase==='result'&&!comparison)$('hint').textContent='Ihr könnt die Entscheidung überdenken oder am Monitor ein neues Ereignis starten.';
   return;
  }
  const site=table.paperCard,card=cards[site],stage=stages.find(group=>group.sites.includes(site));
@@ -375,7 +365,7 @@ function switchMode(next){
  if(mode===next)return;
  const lying=state.route.slice(),previous=state.card,num=nextRound();
  state=table;comparison=null;table.route=lying;mode=next;table.mode=next;
- table.drawn=false;notice='';suggestion=null;selected=null;
+ notice='';suggestion=null;selected=null;
  if(mode==='analog'){
   if(!leaves.includes(table.paperCard))table.paperCard=previous;
   startTurn(num);
@@ -385,8 +375,7 @@ function switchMode(next){
  save();draw();
 }
 $('hybridMode').onclick=()=>switchMode('hybrid');$('paperMode').onclick=()=>switchMode('analog');
-$('deck').onclick=()=>{if(mode!=='hybrid'||table.drawn)return;table.drawn=true;save();draw();$('reader').focus({preventScroll:true})};
-$('reader').onclick=()=>{if(mode!=='hybrid'||!table.drawn)return;startTurn(nextRound());save();draw();$('display').focus({preventScroll:true})};
+$('nextEvent').onclick=()=>{if(mode!=='hybrid')return;startTurn(nextRound());save();draw();$('display').focus({preventScroll:true})};
 $('prevLeaf').onclick=()=>turnLeaf(-1);$('nextLeaf').onclick=()=>turnLeaf(1);
 $('display').tabIndex=-1;
 function beginComparison(mode){
@@ -412,7 +401,7 @@ $('back').addEventListener('click',()=>{
 // Older paper sessions can be left on either face or at the card register.
 if(mode==='analog'){
  if(!leaves.includes(table.paperCard))table.paperCard=leaves.includes(table.card)?table.card:leaves[0];
- table.phase='play';table.drawn=false;table.card=table.before[stageOrder[(table.round-1)%stageOrder.length]];
+ table.phase='play';table.card=table.before[stageOrder[(table.round-1)%stageOrder.length]];
 }
 initMap();draw();window.addEventListener('resize',renderMap);
 </script></body></html>
