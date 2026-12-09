@@ -288,6 +288,15 @@ html{scrollbar-gutter:stable}
 .material-yarn span:nth-child(3){margin-inline-start:10%}
 .material-yarn span:last-child{height:7px;margin:2px 0 0 20%;background:repeating-linear-gradient(120deg,#977045 0 3px,#edca94 3px 7px)}
 
+.stat-archive{margin:2px 0;padding:6px 0;border-top:1px solid #7d8270;font-size:calc(48 * var(--screen-pt))}
+.stat-archive summary{cursor:pointer;color:var(--gold);font-size:calc(54 * var(--screen-pt))}
+.stat-archive .chart-values{margin:5px 0;grid-template-columns:1fr}
+.stat-archive dd{color:var(--gold)}
+.stat-archive p{margin-block:5px}
+.stats-view .chain-volume{color:var(--gold);font-weight:700}
+.chain-dialog h3{margin:11px 0 4px;font-size:.95rem}
+.export-prices{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:.85rem}
+.export-prices dd{margin:0;font-weight:700}
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -434,7 +443,16 @@ html{scrollbar-gutter:stable}
     <div class="chain-list" id="chain-list" role="group" aria-label="Verarbeitungsschritte"></div>
     <div class="chain-detail" id="chain-detail" aria-live="polite"></div>
   </div>
-  <p class="stats-source"><a id="stat-source" target="_blank" rel="noopener"></a></p>
+  <details class="stat-archive" id="price-archive" hidden>
+    <summary>Frühere Preisbeobachtungen</summary>
+    <dl class="chart-values">
+      <dt>1999–2000 · Rohkaschmir</dt><dd>32.500–42.000 MNT/kg</dd>
+      <dt>Dez. 2003 · lokaler Markt</dt><dd>23.000–25.000 MNT/kg</dd>
+    </dl>
+    <p>Nominale Preisangaben aus einer historischen Studie. Für einen direkten Vergleich mit der Regionalreihe fehlen durchgehend gleich erhobene Werte.</p>
+    <a href="https://forum.mn/uploads/site/1126/res_mat/Cashmere%20study%20report_%20en.pdf#page=12" target="_blank" rel="noopener">Cashmere Value Chain (2004), S. 12</a>
+  </details>
+  <div class="stats-source"><a id="stat-source" target="_blank" rel="noopener"></a><br id="stat-source-break" hidden><a id="stat-extra-source" target="_blank" rel="noopener" hidden></a></div>
   <button class="screen-action screen-back" type="button" id="stat-close">Zurück zum Szenario</button>
 </section>
 </div>
@@ -504,6 +522,12 @@ html{scrollbar-gutter:stable}
   <li><strong>Verarbeitung und Herstellung</strong><span>Die Faser wird aufbereitet und versponnen. Aus dem Garn entsteht ein Kleidungsstück.</span></li>
   <li><strong>Verkauf</strong><span>Am Ende steht der Preis im Laden. Wie viel davon bei der Hirtenfamilie ankommt, ist für dieses Ausstellungsstück offen.</span></li>
 </ol>
+<h3>Mongolische Exportpreise 2024</h3>
+<dl class="export-prices">
+  <dt>Gewaschenes Kaschmir</dt><dd>53,80 US-Dollar/kg</dd>
+  <dt>Gekämmtes Kaschmir</dt><dd>98,70 US-Dollar/kg</dd>
+</dl>
+<p>Die Werte zeigen Preise an der Grenze für zwei Verarbeitungsstufen. <a href="https://www.mongolbank.mn/file/1406d6884e256e3eedfbb7a905898ad1/files/Presentation%201.pdf#page=4" target="_blank" rel="noopener">Bank of Mongolia · Abb. 4</a></p>
 </dialog>
 </main>
 <div class="scanner-notice" id="scanner-notice" role="status" hidden></div>
@@ -568,17 +592,48 @@ const statistics = {
   "herd": {
     "title": "Tierbestände",
     "kicker": "Viehbestand · Mongolei",
-    "context": "Die Linie zeigt die Jahresendbestände 2021–2024. Langfristig stieg der Anteil der Ziegen am gesamten Viehbestand laut NSO von 19,8 % (1990) auf 39,8 % (2024).",
+    "context": "Jahresendbestände 1990–2024. 1990 wurden rund 5,1 Mio. Ziegen gezählt, 2024 rund 22,9 Mio. Wähle ein Jahr und vergleiche die Tierarten.",
     "chartUnit": "Mio. Tiere",
     "unit": "Mio.",
     "years": [
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
       2021,
       2022,
       2023,
       2024
     ],
     "scale": 36,
-    "source": "NSO · Viehzählung 2024, Tab. 1",
+    "source": "2021–2024 · NSO-Viehzählung, Tab. 1",
     "url": "https://downloads.1212.mn/LIw4s_EFj0rbSK-PjdqG-Ml32-0z_2eJB-caGto_.pdf#page=1",
     "series": [
       {
@@ -586,6 +641,37 @@ const statistics = {
         "label": "Ziegen",
         "color": "#f2c47d",
         "values": [
+          5.1257,
+          5.24957,
+          5.60253,
+          6.10704,
+          7.24131,
+          8.52073,
+          9.13486,
+          10.26531,
+          11.06186,
+          11.03389,
+          10.26984,
+          9.59133,
+          9.13476,
+          10.65293,
+          12.23799,
+          13.26738,
+          15.45167,
+          18.34784,
+          19.96939,
+          19.65152,
+          13.88321,
+          15.93456,
+          17.55867,
+          19.22758,
+          22.0089,
+          23.59292,
+          25.57486,
+          27.34671,
+          27.1247,
+          29.26166,
+          27.72025,
           26.4561,
           27.5694,
           24.6182,
@@ -598,6 +684,37 @@ const statistics = {
         "color": "#b9d19a",
         "dash": "5 3",
         "values": [
+          15.083,
+          14.72098,
+          14.65701,
+          13.77919,
+          13.78661,
+          13.71861,
+          13.56059,
+          14.16562,
+          14.69425,
+          15.1913,
+          13.87643,
+          11.93735,
+          10.6366,
+          10.75638,
+          11.68644,
+          12.88454,
+          14.81508,
+          16.99008,
+          18.36235,
+          19.27473,
+          14.4804,
+          15.66853,
+          18.14136,
+          20.06643,
+          23.21478,
+          24.94313,
+          27.8566,
+          30.10989,
+          30.5548,
+          32.26727,
+          30.04943,
           31.087,
           32.7477,
           29.4094,
@@ -610,6 +727,37 @@ const statistics = {
         "color": "#95c8dc",
         "dash": "2 3",
         "values": [
+          2.262,
+          2.25934,
+          2.20018,
+          2.19033,
+          2.40886,
+          2.64843,
+          2.77047,
+          2.89315,
+          3.05906,
+          3.16345,
+          2.66072,
+          2.19184,
+          1.9889,
+          1.9689,
+          2.00529,
+          2.02907,
+          2.11475,
+          2.2395,
+          2.18694,
+          2.22131,
+          1.92034,
+          2.11293,
+          2.33043,
+          2.61938,
+          2.99575,
+          3.29534,
+          3.63549,
+          3.93981,
+          3.94009,
+          4.21482,
+          4.09386,
           4.3244,
           4.8211,
           4.8297,
@@ -622,6 +770,37 @@ const statistics = {
         "color": "#e5a89a",
         "dash": "7 3",
         "values": [
+          2.8487,
+          2.82204,
+          2.81921,
+          2.73046,
+          3.00518,
+          3.31704,
+          3.47629,
+          3.61285,
+          3.72583,
+          3.82467,
+          3.09761,
+          2.06959,
+          1.88428,
+          1.79277,
+          1.84161,
+          1.96365,
+          2.16791,
+          2.42583,
+          2.50342,
+          2.59933,
+          2.176,
+          2.3397,
+          2.58462,
+          2.90946,
+          3.41385,
+          3.7804,
+          4.08094,
+          4.38846,
+          4.38088,
+          4.75319,
+          4.73201,
           5.0222,
           5.5128,
           5.3508,
@@ -634,39 +813,86 @@ const statistics = {
         "color": "#d5bae7",
         "dash": "1 3",
         "values": [
+          0.5375,
+          0.47599,
+          0.41515,
+          0.36767,
+          0.36614,
+          0.36749,
+          0.35792,
+          0.35537,
+          0.35653,
+          0.35559,
+          0.32291,
+          0.28523,
+          0.25303,
+          0.25673,
+          0.25661,
+          0.2542,
+          0.25329,
+          0.26058,
+          0.26642,
+          0.27705,
+          0.26958,
+          0.28006,
+          0.30584,
+          0.32148,
+          0.3493,
+          0.36799,
+          0.40135,
+          0.4341,
+          0.4597,
+          0.47238,
+          0.47293,
           0.454,
           0.4705,
           0.4739,
           0.4806
         ]
       }
-    ]
+    ],
+    "yearTicks": [
+      1990,
+      2000,
+      2010,
+      2020,
+      2024
+    ],
+    "extraSource": {
+      "label": "1990–2020 · National Inventory Report, Tab. 5-11",
+      "url": "https://unfccc.int/sites/default/files/resource/20231112_NIR_MGL.pdf#page=106"
+    }
   },
   "chain": {
     "title": "Vom Rohstoff zum Laden",
     "kicker": "Wertschöpfung · Mongolei",
-    "context": "Wähle einen Verarbeitungsschritt. Prozentwerte zeigen die Auslastung vorhandener Kapazitäten in der Branchenstudie 2024.",
-    "source": "Bank of Mongolia · Studie, Abb. 15",
-    "url": "https://www.mongolbank.mn/file/1406d6884e256e3eedfbb7a905898ad1/files/Presentation%201.pdf#page=11"
+    "context": "Wähle einen Schritt. Die Mengen stehen für unterschiedliche Verarbeitungsstufen in der Mongolei 2024. Prozentwerte zeigen Kapazitätsauslastung.",
+    "source": "Bank of Mongolia · Studie, Abb. 14–15",
+    "url": "https://www.mongolbank.mn/file/1406d6884e256e3eedfbb7a905898ad1/files/Presentation%201.pdf#page=10"
   }
 };
 const chainSteps = [
   {
     "id": "raw",
     "label": "Rohkaschmir",
-    "text": "Die Hirtenfamilie verkauft die gewonnene Rohfaser. Sie kann vor der weiteren Verarbeitung gesammelt und gehandelt werden."
+    "text": "Die Hirtenfamilie verkauft die Rohfaser. Sie wird für die Aufbereitung gesammelt und gehandelt.",
+    "volume": "9.222 t Rohkaschmir erfasst"
   },
   {
     "id": "wash",
     "label": "Waschen",
     "text": "Beim Waschen werden Schmutz und andere Rückstände aus der Rohfaser entfernt.",
-    "util": 4.7
+    "util": 4.7,
+    "volume": "8.115 t zum Waschen",
+    "route": "4.776 t gewaschenes Kaschmir gingen nach China."
   },
   {
     "id": "fiber",
     "label": "Enthaaren",
     "text": "Das feine Unterhaar wird von den gröberen Deckhaaren getrennt.",
-    "util": 27
+    "util": 27,
+    "volume": "2.337 t zum Enthaaren",
+    "route": "707 t enthaartes Kaschmir gingen nach Italien und Frankreich. Seit Februar 2025 gelten neue mongolische Vorgaben zur Verarbeitung von Exportkaschmir."
   },
   {
     "id": "carded",
@@ -679,7 +905,8 @@ const chainSteps = [
     "label": "Spinnen",
     "text": "Die Fasern werden zu Garn verdreht.",
     "util": 18.4,
-    "metric": "Meter pro 100 g der Probe stehen noch aus."
+    "metric": "Meter pro 100 g der Probe stehen noch aus.",
+    "volume": "1.045 t zum Spinnen und Färben"
   },
   {
     "id": "knit",
@@ -869,7 +1096,9 @@ function renderChart() {
     chart.append(svg('text',{x:27,y:cy + 3,'text-anchor':'end'},number.format(value)));
   }
   config.years.forEach((year,index) => {
-    chart.append(svg('text',{x:x(index),y:143,'text-anchor':'middle'},String(year)));
+    if (!config.yearTicks || config.yearTicks.includes(year)) {
+      chart.append(svg('text',{x:x(index),y:143,'text-anchor':'middle'},String(year)));
+    }
   });
   const selectedX = x(chartIndex);
   chart.append(svg('line',{x1:selectedX,x2:selectedX,y1:22,y2:124,class:'chart-marker'}));
@@ -895,6 +1124,8 @@ function renderChain() {
   }
   const detail = byId('chain-detail');
   detail.replaceChildren(statNode('strong',current.label),statNode('p',current.text));
+  if (current.volume) detail.append(statNode('p',current.volume + ' · 2024',{class:'chain-volume'}));
+  if (current.route) detail.append(statNode('p',current.route));
   if (current.util != null) {
     detail.append(statNode('p',number.format(current.util) + ' % Kapazitätsauslastung · 2024'));
   }
@@ -911,7 +1142,20 @@ function buildStatistics(view, step) {
   byId('stat-kicker').textContent = config.kicker;
   byId('stat-context').textContent = config.context;
   byId('stat-source').href = config.url;
-  byId('stat-source').textContent = config.source;
+  const source = byId('stat-source');
+  const extraSource = byId('stat-extra-source');
+  byId('stat-source-break').hidden = !config.extraSource;
+  extraSource.hidden = !config.extraSource;
+  if (config.extraSource) {
+    source.href = config.extraSource.url;
+    source.textContent = config.extraSource.label;
+    extraSource.href = config.url;
+    extraSource.textContent = config.source;
+  } else {
+    source.textContent = config.source;
+  }
+  byId('price-archive').hidden = view !== 'price';
+  byId('price-archive').open = false;
   byId('chain-view').hidden = !chain;
   byId('chart-box').hidden = chain;
   byId('chart-year-label').hidden = chain;
