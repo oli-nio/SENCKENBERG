@@ -307,14 +307,23 @@ html{scrollbar-gutter:stable}
 @media(min-width:651px){
   .station{container-type:inline-size;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
   .left-bay,.right-bay{--module-mm:calc(100cqw / 2100)}
-  .left-bay{display:grid;grid-template-rows:calc(1050 * var(--module-mm)) calc(250 * var(--module-mm)) calc(60 * var(--module-mm)) minmax(calc(445 * var(--module-mm)),1fr)}
-  .product-items{align-items:start;gap:3px calc(34 * var(--module-mm));padding:calc(53 * var(--module-mm)) calc(116 * var(--module-mm)) 0}
-  .tag.pullover{align-self:start}
-  .tag.pullover .garment{width:min(100%,calc(605 * var(--module-mm)));height:calc(780 * var(--module-mm))}
-  .tag.muetze .garment{width:min(100%,calc(266 * var(--module-mm)));height:calc(214 * var(--module-mm))}
-  .tag.schal .garment{width:min(100%,calc(356 * var(--module-mm)));height:calc(430 * var(--module-mm))}
-  .worktop{--screen-frame:calc(27 * var(--module-mm));margin:0;padding-block-start:0;grid-template-columns:minmax(0,1fr) calc(82 * var(--module-mm)) calc(345 * var(--module-mm) + 2 * var(--screen-frame))}
-  .worktop .product-screen{width:100%;max-width:none;height:calc(194 * var(--module-mm) + 2 * var(--screen-frame));border-width:var(--screen-frame);padding:4px 6px;gap:2px}
+  .left-bay{display:grid;grid-template-rows:calc(990 * var(--module-mm)) calc(250 * var(--module-mm)) calc(60 * var(--module-mm)) minmax(calc(445 * var(--module-mm)),1fr)}
+  .product-items{position:relative;display:block;padding:0}
+  .product-items .tag{position:absolute;width:auto;padding-block-start:0;translate:-50% 0}
+  .product-items .tag.pullover{left:calc(380 * var(--module-mm));top:calc(105 * var(--module-mm))}
+  .product-items .tag.muetze{left:calc(895 * var(--module-mm));top:calc(203 * var(--module-mm))}
+  .product-items .tag.schal{left:calc(904 * var(--module-mm));top:calc(467 * var(--module-mm))}
+  .tag.pullover .garment{width:calc(605 * var(--module-mm));height:calc(780 * var(--module-mm))}
+  .tag.muetze .garment{width:calc(266 * var(--module-mm));height:calc(214 * var(--module-mm))}
+  .tag.schal .garment{width:calc(356 * var(--module-mm));height:calc(430 * var(--module-mm))}
+  .product-items .garment-label{gap:2px;padding:2px 6px}
+  .tag.muetze .garment-label,.tag.schal .garment-label{position:absolute;left:100%;top:50%;translate:0 -50%;width:calc(225 * var(--module-mm))}
+  .product-items .tag.muetze .barcode-mini,.product-items .tag.schal .barcode-mini{width:min(100%,calc(200 * var(--module-mm)))}
+  .worktop{--screen-frame:calc(27 * var(--module-mm));position:relative;display:block;margin:0;padding:0}
+  .worktop>.table-materials,.worktop>.scanner,.worktop>.product-screen{position:absolute;bottom:2px}
+  .worktop .table-materials{left:calc(105 * var(--module-mm))}
+  .worktop .scanner{left:calc(664 * var(--module-mm));width:calc(82 * var(--module-mm))}
+  .worktop .product-screen{left:calc(806 * var(--module-mm));width:calc(345 * var(--module-mm) + 2 * var(--screen-frame));max-width:none;height:calc(194 * var(--module-mm) + 2 * var(--screen-frame));border-width:var(--screen-frame);padding:4px 6px;gap:2px}
   .worktop .product-screen>*{flex-shrink:0}
   .worktop .product-heading{min-height:16px}
   .worktop .product-profile{margin-top:2px;padding-top:2px}
@@ -328,7 +337,7 @@ html{scrollbar-gutter:stable}
   .worktop .material-choice:nth-child(2) .material-sw{width:min(100%,calc(115 * var(--module-mm)))}
   .counter{height:auto}
   .lower-panel{min-height:0}
-  .right-bay{padding-block-start:calc(215 * var(--module-mm));padding-inline:calc(24 * var(--module-mm)) 0}
+  .right-bay{padding-block-start:calc(215 * var(--module-mm));padding-inline:calc(44 * var(--module-mm)) 0}
   .right-bay .system-screen{--screen-frame:calc(32 * var(--module-mm));width:calc(530 * var(--module-mm) + 2 * var(--screen-frame));height:calc(943 * var(--module-mm) + 2 * var(--screen-frame));max-width:100%;border-width:var(--screen-frame)}
 }
 
