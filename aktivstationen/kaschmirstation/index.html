@@ -244,8 +244,12 @@ html{scrollbar-gutter:stable}
 .barcode-symbols{position:absolute;pointer-events:none}
 .garment-label .barcode-mini{display:block;width:46px;max-width:100%;height:auto;background:#fff}
 .product-items .tag{min-width:0}
-.product-items .garment-label{width:min(100%,284px);min-width:0}
-.product-items .garment-label .barcode-mini{width:50%;height:clamp(16px,2.5vw,29px)}
+.product-items .garment-label{width:max-content;max-width:100%;min-width:0;padding:2px 4px;gap:2px}
+.product-items .garment-label .barcode-mini{width:clamp(44px,12vw,80px);height:clamp(16px,2.5vw,29px)}
+.product-items .pullover .barcode-mini{width:clamp(76px,22vw,134px)}
+.product-items .tag:hover,.product-items .tag[aria-pressed=true],.table-materials .material-choice:hover,.table-materials .material-choice[aria-pressed=true]{background:transparent;border-color:transparent}
+.product-items .tag:hover .garment-label,.product-items .tag[aria-pressed=true] .garment-label,.table-materials .material-choice:hover .garment-label,.table-materials .material-choice[aria-pressed=true] .garment-label{border-color:#9a5329;background:#fff0d5}
+.table-materials .material-choice .garment-label{padding:2px 3px;gap:2px}
 .material-choice .garment-label .barcode-mini{width:40px}
 .test-labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;margin:12px 0 3px}
 .test-label{margin:0;padding:12px;border:1px solid #c8b89d;border-radius:4px;background:#fff;color:#111;display:grid;justify-items:center;gap:4px;break-inside:avoid}
@@ -321,9 +325,9 @@ html{scrollbar-gutter:stable}
   .tag.pullover .garment{width:calc(605 * var(--module-mm));height:calc(766 * var(--module-mm))}
   .tag.muetze .garment{width:calc(266 * var(--module-mm));height:calc(214 * var(--module-mm))}
   .tag.schal .garment{width:calc(356 * var(--module-mm));height:calc(430 * var(--module-mm))}
-  .product-items .garment-label{gap:2px;padding:2px 6px}
-  .tag.schal .garment-label{position:absolute;right:0;bottom:2px;translate:9% 45%;width:calc(250 * var(--module-mm))}
-  .product-items .tag.schal .barcode-mini,.product-items .tag.muetze .barcode-mini{width:min(85%,calc(200 * var(--module-mm)))}
+  .tag.schal .garment-label{position:absolute;right:0;bottom:2px;translate:9% 45%}
+  .product-items .tag.schal .barcode-mini,.product-items .tag.muetze .barcode-mini{width:min(111px,calc(200 * var(--module-mm)))}
+  .product-items .tag.pullover .barcode-mini{width:min(134px,calc(244 * var(--module-mm)))}
   .worktop{--screen-frame:calc(27 * var(--module-mm));position:relative;display:block;margin:0;padding:0}
   .worktop>.table-materials,.worktop>.scanner,.worktop>.product-screen{position:absolute;bottom:2px}
   .worktop .table-materials{left:calc(115 * var(--module-mm))}
