@@ -6,7 +6,7 @@
 <script>
 (async()=>{
   try{
-    const parts=["html/part-00.txt", "html/part-01.txt", "html/part-02.txt", "html/part-03.txt", "html/part-04.txt", "html/part-05.txt", "html/part-06.txt?v=5be953f3", "html/part-07.txt"];
+    const parts=["html/part-00.txt", "html/part-01.txt", "html/part-02.txt", "html/part-03.txt", "html/part-04.txt", "html/part-05.txt", "html/part-06.txt?v=5be953f3", "html/part-07.txt?v=video-blocks"];
     let html="";
     for(const url of parts){
       const r=await fetch(url,{cache:"force-cache"});

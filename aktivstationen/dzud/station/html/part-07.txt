@@ -318,15 +318,26 @@ UNT)-1;
   async function __initEmbeddedVideo(){
     try{
       const parts=[];
-      for(const url of __IPAD_VIDEO_PARTS){
-        const response=await fetch(url,{cache:"force-cache"});
-        if(!response.ok) throw new Error(`Video part failed: ${url} ${response.status}`);
-        const b64=(await response.text()).trim();
-        const bin=atob(b64);
+      let pending="";
+      const appendDecoded=encoded=>{
+        const bin=atob(encoded);
         const bytes=new Uint8Array(bin.length);
         for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
         parts.push(bytes);
+      };
+      for(const url of __IPAD_VIDEO_PARTS){
+        const response=await fetch(url,{cache:"force-cache"});
+        if(!response.ok) throw new Error(`Video part failed: ${url} ${response.status}`);
+        pending+=(await response.text()).trim();
+        // Transfer files can split individually padded blocks at any position.
+        for(let padding=pending.indexOf("=");padding!==-1;padding=pending.indexOf("=")){
+          const end=Math.ceil((padding+1)/4)*4;
+          if(pending.length<end) break;
+          appendDecoded(pending.slice(0,end));
+          pending=pending.slice(end);
+        }
       }
+      if(pending) appendDecoded(pending);
       const blob=new Blob(parts,{type:"video/mp4"});
       const objectUrl=URL.createObjectURL(blob);
       video.src=objectUrl;
