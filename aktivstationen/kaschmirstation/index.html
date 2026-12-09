@@ -241,13 +241,14 @@ html{scrollbar-gutter:stable}
 .monitor-scale p{margin:6px 0}
 .barcode-symbols{position:absolute;pointer-events:none}
 .garment-label .barcode-mini{display:block;width:46px;max-width:100%;height:auto;background:#fff}
+.product-items .tag{min-width:0}
+.product-items .garment-label{width:min(100%,284px);min-width:0}
+.product-items .garment-label .barcode-mini{width:100%;height:clamp(32px,5vw,58px)}
 .material-choice .garment-label .barcode-mini{width:40px}
-.test-label-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.test-label-picker button[aria-pressed=true]{background:#493b2d;color:#fff4df;border-color:#493b2d}
-.test-labels{display:grid;margin:10px 0 3px}
+.test-labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;margin:12px 0 3px}
 .test-label{margin:0;padding:12px;border:1px solid #c8b89d;border-radius:4px;background:#fff;color:#111;display:grid;justify-items:center;gap:4px;break-inside:avoid}
 .test-label figcaption{font-weight:700}
-.test-label svg{display:block;width:100%;height:auto}
+.test-label svg{display:block;width:min(100%,605px);height:auto}
 .test-label code{font-size:.9rem;letter-spacing:.08ch}
 .print-labels{margin-top:8px}
 .status[data-result="recognized"]{color:#335138}
@@ -259,9 +260,7 @@ html{scrollbar-gutter:stable}
   body:has(#test-scan[open]) .table-guide>*:not(#test-scan),
   body:has(#test-scan[open]) #test-scan>*:not(.test-labels){display:none!important}
   body:has(#test-scan[open]) .table,body:has(#test-scan[open]) .table-guide{background:none;border:0;box-shadow:none;padding:0}
-  body:has(#test-scan[open]) .scanner-notice{display:none!important}
   .test-labels{grid-template-columns:repeat(2,minmax(0,1fr));gap:6mm;margin:0}
-  .test-labels .test-label[hidden]{display:grid!important}
   .test-label{border:1px solid #777;padding:2mm;gap:1mm}
   .test-label svg{width:84.7mm;height:26.6mm}
   .test-label code{font-size:11pt}
@@ -300,9 +299,9 @@ html{scrollbar-gutter:stable}
   <div class="station" aria-label="Ansicht der Kaschmirstation">
     <section class="left-bay" aria-label="Kleidungsstücke und Produktmonitor">
       <div class="product-items" aria-label="Kleidungsstücke scannen">
-        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 244" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
-        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="0 0 100 118" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
-        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 150 178" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
+        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 244" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
+        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="0 0 100 118" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
+        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 150 178" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
       </div>
       <div class="worktop">
 <button class="scanner" id="scanner" type="button" aria-label="Scanner – Testbarcode eingeben" aria-controls="test-scan"><svg viewBox="0 0 34 65" aria-hidden="true"><path d="M5 8C5 4 10 2 17 2c8 0 13 3 13 8v6c0 3-3 5-8 6l-2 24h-8l-1-24c-4-1-6-3-6-6Z" fill="currentColor"/><path d="M15 44c0 10 2 15 10 17M3 62h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 10h14" stroke="#f0ddba" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -393,34 +392,33 @@ html{scrollbar-gutter:stable}
 <div class="stable-copy scan-feedback"><p id="scan-status" class="status" role="status"></p></div>
 <p class="controls-note">Scanne ein Etikett bei aktivem Browserfenster. Für die manuelle Eingabe nutze das Feld. Für den Papierdruck wähle 100 %.</p>
 <button class="reset print-labels" id="print-labels" type="button">Testetiketten drucken</button>
-<div class="test-label-picker" id="test-label-picker" role="group" aria-label="Testbarcode auswählen"></div>
-<div class="test-labels" id="test-labels" aria-label="Code-128-Testetiketten">
+<div class="test-labels" id="test-labels" aria-label="Sechs Code-128-Testetiketten">
   <figure class="test-label">
     <figcaption>Pullover</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000001"><use href="#code-pullover"/></svg>
     <code>100000000001</code>
   </figure>
-  <figure class="test-label" hidden>
+  <figure class="test-label">
     <figcaption>Schal</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000002"><use href="#code-schal"/></svg>
     <code>100000000002</code>
   </figure>
-  <figure class="test-label" hidden>
+  <figure class="test-label">
     <figcaption>Mütze</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000003"><use href="#code-muetze"/></svg>
     <code>100000000003</code>
   </figure>
-  <figure class="test-label" hidden>
+  <figure class="test-label">
     <figcaption>Enthaarte Faser</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000004"><use href="#code-fiber"/></svg>
     <code>100000000004</code>
   </figure>
-  <figure class="test-label" hidden>
+  <figure class="test-label">
     <figcaption>Kardenband</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000005"><use href="#code-carded"/></svg>
     <code>100000000005</code>
   </figure>
-  <figure class="test-label" hidden>
+  <figure class="test-label">
     <figcaption>Gesponnenes Garn</figcaption>
     <svg viewBox="0 0 121 38" role="img" aria-label="Code 128, 100000000006"><use href="#code-yarn"/></svg>
     <code>100000000006</code>
@@ -1128,19 +1126,6 @@ byId('scanner').addEventListener('click',() => {
   byId('test-scan').open = true;
   byId('code').focus();
 });
-const testLabels = [...byId('test-labels').querySelectorAll('.test-label')];
-const labelButtons = testLabels.map((label,index) => {
-  const name = label.querySelector('figcaption').textContent;
-  const button = statNode('button',name,{
-    type:'button',class:'reset','aria-controls':'test-labels','aria-pressed':String(index === 0)
-  });
-  button.addEventListener('click',() => {
-    testLabels.forEach((item,other) => { item.hidden = index !== other; });
-    labelButtons.forEach((item,other) => item.setAttribute('aria-pressed',String(index === other)));
-  });
-  return button;
-});
-byId('test-label-picker').replaceChildren(...labelButtons);
 byId('print-labels').addEventListener('click',() => window.print());
 byId('demand').addEventListener('input',() => {
   cancelBubblePulses();
