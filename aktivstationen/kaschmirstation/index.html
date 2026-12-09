@@ -48,10 +48,10 @@ button,input{font:inherit}button,summary{cursor:pointer}button:focus-visible,sum
 .system-screen{container-type:inline-size;background:var(--dark);padding:12px;color:var(--cream)}
 .system-screen .eyebrow{color:var(--gold)}.system-screen h2{font-size:clamp(1.1rem,2.1vw,1.6rem)}
 .system-state{color:#d8d1bc;font-size:.8rem;margin:0}
-.demand{background:#f0e2c7;color:#493b2d;padding:8px 10px 7px;border:1px solid #af9270;border-radius:3px}
-.demand label{font-weight:700;display:flex;justify-content:space-between;gap:7px;font-size:.83rem}.demand output{color:#793e24;text-align:right}
-.demand input{display:block;width:100%;accent-color:#974a31;margin:6px 0 3px;cursor:pointer}.demand input:disabled{cursor:default}
-.ticks{display:flex;justify-content:space-between;gap:4px;font-size:.71rem;color:#554d41}
+.demand{flex:none;margin-top:8px;padding:7px 8px 5px;background:#35433a;color:var(--cream);border:1px solid #8e9176;border-radius:3px}
+.demand label{font-weight:700;display:flex;justify-content:space-between;gap:6px;font-size:calc(56 * var(--screen-pt))}.demand output{color:var(--gold);text-align:right}
+.demand input{display:block;width:100%;accent-color:var(--gold);margin:5px 0 2px;cursor:pointer}.demand input:disabled{cursor:default}
+.ticks{display:flex;justify-content:space-between;gap:4px;font-size:calc(48 * var(--screen-pt));color:#ded4bd}
 .table-guide{padding:10px 15px 11px;border-top:1px solid #ac9577;background:#e7dbc5}
 .table-guide h2,.flow-title h2{font:700 1rem/1.1 var(--head);text-transform:uppercase;margin:0 0 7px}
 .table-guide ol{margin:0;padding-left:1.2em;display:flex;flex-wrap:wrap;gap:4px 26px;font-size:.86rem;line-height:1.4}
@@ -355,6 +355,11 @@ html{scrollbar-gutter:stable}
   <button type="button" class="income-open" id="income-open" aria-haspopup="dialog" aria-controls="income-dialog" hidden>Vom Rohstoff zum Ladenpreis</button>
   <button type="button" class="screen-action" id="herd-open" aria-controls="stats-view" hidden>Statistik ansehen · Tierbestände</button>
 </div>
+<div class="demand">
+<label for="demand"><span>Wie viele kaufen ähnlich?</span><span class="stable-copy demand-output"><output id="people" for="demand">Etikett wählen</output></span></label>
+<input id="demand" type="range" min="0" max="4" value="0" step="1" disabled>
+<div class="ticks" aria-hidden="true"><span>Ein Kauf</span><span>Viele Käufe</span><span>Sehr viele</span></div>
+</div>
 </div>
 <section class="stats-view" id="stats-view" aria-labelledby="stat-title" hidden>
   <div class="eyebrow" id="stat-kicker"></div>
@@ -374,12 +379,6 @@ html{scrollbar-gutter:stable}
   <button class="screen-action screen-back" type="button" id="stat-close">Zurück zum Szenario</button>
 </section>
 </div>
-<div class="demand">
-<label for="demand"><span>Wie viele kaufen ähnlich?</span><span class="stable-copy demand-output"><output id="people" for="demand">Etikett wählen</output></span></label>
-<input id="demand" type="range" min="0" max="4" value="0" step="1" disabled>
-<div class="ticks" aria-hidden="true"><span>Ein Kauf</span><span>Viele Käufe</span><span>Sehr viele</span></div>
-</div>
-
     </section>
   </div>
   <section class="table-guide" aria-labelledby="guide-title">
