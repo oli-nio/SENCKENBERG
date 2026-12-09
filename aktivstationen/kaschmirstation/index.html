@@ -265,6 +265,29 @@ html{scrollbar-gutter:stable}
 
 .scanner-notice{position:fixed;z-index:5;right:clamp(10px,3vw,34px);bottom:clamp(10px,3vw,32px);max-width:calc(100% - 24px);padding:10px 14px;border:1px solid #d5bd8d;border-radius:4px;background:#283b32;color:#fff4da;box-shadow:0 3px 12px #29231c38;font-size:.95rem;font-weight:700;pointer-events:none}
 .scanner-notice[data-result="error"]{background:#713a2a}
+
+.material-screen{display:flex;flex-direction:column;min-height:0;gap:clamp(7px,4cqw,17px);overflow:auto;scrollbar-width:thin;padding:0 2px 2px}
+.material-screen header h2{margin-block:4px 0}
+.material-screen p,.material-screen li,.material-screen dt,.material-screen dd{font-size:calc(56 * var(--screen-pt));line-height:1.28;margin:0}
+.material-screen a{color:var(--gold);text-underline-offset:2px}
+.material-screen .material-source,.material-screen .material-caption{font-size:calc(48 * var(--screen-pt));color:#d8d1bc}
+.material-screen .screen-action{align-self:flex-start;border-color:#bfaa83;margin-top:auto}
+.material-key{border-block:1px solid #7d8270;padding-block:9px}
+.material-key strong{display:block;color:var(--gold);font-size:calc(94 * var(--screen-pt));line-height:1.1;margin-bottom:3px}
+.material-yield-bars{display:grid;gap:8px;margin:0}
+.material-yield-bars>div{font-size:calc(56 * var(--screen-pt));display:grid;grid-template-columns:1fr auto;gap:3px 7px}
+.material-yield-bars strong{font-variant-numeric:tabular-nums;color:var(--gold)}
+.material-mass-bar{grid-column:1/-1;height:clamp(4px,2.4cqw,9px);border-radius:1px;background:#455449;overflow:hidden}
+.material-mass-bar span{display:block;width:var(--yield);height:100%;background:#dfad75}
+.material-process{display:grid;gap:0;list-style:none;padding:0;margin:0}
+.material-process li{display:grid;gap:3px;padding:8px 0;border-top:1px solid #7d8270}
+.material-process strong{color:var(--gold)}
+.material-yarn{height:clamp(25px,14cqw,56px);border-block:1px solid #7d8270;display:grid;align-content:center;gap:2px;padding:5px 0}
+.material-yarn span{display:block;height:4px;background:repeating-linear-gradient(110deg,#c59a69 0 3px,#edca94 3px 6px);border-radius:5px}
+.material-yarn span:nth-child(2){margin-inline-start:5%}
+.material-yarn span:nth-child(3){margin-inline-start:10%}
+.material-yarn span:last-child{height:7px;margin:2px 0 0 20%;background:repeating-linear-gradient(120deg,#977045 0 3px,#edca94 3px 7px)}
+
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -343,7 +366,14 @@ html{scrollbar-gutter:stable}
     </section>
     <section class="right-bay" aria-label="Hochkantmonitor und Nachfrageregler">
       <div class="monitor system-screen">
-<div class="scenario-view" id="scenario-view">
+<section class="material-screen" id="start-view" aria-labelledby="right-start-title">
+  <header><h2 id="right-start-title">Kaschmir entdecken</h2></header>
+  <ul class="material-process">
+    <li><strong>Kleidungsstück scannen</strong><span>Sieh, wie sich die Nachfrage auf Herden und Weiden auswirken kann.</span></li>
+    <li><strong>Materialprobe scannen</strong><span>Entdecke den Weg von der Faser zum Garn.</span></li>
+  </ul>
+</section>
+<div class="scenario-view" id="scenario-view" hidden>
 <div class="eyebrow">Qualitatives Szenario</div><h2>Nachfrage und Steppe</h2>
 <div class="stable-copy"><p class="system-state" id="system-state">Ausgangsansicht · Knoten antippen</p></div>
 <div class="network" id="network" aria-label="Interaktive Systemkarte">
@@ -361,6 +391,35 @@ html{scrollbar-gutter:stable}
 <div class="ticks" aria-hidden="true"><span>Ein Kauf</span><span>Viele Käufe</span><span>Sehr viele</span></div>
 </div>
 </div>
+<section class="material-screen" id="fiber-view" aria-labelledby="fiber-view-title" hidden>
+  <header><div class="eyebrow">Verarbeitung · Enthaaren</div><h2 id="fiber-view-title">Was bleibt von einem Kilo?</h2></header>
+  <p>Beim Waschen gehen Schmutz und andere Rückstände ab. Beim Enthaaren wird das gröbere Deckhaar vom feinen Unterhaar getrennt.</p>
+  <div class="material-yield-bars" aria-label="Mengen im Studienbeispiel">
+    <div><span>Rohkaschmir</span><strong>1.000 g</strong><div class="material-mass-bar" aria-hidden="true"><span style="--yield:100%"></span></div></div>
+    <div><span>Nach dem Waschen</span><strong>700 g</strong><div class="material-mass-bar" aria-hidden="true"><span style="--yield:70%"></span></div></div>
+    <div><span>Nach dem Enthaaren</span><strong>525 g</strong><div class="material-mass-bar" aria-hidden="true"><span style="--yield:52.5%"></span></div></div>
+  </div>
+  <p class="material-source">Rechenbeispiel zur mongolischen Verarbeitung. <a href="https://www.researchgate.net/publication/384074811_Cashmere_value_chain_analyses_in_Mongolia" target="_blank" rel="noopener">Studie · Abb. 2-12</a></p>
+  <button class="screen-action" type="button" data-material-stat="fiber" aria-controls="stats-view">Rohwollpreis ansehen</button>
+</section>
+<section class="material-screen" id="carded-view" aria-labelledby="carded-view-title" hidden>
+  <header><div class="eyebrow">Verarbeitung · Kardieren</div><h2 id="carded-view-title">Vom Büschel zum Band</h2></header>
+  <ol class="material-process">
+    <li><strong>Lose Fasern</strong><span>Die enthaarten Fasern kommen als lockere Büschel in die Karde.</span></li>
+    <li><strong>Walzen öffnen</strong><span>Besetzte Walzen lösen die Büschel auf und verteilen die Fasern gleichmäßig.</span></li>
+    <li><strong>Band bilden</strong><span>Die Fasern werden zu einem fortlaufenden Band zusammengeführt.</span></li>
+  </ol>
+  <div class="material-key"><strong>Gramm pro Meter</strong><p>Das Gewicht pro Meter beschreibt, wie viel Faser das Band zur nächsten Stufe mitbringt. Der Messwert dieser Probe steht noch aus.</p></div>
+  <button class="screen-action" type="button" data-material-stat="carded" aria-controls="stats-view">Kardieren in der Wertschöpfungskette</button>
+</section>
+<section class="material-screen" id="yarn-view" aria-labelledby="yarn-view-title" hidden>
+  <header><div class="eyebrow">Verarbeitung · Spinnen</div><h2 id="yarn-view-title">Wie hält der Faden zusammen?</h2></header>
+  <div class="material-yarn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <p>Beim Spinnen werden Fasern zu einem dünnen Strang verzogen und verdreht. Die Drehung gibt dem Faden Zusammenhalt.</p>
+  <div class="material-key"><strong>Meter pro 100 g</strong><p>Je länger der Faden bei gleichem Gewicht, desto feiner ist das Garn. Der Messwert dieser Probe steht noch aus.</p></div>
+  <p class="material-caption">Das Garn kann nun zu einem Textil gestrickt oder gewebt werden.</p>
+  <button class="screen-action" type="button" data-material-stat="yarn" aria-controls="stats-view">Spinnen in der Wertschöpfungskette</button>
+</section>
 <section class="stats-view" id="stats-view" aria-labelledby="stat-title" hidden>
   <div class="eyebrow" id="stat-kicker"></div>
   <h2 id="stat-title" tabindex="-1"></h2>
@@ -426,7 +485,7 @@ html{scrollbar-gutter:stable}
 </div>
 <section class="flow" aria-labelledby="logic">
 <div class="flow-title"><h2 id="logic">Wie die Station reagiert</h2><button class="reset" type="button" id="reset">Neu starten</button></div>
-<details><summary>Scan und Produktwechsel</summary><p>Der Barcode wählt ein Produkt. Links erscheint das zugehörige Profil. Rechts bleibt das Systemnetz sichtbar. Beim Wechsel auf ein anderes Produkt übernimmt die Demo die eingestellte Kaufmenge, damit man den Faserbedarf vergleichen kann. Ein Materialetikett öffnet auf dem kleinen Monitor den passenden Verarbeitungsschritt. Rechts bleibt das zuletzt gewählte Nachfrageszenario sichtbar. Die Statistik öffnet sich auf dem großen Monitor. Beim Zurückwechseln bleibt die Kaufmenge erhalten. Ein unbekannter Code lässt die aktuelle Ansicht stehen.</p></details>
+<details><summary>Scan und Produktwechsel</summary><p>Der Barcode wählt ein Produkt. Links erscheint das zugehörige Profil. Rechts erscheint „Nachfrage und Steppe“. Beim Wechsel auf ein anderes Produkt übernimmt die Demo die eingestellte Kaufmenge. Ein Materialetikett zeigt links die Probe und rechts ihren Verarbeitungsschritt. Vertiefungen öffnen sich auf dem großen Monitor und führen zur jeweiligen Objektansicht zurück. Ein unbekannter Code lässt die aktuelle Ansicht stehen.</p></details>
 <details><summary>Rechnung und Systemreaktion</summary><p>Die Demo multipliziert die Kaschmirmasse pro Stück mit der gewählten Anzahl an Käufen. Die Rechnung nutzt 250 g für den Pullover, 120 g für den Schal und 80 g für die Mütze als Beispielwerte. Herkunft, Verarbeitung und Herstellung werden am konkreten Ausstellungsstück geprüft. Das Ziegensymbol am Produkttitel zeigt den Anteil pro Stück. Die Rechnung verwendet eine frei gewählte Demomenge von 300 g Faser je Ziege und Jahr.</p><p>Die Knoten zeigen am Beispiel, wo höherer Faserbedarf etwas verändern könnte. Wächst eine Blase, nimmt der dargestellte Faktor zu. Schrumpft sie, nimmt er ab. Klima bleibt eine Rahmenbedingung. Die Schwellen für die Animation sind frei gewählte Demowerte.</p></details>
 <details><summary>Offen für die reale Station</summary><ul><li>Ausstellungsprodukte, Barcodes, Kaschmiranteil und Angaben zur Lieferkette festlegen.</li><li>Wirkungsbeziehungen und ihre Darstellung fachlich abstimmen.</li><li>Scanner und Schieber am Aufbau testen und Rückkehr in den Startbildschirm festlegen.</li></ul></details>
 </section>
@@ -639,7 +698,7 @@ const materialFigures = {
   carded: ['Gramm pro Meter', 'Messwert der Probe offen'],
   yarn: ['Meter pro 100 g', 'Messwert der Probe offen']
 };
-let rightView = 'scenario';
+let rightView = 'start';
 let statTrigger = null;
 let chartIndex = 0;
 let activeSeries = new Set();
@@ -882,23 +941,32 @@ function buildStatistics(view, step) {
   renderChart();
 }
 
-function showStatistics(view, trigger, step = 'raw') {
+const rightPanels = {
+  start:byId('start-view'),
+  scenario:byId('scenario-view'),
+  fiber:byId('fiber-view'),
+  carded:byId('carded-view'),
+  yarn:byId('yarn-view')
+};
+
+function setRightView(view) {
   rightView = view;
+  for (const [id,panel] of Object.entries(rightPanels)) panel.hidden = id !== view;
+  byId('stats-view').hidden = !statistics[view];
+  byId('demand').disabled = view !== 'scenario' || !product;
+}
+
+function showStatistics(view, trigger, step = 'raw') {
+  setRightView(view);
   statTrigger = trigger;
-  byId('scenario-view').hidden = true;
-  byId('stats-view').hidden = false;
-  byId('demand').disabled = true;
+  byId('stat-close').textContent = material ? 'Zurück zur Materialprobe' : 'Zurück zum Szenario';
   buildStatistics(view,step);
   byId('stats-view').scrollTop = 0;
   byId('stat-title').focus();
 }
 
-function showScenario(restoreFocus = false) {
-  if (rightView === 'scenario') return;
-  rightView = 'scenario';
-  byId('scenario-view').hidden = false;
-  byId('stats-view').hidden = true;
-  byId('demand').disabled = !product;
+function showSelection(restoreFocus = false) {
+  setRightView(material || (product ? 'scenario' : 'start'));
   if (restoreFocus && statTrigger) statTrigger.focus();
   statTrigger = null;
 }
@@ -912,7 +980,7 @@ function renderObjectStatistic(showProduct) {
   byId('material-label').textContent = figure?.[1] ?? '';
   byId('yield-bar').hidden = material !== 'fiber';
   byId('yield-source').hidden = material !== 'fiber';
-  button.textContent = material === 'fiber' ? 'Rohwollpreis' : 'Wertschöpfung';
+  button.hidden = Boolean(figure);
 }
 
 
@@ -963,8 +1031,8 @@ function render() {
 
 const materialButtons = document.querySelectorAll('.material-choice');
 function selectMaterial(id) {
-  showScenario();
   material = id;
+  showSelection();
   byId('scan-status').textContent = '';
   render();
 }
@@ -973,12 +1041,15 @@ for (const button of materialButtons) {
   button.addEventListener('click',() => selectMaterial(button.dataset.material));
 }
 byId('income-open').addEventListener('click',() => byId('income-dialog').showModal());
-byId('stat-launch').addEventListener('click',event => {
-  const view = material === 'fiber' ? 'price' : 'chain';
-  showStatistics(view,event.currentTarget,material || 'raw');
-});
+byId('stat-launch').addEventListener('click',event => showStatistics('chain',event.currentTarget));
+for (const button of document.querySelectorAll('[data-material-stat]')) {
+  button.addEventListener('click',() => {
+    const step = button.dataset.materialStat;
+    showStatistics(step === 'fiber' ? 'price' : 'chain',button,step);
+  });
+}
 byId('herd-open').addEventListener('click',event => showStatistics('herd',event.currentTarget));
-byId('stat-close').addEventListener('click',() => showScenario(true));
+byId('stat-close').addEventListener('click',() => showSelection(true));
 byId('chart-year').addEventListener('change',event => {
   chartIndex = Number(event.currentTarget.value);
   renderChart();
@@ -994,9 +1065,9 @@ byId('chain-list').replaceChildren(...chainSteps.map(step => {
 }));
 
 function selectProduct(id) {
-  showScenario();
   product = id;
   material = null;
+  showSelection();
   byId('scan-status').textContent = '';
   cancelBubblePulses();
   render();
@@ -1134,9 +1205,9 @@ byId('reset').addEventListener('click',() => {
   clearTimeout(noticeTimer);
   scannerNotice.hidden = true;
   scannerNotice.textContent = '';
-  showScenario();
   product = null;
   material = null;
+  showSelection();
   factor = 'demand';
   byId('demand').value = '0';
   byId('code').value = '';
