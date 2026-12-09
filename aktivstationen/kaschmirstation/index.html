@@ -74,19 +74,44 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 .explanation{border-top:1px solid #7d8270;padding:8px 0 0;min-height:75px;font-size:.9rem}.explanation strong{color:var(--gold)}.explanation p{margin:2px 0 0}
 
 .product-screen{width:min(100%,302px)}
+.product-screen #product-description{max-width:100%}
+.product-copy{min-width:0}
+.product-copy .product-description-stack{min-width:0}
 .product-profile{border-top:1px solid #c3ad90;margin-top:8px;padding-top:6px}
 .profile-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
 .profile-route dt{font-size:.7rem;line-height:1.15;font-weight:700;color:#584231;overflow-wrap:anywhere}
 .profile-route dd{font-size:.67rem;line-height:1.2;color:#574c3d;margin:3px 0 0}
 .profile-note{margin-top:5px!important;font-size:.7rem!important}
-.lower-panel.materials{display:block;padding:9px clamp(8px,2vw,24px) 11px;background:#d8b58c}
-.materials h2{margin:0 0 6px;font-size:.87rem;letter-spacing:.035em}
-.material-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.material-choice{display:grid;justify-items:center;align-content:center;gap:4px;min-height:59px;padding:4px 2px;color:#47382b;border:1px solid #9b7955;border-radius:3px;background:#f3e5cd;text-align:center;font-size:.75rem;line-height:1.1;font-weight:700}
-.material-choice:hover,.material-choice[aria-pressed=true]{background:#fff4dc;border-color:#8d4829}
-.material-choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px #8d4829}
-.material-sw{display:block;width:40px;height:20px;fill:none;stroke:#8b5a40;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.material-text{margin:7px 0 0;min-height:2.5em;color:#3f3024;font-size:.79rem;line-height:1.3}
+.left-bay{container-type:inline-size}
+.product-items{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);grid-template-rows:auto auto;gap:3px clamp(4px,1.6vw,18px);align-items:end}
+.tag.pullover{grid-area:1/1/3/2;align-self:stretch}
+.tag.muetze{grid-area:1/2}
+.tag.schal{grid-area:2/2}
+.pullover .garment{height:clamp(148px,23vw,300px)}
+.muetze .garment{height:clamp(43px,8.2vw,103px);margin-top:0}
+.schal .garment{height:clamp(70px,12.4vw,160px);margin-top:0}
+.pullover .fabric,.schal .fabric{fill:#4a392e}
+.pullover .garment,.schal .garment{stroke:#92775d}
+.muetze .fabric{fill:#fff6e6}
+.worktop{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1.42fr) minmax(0,1fr);align-items:end;gap:clamp(5px,1.3vw,15px);padding:12px clamp(8px,2.1vw,30px) 2px;margin-top:auto}
+.worktop .product-screen{width:100%;max-width:302px;justify-self:start}
+.scanner{display:grid;place-items:end center;padding:3px 1px;color:#403127;background:transparent;border:1px solid transparent;border-radius:4px}
+.scanner:hover{background:#fff5da63;border-color:#ad8e6e}
+.scanner svg{width:100%;max-width:30px}
+.table-materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:3px}
+.material-choice{display:grid;justify-items:center;gap:3px;min-width:0;padding:4px 1px 3px;border:1px solid transparent;border-radius:4px;background:transparent;color:#644735}
+.material-choice:hover,.material-choice[aria-pressed=true]{background:#fff0d58c;border-color:#9a5329}
+.material-sw{display:block;width:100%;max-width:56px;height:auto;fill:#d7b68a;stroke:#8b5a40;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.material-choice:nth-child(1) .material-sw{width:66%}
+.material-choice:nth-child(2) .material-sw{width:84%}
+.material-choice .garment-label{max-width:100%;padding:4px 3px;overflow-wrap:anywhere;font-size:clamp(.65rem,1vw,.77rem)}
+.material-choice .barcode{width:21px;height:9px}
+.lower-panel{display:block}
+@container(max-width:500px){
+  .worktop{grid-template-columns:34px minmax(0,1fr)}
+  .worktop .product-screen{justify-self:start}
+  .table-materials{grid-column:2;max-width:245px}
+}
 .income-open{display:block;margin:8px 0 0;padding:5px 8px;min-height:35px;border:1px solid #d5b684;border-radius:3px;background:transparent;color:var(--gold);font-size:.82rem;font-weight:700;text-align:left}
 .income-open:hover{background:#efd29a26}.income-open:focus-visible{outline-color:var(--gold)}
 .chain-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px 18px;background:#f7f1e4;color:var(--ink);border:4px solid #8e6e4c;border-radius:5px;box-shadow:0 12px 35px #32251e59}
@@ -109,21 +134,83 @@ html{scrollbar-gutter:stable}
 .scan-feedback{margin-top:5px}
 .scan-feedback .status{display:block;min-block-size:1lh;margin:0}
 
-.goat-chart{display:grid;grid-template-columns:1fr 1.15fr;gap:4px 7px;margin-top:8px;padding-top:5px;border-top:1px solid #c3ad90}
-.goat-chart[hidden]{display:grid!important;visibility:hidden}
-.goat-metric{min-width:0}
-.goat-visual{display:flex;align-items:center;height:29px;gap:2px}
-.goat-visual svg{display:block;width:40px;height:29px;flex:none;overflow:visible}
-.goat-group svg{width:calc((100% - 6px)/4);max-width:35px}
+.worktop .product-screen{aspect-ratio:16/9;min-height:0;padding:6px 8px;container-type:inline-size;overflow:auto;scrollbar-width:thin}
+.product-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:4px;min-height:28px}
+.product-screen .eyebrow{font-size:clamp(.56rem,3.8cqw,.69rem)}
+.product-screen h2{margin:2px 0;font-size:clamp(.76rem,6.1cqw,1.15rem);line-height:1.04}
+.product-screen p,.profile-note{font-size:clamp(.59rem,4cqw,.73rem)!important;line-height:1.24}
+.product-profile{margin-top:4px;padding-top:3px}
+.profile-route dt,.profile-route dd{font-size:clamp(.54rem,3.8cqw,.68rem)}
+.profile-route dd{margin-top:1px}
+.profile-note{margin-top:3px!important}
+.product-screen .readout{margin-top:4px;gap:4px}
+.product-screen .readout strong{font-size:clamp(.67rem,5.1cqw,.96rem);min-block-size:0;line-height:1.05}
+.product-screen .readout small{font-size:clamp(.53rem,3.65cqw,.66rem);line-height:1.12}
+.product-goat{display:flex;align-items:center;gap:2px;color:#554b3c;white-space:nowrap;line-height:1.05}
+.product-goat[hidden]{display:flex!important;visibility:hidden}
+.product-goat svg:not([width="0"]){width:clamp(24px,15cqw,40px);height:auto;overflow:visible}
+.product-goat strong,.product-goat small{display:block;font-size:clamp(.53rem,3.65cqw,.67rem)}
+.product-goat strong{font-variant-numeric:tabular-nums}
 .goat-shape{fill:#e2d5be}
 .goat-fill{fill:#a6512f}
 .goat-outline{fill:none;stroke:#654530;stroke-width:1.4;stroke-linejoin:round}
-.goat-group svg[data-inactive]{visibility:hidden}
-.goat-value,.goat-label,.goat-scale{white-space:nowrap}
-.goat-value{font-size:.76rem;line-height:1.35;font-variant-numeric:tabular-nums}
-.goat-label,.goat-scale,.goat-note{display:block;color:#554b3c;font-size:.67rem;line-height:1.3}
-.goat-scale{grid-column:2}
-.goat-note{grid-column:1/-1}
+
+.system-screen{width:100%;aspect-ratio:9/16;min-height:0;display:flex;flex-direction:column}
+.system-screen .network{flex:1 1 auto;height:auto;min-height:0}
+.system-screen .explanation{min-height:0;font-size:clamp(.72rem,4.1cqw,.9rem)}
+.system-screen .income-open{min-height:27px;font-size:clamp(.68rem,3.9cqw,.82rem);margin-top:6px}
+ 
+/* Both monitor frames keep their shape when their content changes. */
+.worktop .product-screen{display:flex;flex-direction:column;gap:3px;scrollbar-gutter:stable}
+.product-screen .product-heading{min-height:22px}
+.product-screen .product-copy{min-height:0}
+.product-screen .product-copy:has(.product-profile[hidden]){display:none}
+.product-screen #product-description[hidden]{display:none!important}
+.product-screen .readout[hidden]{display:none!important}
+.product-screen .product-description-stack{display:block}
+.product-stat{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 6px;margin-top:auto}
+.product-stat strong,.product-stat small{display:block;line-height:1.15}
+.product-stat strong{font-size:clamp(.65rem,5cqw,.95rem);color:#713b24}
+.product-stat small{font-size:clamp(.53rem,3.8cqw,.68rem)}
+.yield-bar{height:5px;border-radius:4px;overflow:hidden;background:#e2cba8;margin:3px 0}
+.yield-source{font-size:clamp(.53rem,3.8cqw,.68rem);color:#713b24;line-height:1.1;display:block}
+.yield-bar span{display:block;height:100%;width:52.5%;background:#a14d29}
+.stat-launch,.screen-action,.chart-toggle,.chain-step,.chart-year select{font:inherit;border:1px solid currentColor;border-radius:3px;background:transparent;cursor:pointer}
+.stat-launch{justify-self:end;padding:4px 5px;color:#764021;font-size:clamp(.58rem,3.8cqw,.72rem);font-weight:700;line-height:1.1}
+.stat-launch:hover{background:#ebdcc1}
+.screen-action,.chart-toggle,.chain-step{color:inherit;text-align:left;padding:5px 7px;font-size:clamp(.7rem,4cqw,.86rem);line-height:1.2}
+.screen-action:hover,.chart-toggle:hover,.chart-toggle[aria-pressed=true],.chain-step:hover,.chain-step[aria-pressed=true]{background:#efd29a26}
+.system-screen{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.system-screen>*{grid-area:1/1}
+.scenario-view,.stats-view{display:flex;flex-direction:column;min-height:0}
+.stats-view{overflow:auto;scrollbar-width:thin;padding:0 2px 2px;gap:6px}
+.stats-view h2{margin:2px 0}
+.stats-view p{margin:0;font-size:clamp(.72rem,4.2cqw,.9rem);line-height:1.3}
+.stats-view a{color:var(--gold);text-underline-offset:2px}
+.statistics-chart{margin:0}
+.statistics-chart svg{width:100%;height:auto;display:block;font:10px var(--type);fill:#e2d9c4;overflow:visible}
+.statistics-chart .gridline{stroke:#748376;opacity:.5}
+.statistics-chart .chart-marker{stroke:#eddbb7;opacity:.48;stroke-dasharray:3 3}
+.chart-controls,.chain-list{display:flex;flex-wrap:wrap;gap:4px}
+.chart-toggle{display:inline-flex;align-items:center;gap:4px;padding:4px 6px}
+.chart-toggle span{width:.65em;height:.65em;border-radius:50%;background:var(--series-color)}
+.chart-year{display:flex;align-items:center;gap:6px;font-size:.81rem}
+.chart-year select{color:var(--cream);padding:3px 5px;background:#293630}
+.chart-values{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin:0;font-size:clamp(.7rem,4cqw,.84rem)}
+.chart-values dt,.chart-values dd{margin:0}
+.chart-values dd{font-variant-numeric:tabular-nums}
+.stats-source{margin-top:auto!important;font-size:clamp(.64rem,3.6cqw,.79rem)!important}
+.screen-back{align-self:flex-start;border-color:#bfaa83;margin-top:3px}
+.chain-list{display:grid;grid-template-columns:1fr 1fr}
+.chain-step[aria-pressed=true]{border-color:#f0c484;color:#f0d39f}
+.chain-detail{border-top:1px solid #7d8270;padding-top:7px;display:grid;gap:5px}
+.chain-detail strong{color:var(--gold)}
+.scenario-actions{display:grid;min-height:28px;margin-top:5px}
+.scenario-actions>*{grid-area:1/1;justify-self:start;margin:0!important}
+@container(max-width:500px){
+  .worktop .product-screen{grid-column:2}
+}
+
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -147,15 +234,23 @@ html{scrollbar-gutter:stable}
   <div class="station" aria-label="Ansicht der Kaschmirstation">
     <section class="left-bay" aria-label="Kleidungsstücke und Produktmonitor">
       <div class="product-items" aria-label="Kleidungsstücke scannen">
-        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="0 0 100 118" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Mütze</span></button>
-        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 112 210" aria-hidden="true"><path d="M55 12V5m-2 6c-7 9-27 8-34 20m37-19c7 9 23 8 33 20"/><path class="fabric" d="M24 37c-8 22-3 39-4 67l-5 72c10 7 27 9 38 3l2-70 3 75c11 6 29 5 39-1l-5-81c-2-23 4-49-6-66-7-11-18-17-31-17S30 25 24 37Z"/><path d="M24 39c6 32 18 42 32 46 14-4 27-16 31-45M30 32c3 23 12 36 26 47 14-13 25-26 26-46M39 26c-1 14 7 27 17 31 12-4 17-17 17-30M34 28c10 9 33 11 44 2M42 25c7 2 21 2 28 0M30 64c1 43-2 70-4 112m17-102c-2 41-4 75-4 104m33-103 6 110m4-120 6 117M18 178l-1 16m6-14-1 17m6-16v16m6-15-1 17m6-17v17m7-18-1 16m5-18v17m11-10v14m6-13v15m7-15v15m6-15 1 15m6-16 1 16m5-18 1 15"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Schal</span></button>
         <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 244" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Pullover</span></button>
+        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="0 0 100 118" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Mütze</span></button>
+        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 150 178" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Schal</span></button>
       </div>
-      <div class="product-console"><div class="monitor product-screen" aria-live="polite">
+      <div class="worktop">
+<button class="scanner" id="scanner" type="button" aria-label="Scanner – Testbarcode eingeben" aria-controls="test-scan"><svg viewBox="0 0 34 65" aria-hidden="true"><path d="M5 8C5 4 10 2 17 2c8 0 13 3 13 8v6c0 3-3 5-8 6l-2 24h-8l-1-24c-4-1-6-3-6-6Z" fill="currentColor"/><path d="M15 44c0 10 2 15 10 17M3 62h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 10h14" stroke="#f0ddba" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="monitor product-screen" aria-live="polite">
 <div class="stable-copy"><div class="eyebrow" id="product-kicker">Bereit zum Scannen</div></div>
-<div class="stable-copy"><h2 id="product-name">Wähle ein Etikett</h2></div>
-<div class="stable-copy">
-<p id="product-description">An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.</p>
+<div class="product-heading">
+  <div class="stable-copy"><h2 id="product-name">Wähle ein Etikett</h2></div>
+  <div class="product-goat" id="goat-chart" hidden>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><path id="goat-silhouette" d="M8 16 4 10l2-1 6 5c7-4 17-3 23-1l5-3 3-6h2l-1 7 3 1 4-6 2 1-3 7 4 3 2 4-3 2-6-2-2 5-2-3-3 5-2 8h-3l1-9-5-3-4 3-1 9h-3l-1-9-11-2-2 9H8l1-12Z"/></defs></svg>
+    <svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-piece"><rect data-fill="piece" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-piece)"/><use class="goat-outline" href="#goat-silhouette"/></svg>
+    <span><strong id="goat-piece"></strong><small>je Stück</small></span>
+  </div>
+</div>
+<div class="stable-copy product-copy">
 <div class="product-profile" id="product-profile" hidden>
 <dl class="profile-route">
   <div><dt>Faserherkunft</dt><dd>Offen</dd></div>
@@ -169,35 +264,24 @@ html{scrollbar-gutter:stable}
 <div><strong id="fiber-piece"></strong><small>Kaschmir pro Stück</small></div>
 <div><strong id="fiber-total"></strong><small>Faserbedarf im Beispiel</small></div>
 </div>
-<div class="goat-chart" id="goat-chart" hidden>
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><path id="goat-silhouette" d="M8 16 4 10l2-1 6 5c7-4 17-3 23-1l5-3 3-6h2l-1 7 3 1 4-6 2 1-3 7 4 3 2 4-3 2-6-2-2 5-2-3-3 5-2 8h-3l1-9-5-3-4 3-1 9h-3l-1-9-11-2-2 9H8l1-12Z"/></defs></svg>
-<div class="goat-metric">
-  <span class="goat-label">Ziegen je Stück</span>
-  <span class="goat-visual"><svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-piece"><rect data-fill="piece" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-piece)"/><use class="goat-outline" href="#goat-silhouette"/></svg></span>
-  <strong class="goat-value" id="goat-piece"></strong>
+<p id="product-description">Wähle ein Kleidungsstück oder eine Materialprobe.</p>
+<div class="product-stat" id="product-stat" hidden>
+  <div id="material-number" hidden><strong id="material-value"></strong><small id="material-label"></small><div class="yield-bar" id="yield-bar" aria-hidden="true" hidden><span></span></div><a id="yield-source" class="yield-source" href="https://www.researchgate.net/publication/384074811_Cashmere_value_chain_analyses_in_Mongolia" target="_blank" rel="noopener" hidden>Studie · Abb. 2-12</a></div>
+  <button type="button" class="stat-launch" id="stat-launch" aria-controls="stats-view">Statistik ansehen</button>
 </div>
-<div class="goat-metric">
-  <span class="goat-label">Ziegen für alle Käufe</span>
-  <span class="goat-visual goat-group" id="goat-group"><svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-0"><rect data-fill="0" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-0)"/><use class="goat-outline" href="#goat-silhouette"/></svg><svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-1"><rect data-fill="1" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-1)"/><use class="goat-outline" href="#goat-silhouette"/></svg><svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-2"><rect data-fill="2" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-2)"/><use class="goat-outline" href="#goat-silhouette"/></svg><svg viewBox="1 1 57 37" aria-hidden="true" focusable="false"><defs><clipPath id="goat-clip-3"><rect data-fill="3" x="4" y="0" width="0" height="38"/></clipPath></defs><use class="goat-shape" href="#goat-silhouette"/><use class="goat-fill" href="#goat-silhouette" clip-path="url(#goat-clip-3)"/><use class="goat-outline" href="#goat-silhouette"/></svg></span>
-  <strong class="goat-value" id="goat-total"></strong>
 </div>
-<span class="goat-scale" id="goat-scale"></span>
-<small class="goat-note" id="goat-note"></small>
+<div class="table-materials" role="group" aria-label="Materialproben scannen">
+  <button class="material-choice" type="button" data-material="fiber" aria-label="Enthaarte Faser" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M9 35c-5-7 1-13 8-12-1-6 8-12 15-7 6-7 17-3 18 3 8-1 13 6 10 12 4 7-6 10-13 10H20c-5 0-9-3-11-6Z"/><path d="M13 30c6-7 10 4 15-1s9 2 14-1 9-5 14 0M19 36c8-6 13 3 21-1 5-2 10 2 14-1"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Faser</span></button>
+  <button class="material-choice" type="button" data-material="carded" aria-label="Kardenband" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M8 36c-3-9 4-13 10-14 3-11 13-15 24-11 7 3 13 9 13 16 6 9 0 15-9 15H20c-6 0-10-2-12-6Z"/><path d="M14 29c9-1 11-16 24-15 9 0 14 7 13 11M12 35c13 2 19-16 29-16 8 0 13 3 15 8M18 39c12 0 17-15 26-15 5 0 9 2 12 9M28 40c7-4 10-11 18-11 5 0 9 3 11 7"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Kardenband</span></button>
+  <button class="material-choice" type="button" data-material="yarn" aria-label="Gesponnenes Garn" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><circle cx="34" cy="24" r="20"/><path d="M17 15c7-2 26 6 35 17M21 10c13 1 24 6 32 15M28 6c9 0 19 5 24 12M15 22c9-2 25 7 34 15M15 30c7-1 20 5 26 12M20 39c-6 4-13-3-18 2"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Garn</span></button>
 </div>
-</div></div>
+</div>
       <div class="counter" aria-hidden="true"></div>
-      <section class="lower-panel materials" aria-labelledby="materials-title">
-  <h2 id="materials-title">Von der Faser zum Pullover</h2>
-  <div class="material-tabs" role="group" aria-label="Materialstufen">
-    <button class="material-choice" type="button" data-material="fiber" aria-pressed="true" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M4 13c4-8 9-6 13-1s6 4 12-5m-22 8c5-6 7-5 11 0s8 1 11-2m-23-3c3-4 8-7 13-2s7 2 11-3m-17 1c3 0 6 5 9 5s7-6 10-6"/></svg>Enthaarte Faser</button>
-<button class="material-choice" type="button" data-material="carded" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M4 12c6-11 13-9 20-5s11 5 15 0m-34 7c7-8 12-8 19-4s10 4 15 0m-34 7c7-8 12-7 19-3s10 3 15-1"/></svg>Kardenband</button>
-<button class="material-choice" type="button" data-material="yarn" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M5 10c0-5 5-7 10-7h9c7 0 12 3 12 7s-5 7-12 7h-9c-5 0-10-2-10-7Zm8-6 9 13M18 3l10 13M22 3l11 12m-27-5 6 5m21 0c4 3 6 4 8 0"/></svg>Gesponnenes Garn</button>
-  </div>
-  <div class="stable-copy"><p class="material-text" id="material-text" aria-live="polite">Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.</p></div>
-</section>
+      <div class="lower-panel" aria-hidden="true"></div>
     </section>
     <section class="right-bay" aria-label="Hochkantmonitor und Nachfrageregler">
       <div class="monitor system-screen">
+<div class="scenario-view" id="scenario-view">
 <div class="eyebrow">Qualitatives Szenario</div><h2>Nachfrage und Steppe</h2>
 <div class="stable-copy"><p class="system-state" id="system-state">Ausgangsansicht · Knoten antippen</p></div>
 <div class="network" id="network" aria-label="Interaktive Systemkarte">
@@ -205,7 +289,28 @@ html{scrollbar-gutter:stable}
 <div class="core">Mensch<br>Tier<br>Weide</div>
 </div>
 <div class="explanation" aria-live="polite"><div class="stable-copy"><strong id="node-title"></strong></div><div class="stable-copy"><p id="node-info"></p></div></div>
-<button type="button" class="income-open" id="income-open" aria-haspopup="dialog" aria-controls="income-dialog" hidden>Vom Rohstoff zum Ladenpreis</button>
+<div class="scenario-actions">
+  <button type="button" class="income-open" id="income-open" aria-haspopup="dialog" aria-controls="income-dialog" hidden>Vom Rohstoff zum Ladenpreis</button>
+  <button type="button" class="screen-action" id="herd-open" aria-controls="stats-view" hidden>Statistik ansehen · Tierbestände</button>
+</div>
+</div>
+<section class="stats-view" id="stats-view" aria-labelledby="stat-title" hidden>
+  <div class="eyebrow" id="stat-kicker"></div>
+  <h2 id="stat-title" tabindex="-1"></h2>
+  <p id="stat-context"></p>
+  <div class="chart-controls" id="chart-controls" role="group" aria-label="Tierarten einblenden" hidden></div>
+  <figure class="statistics-chart" id="chart-box" hidden>
+    <svg id="trend-chart" viewBox="0 0 300 154" role="img"></svg>
+  </figure>
+  <label class="chart-year" id="chart-year-label" hidden>Jahr <select id="chart-year"></select></label>
+  <dl class="chart-values" id="chart-values" aria-live="polite" hidden></dl>
+  <div id="chain-view" hidden>
+    <div class="chain-list" id="chain-list" role="group" aria-label="Verarbeitungsschritte"></div>
+    <div class="chain-detail" id="chain-detail" aria-live="polite"></div>
+  </div>
+  <p class="stats-source"><a id="stat-source" target="_blank" rel="noopener"></a></p>
+  <button class="screen-action screen-back" type="button" id="stat-close">Zurück zum Szenario</button>
+</section>
 </div>
 <div class="demand">
 <label for="demand"><span>Wie viele kaufen ähnlich?</span><span class="stable-copy demand-output"><output id="people" for="demand">Etikett wählen</output></span></label>
@@ -217,21 +322,21 @@ html{scrollbar-gutter:stable}
   </div>
   <section class="table-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">So probiert ihr die Station aus</h2>
-    <ol><li>Tippt auf ein Kleidungsstück. Der kleine Monitor zeigt das Produktprofil.</li><li>Verschiebt den Regler und beobachtet, wie sich die Blasen verändern.</li><li>Tippt auf eine Blase, um den Zusammenhang nachzulesen.</li></ol>
-    <details class="input-details"><summary>Testbarcode eingeben</summary>
+    <ol><li>Tippt auf ein Kleidungsstück oder eine Materialprobe. Der kleine Monitor zeigt das Profil oder den Verarbeitungsschritt.</li><li>Wählt ein Kleidungsstück und verschiebt den Nachfrageregler.</li><li>Tippt auf eine Blase, um den Zusammenhang nachzulesen.</li></ol>
+    <details class="input-details" id="test-scan"><summary>Testbarcode eingeben</summary>
 <form class="scan-form" id="scan-form"><input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="40" aria-label="Testbarcode" placeholder="z. B. 100000000001"><button type="submit">Scannen</button></form>
-<p class="subtle controls-note">Pullover 100000000001 · Schal 100000000002 · Mütze 100000000003</p>
+<p class="subtle controls-note">Pullover 100000000001 · Schal 100000000002 · Mütze 100000000003<br>Enthaarte Faser 100000000004 · Kardenband 100000000005 · Garn 100000000006</p>
 <div class="stable-copy scan-feedback"><p id="scan-status" class="status" role="status"></p></div>
 </details>
   </section>
 </div>
 <section class="flow" aria-labelledby="logic">
 <div class="flow-title"><h2 id="logic">Wie die Station reagiert</h2><button class="reset" type="button" id="reset">Neu starten</button></div>
-<details><summary>Scan und Produktwechsel</summary><p>Der Barcode wählt ein Produkt. Links erscheint das zugehörige Profil. Rechts bleibt das Systemnetz sichtbar. Beim Wechsel auf ein anderes Produkt übernimmt die Demo die eingestellte Kaufmenge, damit man den Faserbedarf vergleichen kann. Ein unbekannter Code blendet einen Hinweis ein und lässt die aktuelle Ansicht stehen.</p></details>
-<details><summary>Rechnung und Systemreaktion</summary><p>Die Demo multipliziert die Kaschmirmasse pro Stück mit der gewählten Anzahl an Käufen. Die Rechnung nutzt 250 g für den Pullover, 120 g für den Schal und 80 g für die Mütze als Beispielwerte. Herkunft, Verarbeitung und Herstellung werden am konkreten Ausstellungsstück geprüft. Die Ziegen-Symbole rechnen mit einer frei gewählten Demomenge von 300 g Faser je Ziege und Jahr. Bei vielen Käufen kann ein Symbol mehrere Ziegen darstellen.</p><p>Die Knoten zeigen am Beispiel, wo höherer Faserbedarf etwas verändern könnte. Wächst eine Blase, nimmt der dargestellte Faktor zu. Schrumpft sie, nimmt er ab. Klima bleibt eine Rahmenbedingung. Die Schwellen für die Animation sind frei gewählte Demowerte.</p></details>
+<details><summary>Scan und Produktwechsel</summary><p>Der Barcode wählt ein Produkt. Links erscheint das zugehörige Profil. Rechts bleibt das Systemnetz sichtbar. Beim Wechsel auf ein anderes Produkt übernimmt die Demo die eingestellte Kaufmenge, damit man den Faserbedarf vergleichen kann. Ein Materialetikett öffnet auf dem kleinen Monitor den passenden Verarbeitungsschritt. Rechts bleibt das zuletzt gewählte Nachfrageszenario sichtbar. Die Statistik öffnet sich auf dem großen Monitor. Beim Zurückwechseln bleibt die Kaufmenge erhalten. Ein unbekannter Code lässt die aktuelle Ansicht stehen.</p></details>
+<details><summary>Rechnung und Systemreaktion</summary><p>Die Demo multipliziert die Kaschmirmasse pro Stück mit der gewählten Anzahl an Käufen. Die Rechnung nutzt 250 g für den Pullover, 120 g für den Schal und 80 g für die Mütze als Beispielwerte. Herkunft, Verarbeitung und Herstellung werden am konkreten Ausstellungsstück geprüft. Das Ziegensymbol am Produkttitel zeigt den Anteil pro Stück. Die Rechnung verwendet eine frei gewählte Demomenge von 300 g Faser je Ziege und Jahr.</p><p>Die Knoten zeigen am Beispiel, wo höherer Faserbedarf etwas verändern könnte. Wächst eine Blase, nimmt der dargestellte Faktor zu. Schrumpft sie, nimmt er ab. Klima bleibt eine Rahmenbedingung. Die Schwellen für die Animation sind frei gewählte Demowerte.</p></details>
 <details><summary>Offen für die reale Station</summary><ul><li>Ausstellungsprodukte, Barcodes, Kaschmiranteil und Angaben zur Lieferkette festlegen.</li><li>Wirkungsbeziehungen und ihre Darstellung fachlich abstimmen.</li><li>Scanner und Schieber am Aufbau testen und Rückkehr in den Startbildschirm festlegen.</li></ul></details>
 </section>
-<footer><span>Stationsprototyp · Beispieldaten</span></footer>
+<footer><span>Bewertungsfassung · Beispielszenario und Quellenstatistiken</span></footer>
 <dialog class="chain-dialog" id="income-dialog" aria-labelledby="chain-title">
 <form method="dialog"><button class="reset" type="submit" autofocus>Schließen</button></form>
 <h2 id="chain-title">Vom Rohstoff zum Ladenpreis</h2>
@@ -260,17 +365,189 @@ const factors = [
   {id:'vegetation', label:'Vegetation', title:'Vegetation und Boden', x:57,y:87,response:-.40, text:'Wo Flächen wiederholt stark beansprucht werden, kann sich die Vegetation schlechter erholen. Das Netz zeigt diesen möglichen Rückgang.'}
 ];
 const materials = {
-  fiber: 'Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.',
-  carded: 'Beim Kardieren werden die Fasern geordnet und zu einem lockeren Band zusammengeführt.',
-  yarn: 'Beim Spinnen werden die Fasern zu Garn verdreht. Aus dem Garn lässt sich der Pullover stricken.'
+  fiber: {name:'Enthaarte Faser', step:'Enthaaren', code:'100000000004', text:'Grobe Deckhaare werden vom feinen Unterhaar getrennt.'},
+  carded: {name:'Kardenband', step:'Kardieren', code:'100000000005', text:'Walzen öffnen die Fasern und führen sie zu einem lockeren Band zusammen.'},
+  yarn: {name:'Gesponnenes Garn', step:'Spinnen', code:'100000000006', text:'Beim Spinnen werden die Fasern zu einem Faden verdreht.'}
 };
+const startingPrompt = 'Wähle ein Kleidungsstück oder eine Materialprobe.';
 const quantities = [1,10,100,1000,10000];
 const demoFiberPerGoat = 300;
-const herdGroups = [1, 5, 25, 100, 250, 1000, 2500];
 const number = new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
 const byId = id => document.getElementById(id);
 const elements = {};
+const statistics = {
+  "price": {
+    "title": "Rohwollpreis",
+    "kicker": "Marktstatistik · Mongolei",
+    "context": "Weißes Rohkaschmir in Bayan-Ölgii, 2020–2024. Nominale Jahresmittel in Tugrik (MNT).",
+    "chartUnit": "Tsd. MNT/kg",
+    "unit": "MNT/kg",
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "scale": 120,
+    "source": "NSO · Jahrbuch 2024, Tab. 17.17",
+    "url": "https://www.nso.mn/uploads/1763950654113-Mongolian%20Statistical%20Yearbook%202024.pdf#page=575",
+    "series": [
+      {
+        "id": "cashmere",
+        "label": "Weißes Rohkaschmir",
+        "color": "#f2c47d",
+        "values": [
+          54,
+          107.6,
+          91.7,
+          99,
+          112.2
+        ]
+      }
+    ]
+  },
+  "herd": {
+    "title": "Tierbestände",
+    "kicker": "Viehbestand · Mongolei",
+    "context": "Die Linie zeigt die Jahresendbestände 2021–2024. Langfristig stieg der Anteil der Ziegen am gesamten Viehbestand laut NSO von 19,8 % (1990) auf 39,8 % (2024).",
+    "chartUnit": "Mio. Tiere",
+    "unit": "Mio.",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "scale": 36,
+    "source": "NSO · Viehzählung 2024, Tab. 1",
+    "url": "https://downloads.1212.mn/LIw4s_EFj0rbSK-PjdqG-Ml32-0z_2eJB-caGto_.pdf#page=1",
+    "series": [
+      {
+        "id": "goat",
+        "label": "Ziegen",
+        "color": "#f2c47d",
+        "values": [
+          26.4561,
+          27.5694,
+          24.6182,
+          22.9194
+        ]
+      },
+      {
+        "id": "sheep",
+        "label": "Schafe",
+        "color": "#b9d19a",
+        "dash": "5 3",
+        "values": [
+          31.087,
+          32.7477,
+          29.4094,
+          24.4904
+        ]
+      },
+      {
+        "id": "horse",
+        "label": "Pferde",
+        "color": "#95c8dc",
+        "dash": "2 3",
+        "values": [
+          4.3244,
+          4.8211,
+          4.8297,
+          4.6831
+        ]
+      },
+      {
+        "id": "cattle",
+        "label": "Rinder",
+        "color": "#e5a89a",
+        "dash": "7 3",
+        "values": [
+          5.0222,
+          5.5128,
+          5.3508,
+          5.0744
+        ]
+      },
+      {
+        "id": "camel",
+        "label": "Kamele",
+        "color": "#d5bae7",
+        "dash": "1 3",
+        "values": [
+          0.454,
+          0.4705,
+          0.4739,
+          0.4806
+        ]
+      }
+    ]
+  },
+  "chain": {
+    "title": "Vom Rohstoff zum Laden",
+    "kicker": "Wertschöpfung · Mongolei",
+    "context": "Wähle einen Verarbeitungsschritt. Prozentwerte zeigen die Auslastung vorhandener Kapazitäten in der Branchenstudie 2024.",
+    "source": "Bank of Mongolia · Studie, Abb. 15",
+    "url": "https://www.mongolbank.mn/file/1406d6884e256e3eedfbb7a905898ad1/files/Presentation%201.pdf#page=11"
+  }
+};
+const chainSteps = [
+  {
+    "id": "raw",
+    "label": "Rohkaschmir",
+    "text": "Die Hirtenfamilie verkauft die gewonnene Rohfaser. Sie kann vor der weiteren Verarbeitung gesammelt und gehandelt werden."
+  },
+  {
+    "id": "wash",
+    "label": "Waschen",
+    "text": "Beim Waschen werden Schmutz und andere Rückstände aus der Rohfaser entfernt.",
+    "util": 4.7
+  },
+  {
+    "id": "fiber",
+    "label": "Enthaaren",
+    "text": "Das feine Unterhaar wird von den gröberen Deckhaaren getrennt.",
+    "util": 27
+  },
+  {
+    "id": "carded",
+    "label": "Kardieren",
+    "text": "Die Fasern werden gelockert und zu einem Band zusammengeführt.",
+    "metric": "Gramm pro Meter der Probe stehen noch aus."
+  },
+  {
+    "id": "yarn",
+    "label": "Spinnen",
+    "text": "Die Fasern werden zu Garn verdreht.",
+    "util": 18.4,
+    "metric": "Meter pro 100 g der Probe stehen noch aus."
+  },
+  {
+    "id": "knit",
+    "label": "Stricken / Weben",
+    "text": "Aus dem Garn wird ein Textil. Die Studie weist für Stricken und Weben eigene Kapazitätswerte aus.",
+    "metric": "58,8 % beim Stricken · 8,1 % beim Weben"
+  },
+  {
+    "id": "retail",
+    "label": "Verkauf",
+    "text": "Der Ladenpreis steht am Ende der Kette. Für dieses Kleidungsstück sind die Preisanteile der einzelnen Stationen offen."
+  }
+];
+const materialFigures = {
+  fiber: ['1 kg → 525 g', 'Enthaarte Faser · Studienbeispiel'],
+  carded: ['Gramm pro Meter', 'Messwert der Probe offen'],
+  yarn: ['Meter pro 100 g', 'Messwert der Probe offen']
+};
+let rightView = 'scenario';
+let statTrigger = null;
+let chartIndex = 0;
+let activeSeries = new Set();
+let chainStep = 'raw';
+
 let product = null;
+let material = null;
 let factor = 'demand';
 let demandIntensity = 0;
 let settledIntensity = 0;
@@ -383,64 +660,190 @@ function reserveCopy(id, variants) {
   }
 }
 
-reserveCopy('product-kicker', copy.kicker);
-reserveCopy('product-name', [copy.productName, ...Object.values(products).map(item => item.name)]);
+reserveCopy('product-kicker', [...copy.kicker, ...Object.values(materials).map(item => item.step)]);
+reserveCopy('product-name', [copy.productName, ...Object.values(products).map(item => item.name), ...Object.values(materials).map(item => item.name)]);
 reserveCopy('system-state', copy.systemState);
 reserveCopy('node-title', factors.map(item => item.title));
 reserveCopy('node-info', factors.map(item => item.text));
-reserveCopy('material-text', Object.values(materials));
 reserveCopy('people', [copy.demandEmpty, ...quantities.map(formatQuantity)]);
 reserveCopy('scan-status', copy.scanError);
 
 const pieceGoat = byId('goat-chart').querySelector('[data-fill=piece]');
-const herdIcons = [...byId('goat-group').querySelectorAll('svg')].map(icon => ({
-  icon,
-  fill: icon.querySelector('[data-fill]')
-}));
-byId('goat-note').textContent = 'Demo: ' + number.format(demoFiberPerGoat) + ' g je Ziege und Jahr.';
 
 function fillGoat(fill, amount) {
   fill.setAttribute('width', String(52 * Math.max(0, Math.min(1, amount))));
 }
 
-function renderGoats(gramsPerPiece, totalGrams) {
+function renderGoat(gramsPerPiece) {
   const goatsPerPiece = gramsPerPiece / demoFiberPerGoat;
-  const goatsInTotal = totalGrams / demoFiberPerGoat;
-  const groupSize = herdGroups.find(size => goatsInTotal <= herdIcons.length * size) ?? herdGroups.at(-1);
   byId('goat-chart').hidden = !gramsPerPiece;
-  byId('goat-piece').textContent = number.format(goatsPerPiece);
-  byId('goat-total').textContent = number.format(goatsInTotal);
-  byId('goat-scale').textContent = 'Je Symbol: ' + number.format(groupSize);
+  byId('goat-piece').textContent = gramsPerPiece ? number.format(goatsPerPiece) : '0,83';
   fillGoat(pieceGoat, goatsPerPiece);
-  for (const [index, {icon, fill}] of herdIcons.entries()) {
-    const amount = goatsInTotal / groupSize - index;
-    icon.toggleAttribute('data-inactive', amount <= 0);
-    fillGoat(fill, amount);
+}
+
+
+function statNode(tag, text, attrs = {}) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  return node;
+}
+
+function renderChart() {
+  const config = statistics[rightView];
+  const chart = byId('trend-chart');
+  const chartValues = byId('chart-values');
+  const visible = config.series.filter(series => activeSeries.has(series.id));
+  const svg = (tag, attrs, text = '') => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if (text) node.textContent = text;
+    return node;
+  };
+  const x = index => 34 + index * 234 / (config.years.length - 1);
+  const y = value => 124 - value / config.scale * 101;
+  chart.replaceChildren();
+  chart.setAttribute('aria-label', config.title + ' · ' + config.chartUnit);
+  chart.append(svg('text',{x:7,y:12},config.chartUnit));
+  for (const value of [0,config.scale / 3,config.scale * 2 / 3,config.scale]) {
+    const cy = y(value);
+    chart.append(svg('line',{x1:32,x2:270,y1:cy,y2:cy,class:'gridline'}));
+    chart.append(svg('text',{x:27,y:cy + 3,'text-anchor':'end'},number.format(value)));
+  }
+  config.years.forEach((year,index) => {
+    chart.append(svg('text',{x:x(index),y:143,'text-anchor':'middle'},String(year)));
+  });
+  const selectedX = x(chartIndex);
+  chart.append(svg('line',{x1:selectedX,x2:selectedX,y1:22,y2:124,class:'chart-marker'}));
+  chartValues.replaceChildren();
+  for (const series of visible) {
+    chart.append(svg('polyline',{
+      points:series.values.map((value,index) => x(index) + ',' + y(value)).join(' '),
+      fill:'none',stroke:series.color,'stroke-width':2.4,'stroke-dasharray':series.dash || 'none'
+    }));
+    chart.append(svg('circle',{cx:selectedX,cy:y(series.values[chartIndex]),r:3.3,fill:series.color,stroke:'#202b27'}));
+    const value = series.values[chartIndex] * (rightView === 'price' ? 1000 : 1);
+    chartValues.append(statNode('dt',series.label),statNode('dd',number.format(value) + ' ' + config.unit));
+  }
+  for (const button of byId('chart-controls').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(activeSeries.has(button.dataset.series)));
   }
 }
+
+function renderChain() {
+  const current = chainSteps.find(step => step.id === chainStep);
+  for (const button of byId('chain-list').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(button.dataset.step === chainStep));
+  }
+  const detail = byId('chain-detail');
+  detail.replaceChildren(statNode('strong',current.label),statNode('p',current.text));
+  if (current.util != null) {
+    detail.append(statNode('p',number.format(current.util) + ' % Kapazitätsauslastung · 2024'));
+  }
+  if (current.metric) detail.append(statNode('p',current.metric));
+  if (['fiber','carded','yarn','knit'].includes(current.id)) {
+    detail.append(statNode('p','Verarbeitungsort der ausgestellten Probe offen.'));
+  }
+}
+
+function buildStatistics(view, step) {
+  const config = statistics[view];
+  const chain = view === 'chain';
+  byId('stat-title').textContent = config.title;
+  byId('stat-kicker').textContent = config.kicker;
+  byId('stat-context').textContent = config.context;
+  byId('stat-source').href = config.url;
+  byId('stat-source').textContent = config.source;
+  byId('chain-view').hidden = !chain;
+  byId('chart-box').hidden = chain;
+  byId('chart-year-label').hidden = chain;
+  byId('chart-values').hidden = chain;
+  byId('chart-controls').hidden = view !== 'herd';
+  if (chain) {
+    chainStep = step;
+    renderChain();
+    return;
+  }
+  chartIndex = config.years.length - 1;
+  activeSeries = new Set((view === 'herd' ? config.series.slice(0,2) : config.series).map(series => series.id));
+  byId('chart-year').replaceChildren(...config.years.map((year,index) => statNode('option',String(year),{value:index})));
+  byId('chart-year').value = String(chartIndex);
+  byId('chart-controls').replaceChildren(...config.series.map(series => {
+    const button = statNode('button','',{type:'button',class:'chart-toggle','aria-pressed':'false'});
+    button.dataset.series = series.id;
+    button.style.setProperty('--series-color',series.color);
+    button.append(statNode('span','',{'aria-hidden':'true'}),series.label);
+    button.addEventListener('click',() => {
+      if (!activeSeries.has(series.id)) activeSeries.add(series.id);
+      else if (activeSeries.size > 1) activeSeries.delete(series.id);
+      renderChart();
+    });
+    return button;
+  }));
+  renderChart();
+}
+
+function showStatistics(view, trigger, step = 'raw') {
+  rightView = view;
+  statTrigger = trigger;
+  byId('scenario-view').hidden = true;
+  byId('stats-view').hidden = false;
+  byId('demand').disabled = true;
+  buildStatistics(view,step);
+  byId('stats-view').scrollTop = 0;
+  byId('stat-title').focus();
+}
+
+function showScenario(restoreFocus = false) {
+  if (rightView === 'scenario') return;
+  rightView = 'scenario';
+  byId('scenario-view').hidden = false;
+  byId('stats-view').hidden = true;
+  byId('demand').disabled = !product;
+  if (restoreFocus && statTrigger) statTrigger.focus();
+  statTrigger = null;
+}
+
+function renderObjectStatistic(showProduct) {
+  const figure = materialFigures[material];
+  const button = byId('stat-launch');
+  byId('product-stat').hidden = !figure && !(showProduct && product === 'pullover');
+  byId('material-number').hidden = !figure;
+  byId('material-value').textContent = figure?.[0] ?? '';
+  byId('material-label').textContent = figure?.[1] ?? '';
+  byId('yield-bar').hidden = material !== 'fiber';
+  byId('yield-source').hidden = material !== 'fiber';
+  button.textContent = material === 'fiber' ? 'Rohwollpreis' : 'Wertschöpfung';
+}
+
 
 function render() {
   const slider = byId('demand');
   const quantity = quantities[Number(slider.value)];
   const current = products[product];
+  const sample = materials[material];
+  const showProduct = Boolean(current && !sample);
   const total = current ? current.grams * quantity : 0;
   const intensity = Math.min(1, Math.log10(1 + total / 900) / 3.2);
   demandIntensity = intensity;
-  slider.disabled = !current;
+  slider.disabled = !current || rightView !== 'scenario';
   const demandLabel = formatQuantity(quantity);
   slider.setAttribute('aria-valuetext', demandLabel);
   byId('people').textContent = current ? demandLabel : copy.demandEmpty;
-  byId('readout').hidden = !current;
-  byId('product-profile').hidden = !current;
-  byId('product-kicker').textContent = copy.kicker[Number(Boolean(current))];
-  byId('product-name').textContent = current ? current.name : copy.productName;
-  byId('product-description').hidden = Boolean(current);
+  byId('readout').hidden = !showProduct;
+  byId('product-profile').hidden = !showProduct;
+  byId('product-kicker').textContent = sample?.step ?? copy.kicker[Number(Boolean(current))];
+  byId('product-name').textContent = sample?.name ?? current?.name ?? copy.productName;
+  byId('product-description').textContent = sample ? sample.text + ' Produktionsort offen.' : startingPrompt;
+  byId('product-description').hidden = showProduct;
   byId('fiber-piece').textContent = current ? number.format(current.grams) + ' g' : '';
   byId('fiber-total').textContent = total >= 1000 ? number.format(total / 1000) + ' kg' : number.format(total) + ' g';
-  renderGoats(current?.grams ?? 0, total);
+  renderGoat(showProduct ? current.grams : 0);
+  renderObjectStatistic(showProduct);
+  for (const button of materialButtons) button.setAttribute('aria-pressed',String(button.dataset.material === material));
   byId('system-state').textContent = copy.systemState[Number(Boolean(current))];
 
-  for (const tag of document.querySelectorAll('.tag')) tag.setAttribute('aria-pressed',String(tag.dataset.product === product));
+  for (const tag of document.querySelectorAll('.tag')) tag.setAttribute('aria-pressed',String(showProduct && tag.dataset.product === product));
   for (const item of factors) {
     const {button,edge} = elements[item.id];
     const movement = item.response * intensity;
@@ -456,23 +859,45 @@ function render() {
   byId('node-title').textContent = active.title;
   byId('node-info').textContent = active.text;
   byId('income-open').hidden = factor !== 'income';
+  byId('herd-open').hidden = factor !== 'herd';
 }
 
 const materialButtons = document.querySelectorAll('.material-choice');
 function selectMaterial(id) {
-  byId('material-text').textContent = materials[id];
-  for (const button of materialButtons) {
-    button.setAttribute('aria-pressed',String(button.dataset.material === id));
-  }
+  showScenario();
+  material = id;
+  byId('scan-status').textContent = '';
+  render();
 }
 
 for (const button of materialButtons) {
   button.addEventListener('click',() => selectMaterial(button.dataset.material));
 }
 byId('income-open').addEventListener('click',() => byId('income-dialog').showModal());
+byId('stat-launch').addEventListener('click',event => {
+  const view = material === 'fiber' ? 'price' : 'chain';
+  showStatistics(view,event.currentTarget,material || 'raw');
+});
+byId('herd-open').addEventListener('click',event => showStatistics('herd',event.currentTarget));
+byId('stat-close').addEventListener('click',() => showScenario(true));
+byId('chart-year').addEventListener('change',event => {
+  chartIndex = Number(event.currentTarget.value);
+  renderChart();
+});
+byId('chain-list').replaceChildren(...chainSteps.map(step => {
+  const button = statNode('button',step.label,{type:'button',class:'chain-step','aria-pressed':'false'});
+  button.dataset.step = step.id;
+  button.addEventListener('click',() => {
+    chainStep = step.id;
+    renderChain();
+  });
+  return button;
+}));
 
 function selectProduct(id) {
+  showScenario();
   product = id;
+  material = null;
   byId('scan-status').textContent = '';
   cancelBubblePulses();
   render();
@@ -484,14 +909,20 @@ byId('scan-form').addEventListener('submit',event => {
   event.preventDefault();
   const field = byId('code');
   const code = field.value.trim();
-  const match = Object.keys(products).find(id => products[id].code === code);
-  if (!match) {
+  const productMatch = Object.keys(products).find(id => products[id].code === code);
+  const materialMatch = Object.keys(materials).find(id => materials[id].code === code);
+  if (!productMatch && !materialMatch) {
     byId('scan-status').textContent = copy.scanError[Number(Boolean(code))];
     field.select();
     return;
   }
   field.value = '';
-  selectProduct(match);
+  if (productMatch) selectProduct(productMatch);
+  else selectMaterial(materialMatch);
+});
+byId('scanner').addEventListener('click',() => {
+  byId('test-scan').open = true;
+  byId('code').focus();
 });
 byId('demand').addEventListener('input',() => {
   cancelBubblePulses();
@@ -499,9 +930,10 @@ byId('demand').addEventListener('input',() => {
 });
 byId('demand').addEventListener('change',settleBubbles);
 byId('reset').addEventListener('click',() => {
+  showScenario();
   product = null;
+  material = null;
   factor = 'demand';
-  selectMaterial('fiber');
   byId('demand').value = '0';
   byId('code').value = '';
   byId('scan-status').textContent = '';
