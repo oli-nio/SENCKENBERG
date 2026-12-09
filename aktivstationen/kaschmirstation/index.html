@@ -314,7 +314,13 @@ html{scrollbar-gutter:stable}
   .tag.muetze .garment{width:min(100%,calc(266 * var(--module-mm)));height:calc(214 * var(--module-mm))}
   .tag.schal .garment{width:min(100%,calc(356 * var(--module-mm)));height:calc(430 * var(--module-mm))}
   .worktop{margin:0;padding-block-start:0;grid-template-columns:minmax(0,1fr) calc(82 * var(--module-mm)) calc(345 * var(--module-mm))}
-  .worktop .product-screen{width:100%;max-width:none;border-width:clamp(3px,.55vw,6px)}
+  .worktop .product-screen{width:100%;max-width:none;border-width:clamp(3px,.55vw,6px);padding:4px 6px;gap:2px}
+  .worktop .product-screen>*{flex-shrink:0}
+  .worktop .product-heading{min-height:16px}
+  .worktop .product-profile{margin-top:2px;padding-top:2px}
+  .worktop .product-profile .profile-note{display:none}
+  .worktop .readout{margin-top:2px}
+  .worktop .stat-launch{padding:2px 4px}
   .worktop .scanner svg{width:100%;max-width:calc(75 * var(--module-mm));height:auto}
   .worktop .table-materials{width:100%;max-width:calc(535 * var(--module-mm));justify-self:start}
   .worktop .material-sw{width:min(100%,calc(158 * var(--module-mm)));max-width:none}
