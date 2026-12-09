@@ -25,7 +25,7 @@ button,input{font:inherit}button,summary{cursor:pointer}button:focus-visible,sum
 .station{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);align-items:stretch;background:#d4bd9a;padding:17px 18px 0}
 .left-bay,.right-bay{position:relative;min-width:0;background:#e5cda9;border-inline:9px solid #b78f63;border-top:6px solid #c8a47a;border-bottom:5px solid #c8a47a;box-shadow:inset 2px 0 #f7e1ba,inset -2px 0 #f7e1ba}
 .left-bay{display:flex;flex-direction:column;border-right-width:5px;background:linear-gradient(90deg,#e1c49b,#ebd6b3 48%,#e6cba3)}
-.right-bay{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;border-left-width:5px;padding:clamp(17px,3vw,42px) clamp(9px,1.35vw,22px) 25px;background:linear-gradient(90deg,#dbc199,#e7cda7 65%,#ddc198)}
+.right-bay{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;border-left-width:5px;padding:clamp(17px,3vw,42px) calc(2 * clamp(9px,1.35vw,22px) - 8px) 25px 8px;background:linear-gradient(90deg,#dbc199,#e7cda7 65%,#ddc198)}
 .left-bay::before,.right-bay::before{content:"";position:absolute;inset:-22px -9px -16px;border-inline:3px solid #f0d7ae;pointer-events:none}
 .left-bay::before{border-right:0}.right-bay::before{inset-inline-start:-6px}
 .product-items{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,1.45fr);align-items:start;gap:clamp(4px,1.8vw,22px);padding:clamp(12px,2.4vw,36px) clamp(9px,2.6vw,37px) 8px}
@@ -93,8 +93,8 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 .pullover .fabric,.schal .fabric{fill:#4a392e}
 .pullover .garment,.schal .garment{stroke:#92775d}
 .muetze .fabric{fill:#fff6e6}
-.worktop{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1.42fr) minmax(0,1fr);align-items:end;gap:clamp(5px,1.3vw,15px);padding:12px clamp(8px,2.1vw,30px) 2px;margin-top:auto}
-.worktop .product-screen{width:100%;max-width:302px;justify-self:start}
+.worktop{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.42fr);align-items:end;gap:clamp(5px,1.3vw,15px);padding:12px clamp(7px,.9vw,12px) 2px clamp(8px,2.1vw,30px);margin-top:auto}
+.worktop .product-screen{width:100%;max-width:302px;justify-self:end}
 .scanner{display:grid;place-items:end center;padding:3px 1px;color:#403127;background:transparent;border:1px solid transparent;border-radius:4px}
 .scanner:hover{background:#fff5da63;border-color:#ad8e6e}
 .scanner svg{width:100%;max-width:30px}
@@ -108,9 +108,9 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 
 .lower-panel{display:block}
 @container(max-width:500px){
-  .worktop{grid-template-columns:34px minmax(0,1fr)}
-  .worktop .product-screen{justify-self:start}
-  .table-materials{grid-column:2;max-width:245px}
+  .worktop{grid-template-columns:minmax(0,1fr) 34px}
+  .worktop .product-screen{grid-column:1/-1}
+  .table-materials{width:100%;max-width:245px}
 }
 .income-open{display:block;margin:8px 0 0;padding:5px 8px;min-height:35px;border:1px solid #d5b684;border-radius:3px;background:transparent;color:var(--gold);font-size:.82rem;font-weight:700;text-align:left}
 .income-open:hover{background:#efd29a26}.income-open:focus-visible{outline-color:var(--gold)}
@@ -207,9 +207,6 @@ html{scrollbar-gutter:stable}
 .chain-detail strong{color:var(--gold)}
 .scenario-actions{display:grid;min-height:28px;margin-top:5px}
 .scenario-actions>*{grid-area:1/1;justify-self:start;margin:0!important}
-@container(max-width:500px){
-  .worktop .product-screen{grid-column:2}
-}
 
 
 /* Convert type in physical points to each monitor's rendered proportion. */
@@ -304,6 +301,11 @@ html{scrollbar-gutter:stable}
         <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 150 178" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
       </div>
       <div class="worktop">
+<div class="table-materials" role="group" aria-label="Materialproben scannen">
+  <button class="material-choice" type="button" data-material="fiber" aria-label="Enthaarte Faser" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M9 35c-5-7 1-13 8-12-1-6 8-12 15-7 6-7 17-3 18 3 8-1 13 6 10 12 4 7-6 10-13 10H20c-5 0-9-3-11-6Z"/><path d="M13 30c6-7 10 4 15-1s9 2 14-1 9-5 14 0M19 36c8-6 13 3 21-1 5-2 10 2 14-1"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-fiber"/></svg>Faser</span></button>
+  <button class="material-choice" type="button" data-material="carded" aria-label="Kardenband" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M8 36c-3-9 4-13 10-14 3-11 13-15 24-11 7 3 13 9 13 16 6 9 0 15-9 15H20c-6 0-10-2-12-6Z"/><path d="M14 29c9-1 11-16 24-15 9 0 14 7 13 11M12 35c13 2 19-16 29-16 8 0 13 3 15 8M18 39c12 0 17-15 26-15 5 0 9 2 12 9M28 40c7-4 10-11 18-11 5 0 9 3 11 7"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-carded"/></svg>Kardenband</span></button>
+  <button class="material-choice" type="button" data-material="yarn" aria-label="Gesponnenes Garn" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><circle cx="34" cy="24" r="20"/><path d="M17 15c7-2 26 6 35 17M21 10c13 1 24 6 32 15M28 6c9 0 19 5 24 12M15 22c9-2 25 7 34 15M15 30c7-1 20 5 26 12M20 39c-6 4-13-3-18 2"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-yarn"/></svg>Garn</span></button>
+</div>
 <button class="scanner" id="scanner" type="button" aria-label="Scanner – Testbarcode eingeben" aria-controls="test-scan"><svg viewBox="0 0 34 65" aria-hidden="true"><path d="M5 8C5 4 10 2 17 2c8 0 13 3 13 8v6c0 3-3 5-8 6l-2 24h-8l-1-24c-4-1-6-3-6-6Z" fill="currentColor"/><path d="M15 44c0 10 2 15 10 17M3 62h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 10h14" stroke="#f0ddba" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="monitor product-screen" aria-live="polite">
 <div class="stable-copy"><div class="eyebrow" id="product-kicker">Bereit zum Scannen</div></div>
@@ -334,11 +336,6 @@ html{scrollbar-gutter:stable}
   <div id="material-number" hidden><strong id="material-value"></strong><small id="material-label"></small><div class="yield-bar" id="yield-bar" aria-hidden="true" hidden><span></span></div><a id="yield-source" class="yield-source" href="https://www.researchgate.net/publication/384074811_Cashmere_value_chain_analyses_in_Mongolia" target="_blank" rel="noopener" hidden>Studie · Abb. 2-12</a></div>
   <button type="button" class="stat-launch" id="stat-launch" aria-controls="stats-view">Statistik ansehen</button>
 </div>
-</div>
-<div class="table-materials" role="group" aria-label="Materialproben scannen">
-  <button class="material-choice" type="button" data-material="fiber" aria-label="Enthaarte Faser" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M9 35c-5-7 1-13 8-12-1-6 8-12 15-7 6-7 17-3 18 3 8-1 13 6 10 12 4 7-6 10-13 10H20c-5 0-9-3-11-6Z"/><path d="M13 30c6-7 10 4 15-1s9 2 14-1 9-5 14 0M19 36c8-6 13 3 21-1 5-2 10 2 14-1"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-fiber"/></svg>Faser</span></button>
-  <button class="material-choice" type="button" data-material="carded" aria-label="Kardenband" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M8 36c-3-9 4-13 10-14 3-11 13-15 24-11 7 3 13 9 13 16 6 9 0 15-9 15H20c-6 0-10-2-12-6Z"/><path d="M14 29c9-1 11-16 24-15 9 0 14 7 13 11M12 35c13 2 19-16 29-16 8 0 13 3 15 8M18 39c12 0 17-15 26-15 5 0 9 2 12 9M28 40c7-4 10-11 18-11 5 0 9 3 11 7"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-carded"/></svg>Kardenband</span></button>
-  <button class="material-choice" type="button" data-material="yarn" aria-label="Gesponnenes Garn" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><circle cx="34" cy="24" r="20"/><path d="M17 15c7-2 26 6 35 17M21 10c13 1 24 6 32 15M28 6c9 0 19 5 24 12M15 22c9-2 25 7 34 15M15 30c7-1 20 5 26 12M20 39c-6 4-13-3-18 2"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-yarn"/></svg>Garn</span></button>
 </div>
 </div>
       <div class="counter" aria-hidden="true"></div>
