@@ -65,6 +65,29 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 @media(max-width:650px){.controls{padding:0 0 10px}.station-name h1{font-size:28px}.station-link{font-size:.78rem;padding:6px 8px}.table{border-width:3px 3px 6px}.boardtop strong{font-size:17px}.station{grid-template-columns:minmax(0,1fr);padding:13px 7px 9px;gap:12px}.left-bay,.right-bay{border-inline-width:6px}.left-bay::before,.right-bay::before{display:none}.right-bay{padding:13px 10px}.product-items{padding:10px 8px 3px}.garment{height:clamp(112px,32vw,190px)}.muetze .garment{height:clamp(63px,17vw,95px)}.schal .garment{height:clamp(105px,28vw,175px)}.product-console{padding-top:7px}.lower-panel{display:none}.counter{height:13px}.table-guide{padding-inline:9px}.table-guide ol{display:block}.table-guide li+li{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .network{height:clamp(270px,95cqw,400px);position:relative;margin:4px 0 0}.network svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}.network line{stroke:#d6c6a9;stroke-width:.35;stroke-dasharray:1.2 1.4;opacity:.44;vector-effect:non-scaling-stroke;stroke-width:1.1px}.network line.active{stroke:#f3cd8d;opacity:.9}.core,.node{position:absolute;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.08}.core{left:50%;top:55%;width:clamp(58px,23cqw,98px);aspect-ratio:1;background:#374737;border:1px solid #a8ad89;font-family:Georgia,serif;font-size:clamp(.85rem,1.7vw,1.25rem);pointer-events:none}.node{width:clamp(46px,19cqw,78px);aspect-ratio:1;background:#263631;color:#f9ecd4;border:1px solid #b9b08d;font-size:clamp(.68rem,1.18vw,.87rem);font-weight:650;scale:var(--size,1);transition:scale .28s,border-color .2s,background .2s;padding:3px}.node span{hyphens:auto;overflow-wrap:anywhere}.node[aria-pressed=true]{background:#4b503b;box-shadow:0 0 0 2px #e8c99a}.node[data-effect=up]{border-color:#edb879}.node[data-effect=down]{border-color:#c5d5a5}.node[data-node=climate]{border-style:dashed}.explanation{border-top:1px solid #7d8270;padding:8px 0 0;min-height:75px;font-size:.9rem}.explanation strong{color:var(--gold)}.explanation p{margin:2px 0 0}
+
+.product-screen{width:min(100%,302px)}
+.product-profile{border-top:1px solid #c3ad90;margin-top:8px;padding-top:6px}
+.profile-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
+.profile-route dt{font-size:.7rem;line-height:1.15;font-weight:700;color:#584231;overflow-wrap:anywhere}
+.profile-route dd{font-size:.67rem;line-height:1.2;color:#574c3d;margin:3px 0 0}
+.profile-note{margin-top:5px!important;font-size:.7rem!important}
+.lower-panel.materials{display:block;padding:9px clamp(8px,2vw,24px) 11px;background:#d8b58c}
+.materials h2{margin:0 0 6px;font-size:.87rem;letter-spacing:.035em}
+.material-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.material-choice{display:grid;justify-items:center;align-content:center;gap:4px;min-height:59px;padding:4px 2px;color:#47382b;border:1px solid #9b7955;border-radius:3px;background:#f3e5cd;text-align:center;font-size:.75rem;line-height:1.1;font-weight:700}
+.material-choice:hover,.material-choice[aria-pressed=true]{background:#fff4dc;border-color:#8d4829}
+.material-choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px #8d4829}
+.material-sw{display:block;width:40px;height:20px;fill:none;stroke:#8b5a40;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.material-text{margin:7px 0 0;min-height:2.5em;color:#3f3024;font-size:.79rem;line-height:1.3}
+.income-open{display:block;margin:8px 0 0;padding:5px 8px;min-height:35px;border:1px solid #d5b684;border-radius:3px;background:transparent;color:var(--gold);font-size:.82rem;font-weight:700;text-align:left}
+.income-open:hover{background:#efd29a26}.income-open:focus-visible{outline-color:var(--gold)}
+.chain-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px 18px;background:#f7f1e4;color:var(--ink);border:4px solid #8e6e4c;border-radius:5px;box-shadow:0 12px 35px #32251e59}
+.chain-dialog::backdrop{background:#201b16a3}.chain-dialog h2{font-size:clamp(1.05rem,3vw,1.42rem);margin:10px 0 7px}.chain-dialog p{margin:5px 0 9px;font-size:.88rem}
+.chain-dialog form{display:flex;justify-content:flex-end}
+.chain-stages{margin:0;padding:0;list-style:none;border-top:1px solid #bbab91}
+.chain-stages li{display:grid;grid-template-columns:minmax(105px,.62fr) minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #bbab91;font-size:.86rem}
+.chain-stages strong{color:#703b22}
 </style>
 </head>
 <body>
@@ -83,13 +106,29 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 <div class="eyebrow" id="product-kicker">Bereit zum Scannen</div>
 <h2 id="product-name">Wähle ein Etikett</h2>
 <p id="product-description">An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.</p>
+<div class="product-profile" id="product-profile" hidden>
+<dl class="profile-route">
+  <div><dt>Faserherkunft</dt><dd>Offen</dd></div>
+  <div><dt>Aufbereitung</dt><dd>Offen</dd></div>
+  <div><dt>Herstellungsort</dt><dd>Offen</dd></div>
+</dl>
+<p class="profile-note">Angaben zum konkreten Ausstellungsstück werden ergänzt.</p>
+</div>
 <div class="readout" id="readout" hidden>
 <div><strong id="fiber-piece"></strong><small>Kaschmir pro Stück</small></div>
 <div><strong id="fiber-total"></strong><small>Faserbedarf im Beispiel</small></div>
 </div>
 </div></div>
       <div class="counter" aria-hidden="true"></div>
-      <div class="lower-panel" aria-hidden="true"></div>
+      <section class="lower-panel materials" aria-labelledby="materials-title">
+  <h2 id="materials-title">Von der Faser zum Pullover</h2>
+  <div class="material-tabs" role="group" aria-label="Materialstufen">
+    <button class="material-choice" type="button" data-material="fiber" aria-pressed="true" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M4 13c4-8 9-6 13-1s6 4 12-5m-22 8c5-6 7-5 11 0s8 1 11-2m-23-3c3-4 8-7 13-2s7 2 11-3m-17 1c3 0 6 5 9 5s7-6 10-6"/></svg>Enthaarte Faser</button>
+<button class="material-choice" type="button" data-material="carded" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M4 12c6-11 13-9 20-5s11 5 15 0m-34 7c7-8 12-8 19-4s10 4 15 0m-34 7c7-8 12-7 19-3s10 3 15-1"/></svg>Kardenband</button>
+<button class="material-choice" type="button" data-material="yarn" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M5 10c0-5 5-7 10-7h9c7 0 12 3 12 7s-5 7-12 7h-9c-5 0-10-2-10-7Zm8-6 9 13M18 3l10 13M22 3l11 12m-27-5 6 5m21 0c4 3 6 4 8 0"/></svg>Gesponnenes Garn</button>
+  </div>
+  <p class="material-text" id="material-text" aria-live="polite">Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.</p>
+</section>
     </section>
     <section class="right-bay" aria-label="Hochkantmonitor und Nachfrageregler">
       <div class="monitor system-screen">
@@ -100,6 +139,7 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 <div class="core">Mensch<br>Tier<br>Weide</div>
 </div>
 <div class="explanation" aria-live="polite"><strong id="node-title"></strong><p id="node-info"></p></div>
+<button type="button" class="income-open" id="income-open" aria-haspopup="dialog" aria-controls="income-dialog" hidden>Vom Rohstoff zum Ladenpreis</button>
 </div>
 <div class="demand">
 <label for="demand">Wie viele kaufen ähnlich? <output id="people" for="demand">Etikett wählen</output></label>
@@ -121,10 +161,21 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 <section class="flow" aria-labelledby="logic">
 <div class="flow-title"><h2 id="logic">Wie die Station reagiert</h2><button class="reset" type="button" id="reset">Neu starten</button></div>
 <details><summary>Scan und Produktwechsel</summary><p>Der Barcode wählt ein Produkt. Links erscheint das zugehörige Profil. Rechts bleibt das Systemnetz sichtbar. Beim Wechsel auf ein anderes Produkt übernimmt die Demo die eingestellte Kaufmenge, damit man den Faserbedarf vergleichen kann. Ein unbekannter Code blendet einen Hinweis ein und lässt die aktuelle Ansicht stehen.</p></details>
-<details><summary>Rechnung und Systemreaktion</summary><p>Die Demo multipliziert die Kaschmirmasse pro Stück mit der gewählten Anzahl an Käufen. Die angenommenen Produktwerte sind 250 g für den Pullover, 120 g für den Schal und 80 g für die Mütze.</p><p>Die Knoten zeigen am Beispiel, wo höherer Faserbedarf etwas verändern könnte. Wächst eine Blase, nimmt der dargestellte Faktor zu. Schrumpft sie, nimmt er ab. Klima bleibt eine Rahmenbedingung. Die Schwellen für die Animation sind frei gewählte Demowerte.</p></details>
+<details><summary>Rechnung und Systemreaktion</summary><p>Die Demo multipliziert die Kaschmirmasse pro Stück mit der gewählten Anzahl an Käufen. Die Rechnung nutzt 250 g für den Pullover, 120 g für den Schal und 80 g für die Mütze als Beispielwerte. Herkunft, Verarbeitung und Herstellung werden am konkreten Ausstellungsstück geprüft.</p><p>Die Knoten zeigen am Beispiel, wo höherer Faserbedarf etwas verändern könnte. Wächst eine Blase, nimmt der dargestellte Faktor zu. Schrumpft sie, nimmt er ab. Klima bleibt eine Rahmenbedingung. Die Schwellen für die Animation sind frei gewählte Demowerte.</p></details>
 <details><summary>Offen für die reale Station</summary><ul><li>Ausstellungsprodukte, Barcodes, Kaschmiranteil und Angaben zur Lieferkette festlegen.</li><li>Wirkungsbeziehungen und ihre Darstellung fachlich abstimmen.</li><li>Scanner und Schieber am Aufbau testen und Rückkehr in den Startbildschirm festlegen.</li></ul></details>
 </section>
 <footer><span>Stationsprototyp · Beispieldaten</span></footer>
+<dialog class="chain-dialog" id="income-dialog" aria-labelledby="chain-title">
+<form method="dialog"><button class="reset" type="submit" autofocus>Schließen</button></form>
+<h2 id="chain-title">Vom Rohstoff zum Ladenpreis</h2>
+<p>Welche Arbeit steckt im Preis? Ein möglicher Weg lässt sich in vier Stationen verfolgen.</p>
+<ol class="chain-stages">
+  <li><strong>Hirtenfamilie</strong><span>Die Familie gewinnt die Faser und erzielt Einnahmen aus ihrem Verkauf.</span></li>
+  <li><strong>Aufkauf und Handel</strong><span>Die Rohfaser wird gesammelt und an die nächste Verarbeitung weitergegeben.</span></li>
+  <li><strong>Verarbeitung und Herstellung</strong><span>Die Faser wird aufbereitet und versponnen. Aus dem Garn entsteht ein Kleidungsstück.</span></li>
+  <li><strong>Verkauf</strong><span>Am Ende steht der Preis im Laden. Wie viel davon bei der Hirtenfamilie ankommt, ist für dieses Ausstellungsstück offen.</span></li>
+</ol>
+</dialog>
 </main>
 <script>
 const products = {
@@ -141,6 +192,11 @@ const factors = [
   {id:'income', label:'Einkommen', title:'Einkommen und Risiko', x:22,y:80,response:.40, text:'Absatzchancen können wachsen. Das tatsächliche Einkommen hängt auch von Preisen und Kosten ab. Dieser Knoten zeigt die mögliche Chance.'},
   {id:'vegetation', label:'Vegetation', title:'Vegetation und Boden', x:65,y:85,response:-.34, text:'Wo Flächen wiederholt stark beansprucht werden, kann sich die Vegetation schlechter erholen. Das Netz zeigt diesen möglichen Rückgang.'}
 ];
+const materials = {
+  fiber: 'Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.',
+  carded: 'Beim Kardieren werden die Fasern geordnet und zu einem lockeren Band zusammengeführt.',
+  yarn: 'Beim Spinnen werden die Fasern zu Garn verdreht. Aus dem Garn lässt sich der Pullover stricken.'
+};
 const quantities = [1,10,100,1000,10000];
 const number = new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
 const byId = id => document.getElementById(id);
@@ -180,9 +236,11 @@ function render() {
   slider.setAttribute('aria-valuetext', number.format(quantity) + (quantity === 1 ? ' Kauf' : ' Käufe'));
   byId('people').textContent = current ? slider.getAttribute('aria-valuetext') : 'Etikett wählen';
   byId('readout').hidden = !current;
+  byId('product-profile').hidden = product !== 'pullover';
   byId('product-kicker').textContent = current ? 'Scan erkannt · Beispieldaten' : 'Bereit zum Scannen';
   byId('product-name').textContent = current ? current.name : 'Wähle ein Etikett';
-  byId('product-description').textContent = current ? 'Das Produktprofil liefert den Faserwert für die Rechnung.' : 'An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.';
+  byId('product-description').hidden = product === 'pullover';
+  byId('product-description').textContent = current ? 'Der Kaschmiranteil dient als Beispiel für die Rechnung.' : 'An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.';
   byId('fiber-piece').textContent = current ? number.format(current.grams) + ' g' : '';
   byId('fiber-total').textContent = total >= 1000 ? number.format(total / 1000) + ' kg' : number.format(total) + ' g';
   byId('system-state').textContent = current ? 'Reaktion im Beispiel · Knoten antippen' : 'Ausgangsansicht · Knoten antippen';
@@ -202,7 +260,21 @@ function render() {
   const active = factors.find(item => item.id === factor);
   byId('node-title').textContent = active.title;
   byId('node-info').textContent = active.text;
+  byId('income-open').hidden = factor !== 'income';
 }
+
+const materialButtons = document.querySelectorAll('.material-choice');
+function selectMaterial(id) {
+  byId('material-text').textContent = materials[id];
+  for (const button of materialButtons) {
+    button.setAttribute('aria-pressed',String(button.dataset.material === id));
+  }
+}
+
+for (const button of materialButtons) {
+  button.addEventListener('click',() => selectMaterial(button.dataset.material));
+}
+byId('income-open').addEventListener('click',() => byId('income-dialog').showModal());
 
 function selectProduct(id) {
   product = id;
@@ -228,6 +300,7 @@ byId('demand').addEventListener('input',render);
 byId('reset').addEventListener('click',() => {
   product = null;
   factor = 'demand';
+  selectMaterial('fiber');
   byId('demand').value = '0';
   byId('code').value = '';
   byId('scan-status').textContent = '';
