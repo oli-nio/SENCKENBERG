@@ -94,7 +94,7 @@ html{scrollbar-gutter:stable}
 .stable-copy{display:grid;align-items:start;min-width:0}
 .stable-copy > *{grid-area:1/1;min-width:0}
 .stable-copy > [data-layout-copy]{visibility:hidden;pointer-events:none}
-.product-profile[hidden],.income-open[hidden]{display:block!important;visibility:hidden}
+.product-profile[hidden],#product-description[hidden],.income-open[hidden]{display:block!important;visibility:hidden}
 .readout[hidden]{display:grid!important;visibility:hidden}
 .readout strong,.demand-output{white-space:nowrap}
 .readout strong{min-block-size:1.45em}
@@ -257,7 +257,6 @@ for (const item of factors) {
 const copy = {
   kicker: ['Bereit zum Scannen', 'Scan erkannt · Beispieldaten'],
   productName: 'Wähle ein Etikett',
-  productDescription: ['An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.', 'Der Kaschmiranteil dient als Beispiel für die Rechnung.'],
   systemState: ['Ausgangsansicht · Knoten antippen', 'Reaktion im Beispiel · Knoten antippen'],
   demandEmpty: 'Etikett wählen',
   scanError: ['Gib einen Testbarcode ein.', 'Barcode unbekannt. Prüfe den Testcode oder wähle ein Etikett.']
@@ -281,7 +280,6 @@ function reserveCopy(id, variants) {
 
 reserveCopy('product-kicker', copy.kicker);
 reserveCopy('product-name', [copy.productName, ...Object.values(products).map(item => item.name)]);
-reserveCopy('product-description', copy.productDescription);
 reserveCopy('system-state', copy.systemState);
 reserveCopy('node-title', factors.map(item => item.title));
 reserveCopy('node-info', factors.map(item => item.text));
@@ -300,11 +298,10 @@ function render() {
   slider.setAttribute('aria-valuetext', demandLabel);
   byId('people').textContent = current ? demandLabel : copy.demandEmpty;
   byId('readout').hidden = !current;
-  byId('product-profile').hidden = product !== 'pullover';
+  byId('product-profile').hidden = !current;
   byId('product-kicker').textContent = copy.kicker[Number(Boolean(current))];
   byId('product-name').textContent = current ? current.name : copy.productName;
-  byId('product-description').hidden = product === 'pullover';
-  byId('product-description').textContent = copy.productDescription[Number(Boolean(current))];
+  byId('product-description').hidden = Boolean(current);
   byId('fiber-piece').textContent = current ? number.format(current.grams) + ' g' : '';
   byId('fiber-total').textContent = total >= 1000 ? number.format(total / 1000) + ' kg' : number.format(total) + ' g';
   byId('system-state').textContent = copy.systemState[Number(Boolean(current))];
