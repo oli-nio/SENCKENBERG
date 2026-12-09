@@ -108,7 +108,12 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 
 .lower-panel{display:block}
 @media(max-width:650px){
+  .product-items{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+  .tag.pullover{grid-area:1/2/3/3}
+  .tag.schal{grid-area:1/1}
+  .tag.muetze{grid-area:2/1}
   .worktop{grid-template-columns:minmax(0,1fr) 34px}
+  .worktop .scanner{grid-area:1/2}
   .worktop .product-screen{grid-column:1/-1}
   .table-materials{width:100%;max-width:245px}
 }
@@ -307,23 +312,23 @@ html{scrollbar-gutter:stable}
 @media(min-width:651px){
   .station{container-type:inline-size;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
   .left-bay,.right-bay{--module-mm:calc(100cqw / 2100)}
-  .left-bay{display:grid;grid-template-rows:calc(990 * var(--module-mm)) calc(250 * var(--module-mm)) calc(60 * var(--module-mm)) minmax(calc(445 * var(--module-mm)),1fr)}
+  .left-bay{display:grid;grid-template-rows:calc(950 * var(--module-mm)) calc(250 * var(--module-mm)) calc(130 * var(--module-mm)) minmax(calc(700 * var(--module-mm)),1fr)}
   .product-items{position:relative;display:block;padding:0}
   .product-items .tag{position:absolute;width:auto;padding-block-start:0;translate:-50% 0}
-  .product-items .tag.pullover{left:calc(380 * var(--module-mm));top:calc(105 * var(--module-mm))}
-  .product-items .tag.muetze{left:calc(895 * var(--module-mm));top:calc(203 * var(--module-mm))}
-  .product-items .tag.schal{left:calc(904 * var(--module-mm));top:calc(467 * var(--module-mm))}
-  .tag.pullover .garment{width:calc(605 * var(--module-mm));height:calc(780 * var(--module-mm))}
+  .product-items .tag.pullover{left:calc(858 * var(--module-mm));top:calc(92 * var(--module-mm))}
+  .product-items .tag.muetze{left:calc(274 * var(--module-mm));top:calc(660 * var(--module-mm))}
+  .product-items .tag.schal{left:calc(274 * var(--module-mm));top:calc(157 * var(--module-mm))}
+  .tag.pullover .garment{width:calc(605 * var(--module-mm));height:calc(766 * var(--module-mm))}
   .tag.muetze .garment{width:calc(266 * var(--module-mm));height:calc(214 * var(--module-mm))}
   .tag.schal .garment{width:calc(356 * var(--module-mm));height:calc(430 * var(--module-mm))}
   .product-items .garment-label{gap:2px;padding:2px 6px}
-  .tag.muetze .garment-label,.tag.schal .garment-label{position:absolute;left:100%;top:50%;translate:0 -50%;width:calc(225 * var(--module-mm))}
-  .product-items .tag.muetze .barcode-mini,.product-items .tag.schal .barcode-mini{width:min(100%,calc(200 * var(--module-mm)))}
+  .tag.schal .garment-label{position:absolute;right:0;bottom:2px;translate:9% 45%;width:calc(250 * var(--module-mm))}
+  .product-items .tag.schal .barcode-mini,.product-items .tag.muetze .barcode-mini{width:min(85%,calc(200 * var(--module-mm)))}
   .worktop{--screen-frame:calc(27 * var(--module-mm));position:relative;display:block;margin:0;padding:0}
   .worktop>.table-materials,.worktop>.scanner,.worktop>.product-screen{position:absolute;bottom:2px}
-  .worktop .table-materials{left:calc(105 * var(--module-mm))}
-  .worktop .scanner{left:calc(664 * var(--module-mm));width:calc(82 * var(--module-mm))}
-  .worktop .product-screen{left:calc(806 * var(--module-mm));width:calc(345 * var(--module-mm) + 2 * var(--screen-frame));max-width:none;height:calc(194 * var(--module-mm) + 2 * var(--screen-frame));border-width:var(--screen-frame);padding:4px 6px;gap:2px}
+  .worktop .table-materials{left:calc(115 * var(--module-mm))}
+  .worktop .scanner{left:calc(1164 * var(--module-mm));width:calc(82 * var(--module-mm))}
+  .worktop .product-screen{left:calc(711 * var(--module-mm));width:calc(345 * var(--module-mm) + 2 * var(--screen-frame));max-width:none;height:calc(194 * var(--module-mm) + 2 * var(--screen-frame));border-width:var(--screen-frame);padding:4px 6px;gap:2px}
   .worktop .product-screen>*{flex-shrink:0}
   .worktop .product-heading{min-height:16px}
   .worktop .product-profile{margin-top:2px;padding-top:2px}
@@ -337,7 +342,8 @@ html{scrollbar-gutter:stable}
   .worktop .material-choice:nth-child(2) .material-sw{width:min(100%,calc(115 * var(--module-mm)))}
   .counter{height:auto}
   .lower-panel{min-height:0}
-  .right-bay{padding-block-start:calc(215 * var(--module-mm));padding-inline:calc(44 * var(--module-mm)) 0}
+  .left-bay::after,.right-bay::after{content:"";position:absolute;inset-inline:0;bottom:calc(128 * var(--module-mm));height:calc(20 * var(--module-mm));background:#ba9672;border-block:1px solid #e8c99e;pointer-events:none}
+  .right-bay{padding-block-start:calc(193 * var(--module-mm));padding-inline:calc(17 * var(--module-mm)) 0}
   .right-bay .system-screen{--screen-frame:calc(32 * var(--module-mm));width:calc(530 * var(--module-mm) + 2 * var(--screen-frame));height:calc(943 * var(--module-mm) + 2 * var(--screen-frame));max-width:100%;border-width:var(--screen-frame)}
 }
 
@@ -372,9 +378,9 @@ html{scrollbar-gutter:stable}
   <div class="station" aria-label="Ansicht der Kaschmirstation">
     <section class="left-bay" aria-label="Kleidungsstücke und Produktmonitor">
       <div class="product-items" aria-label="Kleidungsstücke scannen">
-        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 226" preserveAspectRatio="none" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
-        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="16 22 70 82" preserveAspectRatio="none" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
         <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="10 16 132 150" preserveAspectRatio="none" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
+        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="16 22 70 82" preserveAspectRatio="none" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
+        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 226" preserveAspectRatio="none" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
       </div>
       <div class="worktop">
 <div class="table-materials" role="group" aria-label="Materialproben scannen">
@@ -382,7 +388,6 @@ html{scrollbar-gutter:stable}
   <button class="material-choice" type="button" data-material="carded" aria-label="Kardenband" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><path d="M8 36c-3-9 4-13 10-14 3-11 13-15 24-11 7 3 13 9 13 16 6 9 0 15-9 15H20c-6 0-10-2-12-6Z"/><path d="M14 29c9-1 11-16 24-15 9 0 14 7 13 11M12 35c13 2 19-16 29-16 8 0 13 3 15 8M18 39c12 0 17-15 26-15 5 0 9 2 12 9M28 40c7-4 10-11 18-11 5 0 9 3 11 7"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-carded"/></svg>Kardenband</span></button>
   <button class="material-choice" type="button" data-material="yarn" aria-label="Gesponnenes Garn" aria-pressed="false" aria-controls="product-name product-description"><svg viewBox="0 0 64 48" class="material-sw" aria-hidden="true"><circle cx="34" cy="24" r="20"/><path d="M17 15c7-2 26 6 35 17M21 10c13 1 24 6 32 15M28 6c9 0 19 5 24 12M15 22c9-2 25 7 34 15M15 30c7-1 20 5 26 12M20 39c-6 4-13-3-18 2"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" aria-hidden="true"><use href="#code-yarn"/></svg>Garn</span></button>
 </div>
-<button class="scanner" id="scanner" type="button" aria-label="Scanner – Testbarcode eingeben" aria-controls="test-scan"><svg viewBox="0 0 34 65" aria-hidden="true"><path d="M5 8C5 4 10 2 17 2c8 0 13 3 13 8v6c0 3-3 5-8 6l-2 24h-8l-1-24c-4-1-6-3-6-6Z" fill="currentColor"/><path d="M15 44c0 10 2 15 10 17M3 62h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 10h14" stroke="#f0ddba" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="monitor product-screen" aria-live="polite">
 <div class="stable-copy"><div class="eyebrow" id="product-kicker">Bereit zum Scannen</div></div>
 <div class="product-heading">
@@ -413,6 +418,7 @@ html{scrollbar-gutter:stable}
   <button type="button" class="stat-launch" id="stat-launch" aria-controls="stats-view">Statistik ansehen</button>
 </div>
 </div>
+<button class="scanner" id="scanner" type="button" aria-label="Scanner – Testbarcode eingeben" aria-controls="test-scan"><svg viewBox="0 0 34 65" aria-hidden="true"><path d="M5 8C5 4 10 2 17 2c8 0 13 3 13 8v6c0 3-3 5-8 6l-2 24h-8l-1-24c-4-1-6-3-6-6Z" fill="currentColor"/><path d="M15 44c0 10 2 15 10 17M3 62h28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 10h14" stroke="#f0ddba" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
       <div class="counter" aria-hidden="true"></div>
       <div class="lower-panel" aria-hidden="true"></div>
