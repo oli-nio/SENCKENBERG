@@ -213,7 +213,7 @@ html{scrollbar-gutter:stable}
 
 
 /* Convert type in physical points to each monitor's rendered proportion. */
-.product-screen{--display-width-mm:300;--screen-pt:calc(35.277778cqw / var(--display-width-mm))}
+.product-screen{--display-width-mm:345;--screen-pt:calc(35.277778cqw / var(--display-width-mm))}
 .system-screen{--display-width-mm:530;--screen-pt:calc(35.277778cqw / var(--display-width-mm))}
 .product-screen .eyebrow,.product-screen .profile-route dt,.product-screen .profile-route dd,
 .product-screen .readout small,.product-goat small,.product-stat small,.product-screen .yield-source{
@@ -239,7 +239,6 @@ html{scrollbar-gutter:stable}
 .statistics-chart svg{font-size:11px}
 .monitor-scale{margin-top:14px;font-size:.86rem}
 .monitor-scale p{margin:6px 0}
-.monitor-scale input{width:7ch;margin:0 6px;padding:3px}
 .barcode-symbols{position:absolute;pointer-events:none}
 .garment-label .barcode-mini{display:block;width:46px;max-width:100%;height:auto;background:#fff}
 .material-choice .garment-label .barcode-mini{width:40px}
@@ -432,10 +431,7 @@ html{scrollbar-gutter:stable}
 </section>
 <details class="monitor-scale">
   <summary>Monitor-Maße und Schrift</summary>
-  <p>Hochkantmonitor 530 × 943 mm. Die Schrift ist proportional zur dargestellten Bildschirmbreite gesetzt.</p>
-  <label for="small-screen-width">Sichtbare Breite des kleinen 16:9-Monitors in mm</label>
-  <input id="small-screen-width" type="number" min="90" max="600" step="1" value="300">
-  <small id="small-screen-size" aria-live="polite">300 × 169 mm · vorläufig</small>
+  <p>Kleiner Monitor 345 × 194 mm. Hochkantmonitor 530 × 943 mm. Die Schrift skaliert auf beiden Ansichten proportional zur dargestellten Bildschirmbreite.</p>
 </details>
 <footer><span>Bewertungsfassung · Beispielszenario und Quellenstatistiken</span></footer>
 <dialog class="chain-dialog" id="income-dialog" aria-labelledby="chain-title">
@@ -1030,13 +1026,6 @@ byId('scanner').addEventListener('click',() => {
   byId('code').focus();
 });
 byId('print-labels').addEventListener('click',() => window.print());
-byId('small-screen-width').addEventListener('input',event => {
-  const field = event.currentTarget;
-  if (!field.value || !field.validity.valid) return;
-  const width = field.valueAsNumber;
-  document.querySelector('.product-screen').style.setProperty('--display-width-mm',String(width));
-  byId('small-screen-size').textContent = width + ' × ' + Math.round(width * 9 / 16) + ' mm';
-});
 byId('demand').addEventListener('input',() => {
   cancelBubblePulses();
   render();
