@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2eee6">
+<title>Klimastation Dzud · Steppenwächter</title>
+<link rel="stylesheet" href="../../presentation.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--type:"Bahnschrift","Arial Narrow",Arial,sans-serif;--head:"Bahnschrift Condensed","Franklin Gothic Demi Cond","Arial Narrow",Arial,sans-serif}
+body{margin:0;background:#f2eee6;color:#2d271f;font:16px/1.45 var(--type)}
+main{width:min(1300px,100%);margin:auto;padding:clamp(12px,2.6vw,35px)}
+h1,h2{font-family:var(--head);font-stretch:condensed;text-transform:uppercase}
+h1{font-size:clamp(1.75rem,4vw,2.65rem);letter-spacing:-.02em;line-height:1.04;margin:2px 0 7px}
+header p{margin:0 0 15px;color:#60594c}
+.board{border:6px solid #ba9672;border-top:4px solid #c1a184;border-bottom:9px solid #946b45;border-radius:6px;background:#d9c8ad;overflow:hidden}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:#e7dbc5}
+.board-head h2{margin:0;font-size:1.05rem}
+.board-head a{color:#69442c;font-size:.86rem;text-underline-offset:.2em}
+.board-head a:focus-visible{outline:2px solid #934c28;outline-offset:3px}
+.station-view{display:block;width:100%;aspect-ratio:16/9;border:0;background:#efece4}
+.guide{background:#e7dbc5;padding:9px 13px;border-top:1px solid #ac9577}
+.guide h2{font-size:.98rem;margin:0 0 5px}
+.guide ol{margin:0;padding-left:1.2em;font-size:.9rem}
+footer{padding:9px 2px;color:#60594c;font-size:.8rem}
+@media(max-width:650px){main{padding:10px}.board{border-width:3px 3px 6px}}
+</style>
+</head>
+<body><main>
+<nav class="exhibit-nav" aria-label="Kundenpräsentation">
+  <a class="exhibit-brand" href="../../">Steppenwächter</a>
+  <details class="exhibit-menu">
+    <summary><span>Menü</span><span class="exhibit-menu-icon" aria-hidden="true"></span></summary>
+    <ul class="exhibit-menu-list">
+      <li><a href="../../">Übersicht</a></li>
+      <li><a href="../weideroute/">Weideroute</a></li>
+      <li><a href="../kaschmirstation/">Kaschmirstation</a></li>
+      <li><a href="./" aria-current="page">Klimastation Dzud</a></li>
+    </ul>
+  </details>
+</nav>
+<header><h1>Klimastation Dzud</h1><p>Der Winter 2023/24 in der Mongolei</p></header>
+<section class="board" aria-labelledby="climate-board-title">
+<div class="board-head"><h2 id="climate-board-title">Interaktive Karte</h2><a href="station/">Karte groß öffnen</a></div>
+<iframe class="station-view" src="station/" title="Interaktive Dzud-Klimastation" allowfullscreen></iframe>
+<section class="guide" aria-labelledby="guide-title"><h2 id="guide-title">So erkundet ihr den Winter</h2><ol>
+<li>Wählt ein Datum auf der Zeitleiste.</li>
+<li>Tippt auf eine Region, um ihre Daten aufzurufen.</li>
+<li>Wechselt die Kartenebene, um zum Beispiel Schnee, Wind oder Temperatur zu betrachten.</li>
+</ol></section>
+</section>
+<footer>Ausstellungsvorschau · Klimastation v9.4.2</footer>
+</main></body></html>

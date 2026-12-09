@@ -16,7 +16,7 @@ main{width:min(1300px,100%);margin:auto;padding:clamp(12px,2.6vw,35px)}
 .hero h1{font-size:clamp(2.15rem,8vw,6.35rem);letter-spacing:-.037em;line-height:.96;text-transform:uppercase;margin:0 0 9px;overflow-wrap:anywhere}
 .hero p{margin:0;color:#6b422d;font-size:clamp(1.05rem,3vw,1.8rem);font-weight:600;line-height:1.2}
 .stations{margin:24px 0 0}.stations>h2{font-size:1.14rem;text-transform:uppercase;letter-spacing:.045em;margin:0 0 10px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,2vw,24px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(11px,2vw,24px)}
 .card{display:flex;flex-direction:column;min-width:0;background:#f7f1e4;color:inherit;text-decoration:none;border:1px solid #ad9779;border-bottom:4px solid #946b45;border-radius:5px;overflow:hidden}
 .card:hover{background:#fff7e7;border-bottom-color:#874321}.card:focus-visible{outline:3px solid #9a4f26;outline-offset:3px}
 .card svg{display:block;width:100%;height:auto;border-bottom:1px solid #ad9779}
@@ -25,6 +25,7 @@ main{width:min(1300px,100%);margin:auto;padding:clamp(12px,2.6vw,35px)}
 .card p{margin:0 0 9px;max-width:48ch;color:#554b3b;font-size:.97rem}
 .card .open{color:#783a20;font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 footer{padding:13px 2px 0;color:#60594c;font-size:.8rem}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){main{padding:10px}.cards{grid-template-columns:minmax(0,1fr)}.stations{margin-top:17px}}
 </style>
 </head>
@@ -37,6 +38,7 @@ footer{padding:13px 2px 0;color:#60594c;font-size:.8rem}
       <li><a href="./" aria-current="page">Übersicht</a></li>
       <li><a href="./aktivstationen/weideroute/">Weideroute</a></li>
       <li><a href="./aktivstationen/kaschmirstation/">Kaschmirstation</a></li>
+    <li><a href="./aktivstationen/dzud/">Klimastation Dzud</a></li>
     </ul>
   </details>
 </nav>
@@ -74,6 +76,17 @@ footer{padding:13px 2px 0;color:#60594c;font-size:.8rem}
 <g stroke="#c6af8a" fill="none"><path d="M411 108l-40-26 36-26 39 22 5 51-73 19-7-66m40 26v43l40-22" opacity=".8"/><circle cx="411" cy="108" r="21" fill="#465443"/><circle cx="371" cy="82" r="11"/><circle cx="407" cy="56" r="12"/><circle cx="446" cy="78" r="11"/><circle cx="451" cy="129" r="12"/><circle cx="378" cy="148" r="11"/><circle cx="411" cy="151" r="10"/></g>
 </svg>
 <div class="card-copy"><h3 id="cash-title">Kaschmirstation</h3><p>Scannt ein Kleidungsstück und erkundet, was steigende Nachfrage für Menschen, Tiere und Weiden bedeuten kann.</p><span class="open">Station öffnen</span></div>
+</a>
+<a class="card" href="aktivstationen/dzud/" aria-labelledby="dzud-title">
+<svg viewBox="0 0 520 230" role="presentation" aria-hidden="true" focusable="false">
+<rect width="520" height="230" fill="#d9dacf"/>
+<path d="M0 115 83 63l51 26 72-61 83 65 54-41 64 43 63-56 50 31v160H0Z" fill="#a0aa9f"/>
+<path d="m0 142 122-61 12 8 72-61 83 65 54-41 64 43 63-56 50 31-31-9-24 29-34 7-24 23-63-41-57 39-66-36-16-26-52 43-25-3Z" fill="#edf0e4"/>
+<path d="M0 176c55-3 130-58 190-35s104 37 168 17 102-23 162-15v87H0Z" fill="#b9b494"/>
+<path d="M0 177c55-3 130-58 190-35s104 37 168 17 102-23 162-15" fill="none" stroke="#718a85" stroke-width="2"/>
+<path d="M65 199h390" fill="none" stroke="#6b6d59" stroke-width="2"/><path d="M65 199h244" fill="none" stroke="#bd652f" stroke-width="4"/><circle cx="309" cy="199" r="8" fill="#bd652f" stroke="#f4e3ba" stroke-width="2"/>
+</svg>
+<div class="card-copy"><h3 id="dzud-title">Klimastation Dzud</h3><p>Erkundet den Winter 2023/24 in der Mongolei. Wechselt zwischen Kartenebenen und betrachtet einzelne Regionen.</p><span class="open">Station öffnen</span></div>
 </a>
 </div>
 </section>
