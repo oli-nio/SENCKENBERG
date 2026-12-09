@@ -297,6 +297,35 @@ html{scrollbar-gutter:stable}
 .chain-dialog h3{margin:11px 0 4px;font-size:.95rem}
 .export-prices{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:.85rem}
 .export-prices dd{margin:0;font-weight:700}
+
+/* Desktop front elevation, with one drawing scale for the two bays. */
+@property --module-mm{
+  syntax:"<length>";
+  inherits:true;
+  initial-value:0.5px;
+}
+@media(min-width:651px){
+  .station{container-type:inline-size;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .left-bay,.right-bay{--module-mm:calc(100cqw / 2100)}
+  .left-bay{display:grid;grid-template-rows:calc(1060 * var(--module-mm)) calc(240 * var(--module-mm)) calc(60 * var(--module-mm)) minmax(calc(445 * var(--module-mm)),1fr)}
+  .product-items{align-items:start;gap:3px calc(34 * var(--module-mm));padding:calc(53 * var(--module-mm)) calc(116 * var(--module-mm)) 0}
+  .tag.pullover{align-self:start}
+  .tag.pullover .garment{width:min(100%,calc(605 * var(--module-mm)));height:calc(780 * var(--module-mm))}
+  .tag.muetze .garment{width:min(100%,calc(266 * var(--module-mm)));height:calc(214 * var(--module-mm))}
+  .tag.schal .garment{width:min(100%,calc(356 * var(--module-mm)));height:calc(430 * var(--module-mm))}
+  .worktop{margin:0;padding-block-start:0;grid-template-columns:minmax(0,1fr) calc(82 * var(--module-mm)) calc(345 * var(--module-mm))}
+  .worktop .product-screen{width:100%;max-width:none;border-width:clamp(3px,.55vw,6px)}
+  .worktop .scanner svg{width:100%;max-width:calc(75 * var(--module-mm));height:auto}
+  .worktop .table-materials{width:100%;max-width:calc(535 * var(--module-mm));justify-self:start}
+  .worktop .material-sw{width:min(100%,calc(158 * var(--module-mm)));max-width:none}
+  .worktop .material-choice:nth-child(1) .material-sw{width:min(100%,calc(85 * var(--module-mm)))}
+  .worktop .material-choice:nth-child(2) .material-sw{width:min(100%,calc(115 * var(--module-mm)))}
+  .counter{height:auto}
+  .lower-panel{min-height:0}
+  .right-bay{padding-block-start:calc(215 * var(--module-mm));padding-inline:calc(24 * var(--module-mm)) 0}
+  .right-bay .system-screen{width:calc(530 * var(--module-mm));max-width:100%;border-width:clamp(3px,.55vw,6px)}
+}
+
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -328,9 +357,9 @@ html{scrollbar-gutter:stable}
   <div class="station" aria-label="Ansicht der Kaschmirstation">
     <section class="left-bay" aria-label="Kleidungsstücke und Produktmonitor">
       <div class="product-items" aria-label="Kleidungsstücke scannen">
-        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 244" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
-        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="0 0 100 118" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
-        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="0 0 150 178" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
+        <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 226" preserveAspectRatio="none" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-pullover"/></svg>Pullover</span></button>
+        <button class="tag muetze" type="button" data-product="muetze" aria-pressed="false"><svg class="garment" viewBox="16 22 70 82" preserveAspectRatio="none" aria-hidden="true"><path class="fabric" d="M19 93V72C19 46 36 28 50 25c15 3 32 21 32 47v21c0 5-6 7-32 7s-31-2-31-7Z"/><path d="M19 72c11-4 51-4 63 0M28 70c0-16 7-32 22-45 15 13 22 29 22 45M37 68c0-18 6-33 13-43 7 10 13 25 13 43M45 68c0-20 1-31 5-43 4 12 5 23 5 43M25 73v24m7-26v27m7-28v29m8-30v30m8-30v30m8-29v29m8-28v27m7-25v23"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-muetze"/></svg>Mütze</span></button>
+        <button class="tag schal" type="button" data-product="schal" aria-pressed="false"><svg class="garment" viewBox="10 16 132 150" preserveAspectRatio="none" aria-hidden="true"><path d="M13 21h124" stroke-width="3"/><path class="fabric" d="M25 21h100v135c0 3-3 5-6 5H31c-4 0-6-2-6-5Z"/><path d="M29 27h92M30 154h90M38 31v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117m12-117v117" opacity=".32"/></svg><span class="garment-label"><svg class="barcode-mini" viewBox="0 0 121 38" preserveAspectRatio="none" aria-hidden="true"><use href="#code-schal"/></svg>Schal</span></button>
       </div>
       <div class="worktop">
 <div class="table-materials" role="group" aria-label="Materialproben scannen">
@@ -509,7 +538,7 @@ html{scrollbar-gutter:stable}
 </section>
 <details class="monitor-scale">
   <summary>Monitor-Maße und Schrift</summary>
-  <p>Kleiner Monitor 345 × 194 mm. Hochkantmonitor 530 × 943 mm. Die Schrift skaliert auf beiden Ansichten proportional zur dargestellten Bildschirmbreite.</p>
+  <p>Kleiner Monitor 345 × 194 mm. Hochkantmonitor 530 × 943 mm. Die Schrift skaliert proportional zur Bildschirmbreite. Die Frontansicht am Desktop geht von 1.400 mm für die Tischseite und 700 mm für das Hochkantfeld aus. Die sichtbare Länge des gefalteten Schals und die Materialproben sind angenähert.</p>
 </details>
 <footer><span>Bewertungsfassung · Beispielszenario und Quellenstatistiken</span></footer>
 <dialog class="chain-dialog" id="income-dialog" aria-labelledby="chain-title">
