@@ -93,7 +93,19 @@ body[data-mode=analog] .monitor-guide,body:not([data-mode=analog]) .paper-guide{
 #context{font-size:.86rem;color:var(--soft);margin:0 0 9px}#context summary{cursor:pointer}#context p{margin:5px 0;font-size:inherit}
 #box[data-outcome]{border-left:3px solid var(--rust);padding:7px 0 4px 10px}
 @media(min-width:651px) and (max-width:1120px){body[data-mode=hybrid] .console .panel{min-height:505px}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../../presentation.css">
+</head><body><main>
+<nav class="exhibit-nav" aria-label="Kundenpräsentation">
+  <a class="exhibit-brand" href="../../">Steppenwächter</a>
+  <details class="exhibit-menu">
+    <summary><span>Menü</span><span class="exhibit-menu-icon" aria-hidden="true"></span></summary>
+    <ul class="exhibit-menu-list">
+      <li><a href="../../">Übersicht</a></li>
+      <li><a href="../../aktivstationen/weideroute/" aria-current="page">Weideroute</a></li>
+      <li><a href="../../aktivstationen/kaschmirstation/">Kaschmirstation</a></li>
+    </ul>
+  </details>
+</nav>
 <header class="controls"><div class="station-name"><small>Steppenwächter</small><h1>Weideroute</h1></div>
 <div class="mode-picker" role="group" aria-label="Ausführung des Tisches"><button id="hybridMode" type="button" aria-pressed="true">Monitor + Schnur</button><button id="paperMode" type="button" aria-pressed="false">100 % analog</button></div></header>
 <div class="table"><section class="board" aria-label="Spielplan">
