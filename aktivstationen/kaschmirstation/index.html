@@ -64,7 +64,14 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 @media(max-width:790px){main{padding:10px}.station{padding-inline:10px}.product-items{padding-inline:6px;gap:4px}.product-console{padding-inline:8px 15px}.boardtop{padding:8px 9px}}
 @media(max-width:650px){.controls{padding:0 0 10px}.station-name h1{font-size:28px}.station-link{font-size:.78rem;padding:6px 8px}.table{border-width:3px 3px 6px}.boardtop strong{font-size:17px}.station{grid-template-columns:minmax(0,1fr);padding:13px 7px 9px;gap:12px}.left-bay,.right-bay{border-inline-width:6px}.left-bay::before,.right-bay::before{display:none}.right-bay{padding:13px 10px}.product-items{padding:10px 8px 3px}.garment{height:clamp(112px,32vw,190px)}.muetze .garment{height:clamp(63px,17vw,95px)}.schal .garment{height:clamp(105px,28vw,175px)}.product-console{padding-top:7px}.lower-panel{display:none}.counter{height:13px}.table-guide{padding-inline:9px}.table-guide ol{display:block}.table-guide li+li{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.network{height:clamp(270px,95cqw,400px);position:relative;margin:4px 0 0}.network svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}.network line{stroke:#d6c6a9;stroke-width:.35;stroke-dasharray:1.2 1.4;opacity:.44;vector-effect:non-scaling-stroke;stroke-width:1.1px}.network line.active{stroke:#f3cd8d;opacity:.9}.core,.node{position:absolute;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.08}.core{left:50%;top:55%;width:clamp(58px,23cqw,98px);aspect-ratio:1;background:#374737;border:1px solid #a8ad89;font-family:Georgia,serif;font-size:clamp(.85rem,1.7vw,1.25rem);pointer-events:none}.node{width:clamp(46px,19cqw,78px);aspect-ratio:1;background:#263631;color:#f9ecd4;border:1px solid #b9b08d;font-size:clamp(.68rem,1.18vw,.87rem);font-weight:650;scale:var(--size,1);transition:scale .28s,border-color .2s,background .2s;padding:3px}.node span{hyphens:auto;overflow-wrap:anywhere}.node[aria-pressed=true]{background:#4b503b;box-shadow:0 0 0 2px #e8c99a}.node[data-effect=up]{border-color:#edb879}.node[data-effect=down]{border-color:#c5d5a5}.node[data-node=climate]{border-style:dashed}.explanation{border-top:1px solid #7d8270;padding:8px 0 0;min-height:75px;font-size:.9rem}.explanation strong{color:var(--gold)}.explanation p{margin:2px 0 0}
+.network{height:clamp(270px,95cqw,400px);position:relative;margin:4px 0 0}.network svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}.network line{stroke:#d6c6a9;stroke-width:.35;stroke-dasharray:1.2 1.4;opacity:.44;vector-effect:non-scaling-stroke;stroke-width:1.1px}.network line.active{stroke:#f3cd8d;opacity:.9}.core,.node{position:absolute;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.08}.core{left:50%;top:55%;width:clamp(58px,23cqw,98px);aspect-ratio:1;background:#374737;border:1px solid #a8ad89;font-family:Georgia,serif;font-size:clamp(.85rem,1.7vw,1.25rem);pointer-events:none}.node{width:clamp(46px,19cqw,78px);aspect-ratio:1;background:transparent;color:#f9ecd4;border:0;font-size:clamp(.68rem,1.18vw,.87rem);font-weight:650;padding:4px}
+.node-disc{position:absolute;inset:3px;border-radius:inherit;background:#263631;border:1px solid #b9b08d;transform:scale(min(var(--size,1),var(--max-scale,1)));transition:transform .24s cubic-bezier(.2,.8,.25,1),border-color .2s,background .2s;pointer-events:none}
+.node-label{position:relative;min-width:0;hyphens:auto;overflow-wrap:anywhere;text-shadow:0 1px 3px #202b27,0 0 5px #202b27;pointer-events:none}
+.node[aria-pressed=true] .node-disc{background:#4b503b;box-shadow:0 0 0 2px #e8c99a}
+.node[data-effect=up] .node-disc{border-color:#edb879}
+.node[data-effect=down] .node-disc{border-color:#c5d5a5}
+.node[data-node=climate] .node-disc{border-style:dashed}
+.explanation{border-top:1px solid #7d8270;padding:8px 0 0;min-height:75px;font-size:.9rem}.explanation strong{color:var(--gold)}.explanation p{margin:2px 0 0}
 
 .product-screen{width:min(100%,302px)}
 .product-profile{border-top:1px solid #c3ad90;margin-top:8px;padding-top:6px}
@@ -244,13 +251,13 @@ const products = {
   muetze: {name:'Kaschmirmütze', grams:80, code:'100000000003'}
 };
 const factors = [
-  {id:'demand', label:'Faserbedarf', title:'Faserbedarf', x:50,y:20,response:.64, text:'Wie viel Kaschmir wird für alle gewählten Käufe zusammen benötigt? Links siehst du die Rechnung mit Beispielwerten.'},
-  {id:'climate', label:'Klima', title:'Klima als Rahmenbedingung', x:17,y:27,response:0, text:'Wetter und Klima bestimmen die Bedingungen für die Herde mit. In dieser Demo bleibt das Klima beim Verschieben des Reglers gleich.'},
-  {id:'herd', label:'Herde', title:'Herdengröße und Zusammensetzung', x:81,y:37,response:.43, text:'Mehr Faserbedarf könnte einen Anreiz geben, mehr Ziegen zu halten. Wie eine Familie reagiert, hängt auch von ihren Möglichkeiten ab.'},
-  {id:'mobility', label:'Mobilität', title:'Mobilität und Weidemanagement', x:18,y:54,response:0, text:'Die Herde kann auf andere Weiden ausweichen, wenn Wege, Wasser und zugängliche Flächen das zulassen. Das Netz zeigt diesen Handlungsspielraum.'},
-  {id:'pasture', label:'Weidedruck', title:'Weidedruck', x:81,y:67,response:.43, text:'Wenn mehr Tiere dieselben Flächen nutzen, kann der Weidedruck steigen. Ausschlaggebend ist auch, wo und wann sie weiden.'},
-  {id:'income', label:'Einkommen', title:'Einkommen und Risiko', x:22,y:80,response:.40, text:'Absatzchancen können wachsen. Das tatsächliche Einkommen hängt auch von Preisen und Kosten ab. Dieser Knoten zeigt die mögliche Chance.'},
-  {id:'vegetation', label:'Vegetation', title:'Vegetation und Boden', x:65,y:85,response:-.34, text:'Wo Flächen wiederholt stark beansprucht werden, kann sich die Vegetation schlechter erholen. Das Netz zeigt diesen möglichen Rückgang.'}
+  {id:'demand', label:'Faserbedarf', title:'Faserbedarf', x:48,y:20,response:.90, text:'Wie viel Kaschmir wird für alle gewählten Käufe zusammen benötigt? Links siehst du die Rechnung mit Beispielwerten.'},
+  {id:'climate', label:'Klima', title:'Klima als Rahmenbedingung', x:15,y:28,response:0, text:'Wetter und Klima bestimmen die Bedingungen für die Herde mit. In dieser Demo bleibt das Klima beim Verschieben des Reglers gleich.'},
+  {id:'herd', label:'Herde', title:'Herdengröße und Zusammensetzung', x:82,y:33,response:.60, text:'Mehr Faserbedarf könnte einen Anreiz geben, mehr Ziegen zu halten. Wie eine Familie reagiert, hängt auch von ihren Möglichkeiten ab.'},
+  {id:'mobility', label:'Mobilität', title:'Mobilität und Weidemanagement', x:17,y:54,response:0, text:'Die Herde kann auf andere Weiden ausweichen, wenn Wege, Wasser und zugängliche Flächen das zulassen. Das Netz zeigt diesen Handlungsspielraum.'},
+  {id:'pasture', label:'Weidedruck', title:'Weidedruck', x:82,y:69,response:.60, text:'Wenn mehr Tiere dieselben Flächen nutzen, kann der Weidedruck steigen. Ausschlaggebend ist auch, wo und wann sie weiden.'},
+  {id:'income', label:'Einkommen', title:'Einkommen und Risiko', x:21,y:82,response:.40, text:'Absatzchancen können wachsen. Das tatsächliche Einkommen hängt auch von Preisen und Kosten ab. Dieser Knoten zeigt die mögliche Chance.'},
+  {id:'vegetation', label:'Vegetation', title:'Vegetation und Boden', x:57,y:87,response:-.40, text:'Wo Flächen wiederholt stark beansprucht werden, kann sich die Vegetation schlechter erholen. Das Netz zeigt diesen möglichen Rückgang.'}
 ];
 const materials = {
   fiber: 'Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.',
@@ -265,6 +272,10 @@ const byId = id => document.getElementById(id);
 const elements = {};
 let product = null;
 let factor = 'demand';
+let demandIntensity = 0;
+let settledIntensity = 0;
+const bubblePulse = .07;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 for (const item of factors) {
   const edge = document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -277,15 +288,75 @@ for (const item of factors) {
   button.style.left = item.x + '%';
   button.style.top = item.y + '%';
   button.setAttribute('aria-label',item.title);
+  const disc = document.createElement('span');
+  disc.className = 'node-disc';
+  disc.setAttribute('aria-hidden','true');
   const label = document.createElement('span');
+  label.className = 'node-label';
   label.textContent = item.label;
-  button.append(label);
+  button.append(disc,label);
   button.addEventListener('click',() => {
     factor = item.id;
     render();
   });
   byId('network').append(button);
-  elements[item.id] = {button,edge};
+  elements[item.id] = {button,disc,edge};
+}
+
+const network = byId('network');
+const core = network.querySelector('.core');
+const bubbleLayout = new ResizeObserver(() => {
+  const width = network.clientWidth;
+  const height = network.clientHeight;
+  const circles = factors.map(item => {
+    const {button,disc} = elements[item.id];
+    const radius = disc.offsetWidth / 2;
+    const growth = item.response > 0 ? radius * ((1 + item.response) * (1 + bubblePulse) - 1) : 0;
+    return {button, radius, growth, x:width * item.x / 100, y:height * item.y / 100};
+  });
+  const obstacles = [...circles, {radius:core.offsetWidth / 2, growth:0, x:width * .5, y:height * .55}];
+  const clearance = 6;
+  for (const circle of circles.filter(item => item.growth > 0 && item.radius > 0)) {
+    const {x,y,radius,growth,button} = circle;
+    let room = Math.min(1,(Math.min(x,width - x,y,height - y) - radius - clearance) / growth);
+    for (const other of obstacles) {
+      if (other === circle) continue;
+      const gap = Math.hypot(x - other.x,y - other.y) - radius - other.radius - clearance;
+      room = Math.min(room,gap / (growth + other.growth));
+    }
+    const maxScale = (1 + Math.max(0,room) * growth / radius) / (1 + bubblePulse);
+    button.style.setProperty('--max-scale', String(Math.max(1,maxScale)));
+  }
+});
+bubbleLayout.observe(network);
+bubbleLayout.observe(core);
+bubbleLayout.observe(elements.demand.disc);
+
+function cancelBubblePulses() {
+  for (const {disc} of Object.values(elements)) {
+    for (const animation of disc.getAnimations()) {
+      if (animation.id === 'bubble-settle') animation.cancel();
+    }
+  }
+}
+
+function settleBubbles() {
+  const change = demandIntensity - settledIntensity;
+  settledIntensity = demandIntensity;
+  if (!change || reducedMotion.matches) return;
+  for (const item of factors.filter(item => item.response !== 0)) {
+    const {button,disc} = elements[item.id];
+    const target = 1 + item.response * demandIntensity;
+    const maxScale = Number(button.style.getPropertyValue('--max-scale')) || 1;
+    const direction = Math.sign(change * item.response);
+    const pulse = bubblePulse * Math.min(1,Math.abs(item.response * change) / .2);
+    const peak = 1 + direction * pulse;
+    const boundedPeak = item.response < 0 ? Math.min(peak,1 / target) : peak;
+    if (item.response > 0 && direction > 0 && maxScale === 1) continue;
+    disc.animate([{scale:'1',offset:0},{scale:String(boundedPeak),offset:.64},{scale:'1',offset:1}],{
+      id:'bubble-settle',duration:380,easing:'ease-in-out'
+    });
+  }
 }
 
 const copy = {
@@ -354,6 +425,7 @@ function render() {
   const current = products[product];
   const total = current ? current.grams * quantity : 0;
   const intensity = Math.min(1, Math.log10(1 + total / 900) / 3.2);
+  demandIntensity = intensity;
   slider.disabled = !current;
   const demandLabel = formatQuantity(quantity);
   slider.setAttribute('aria-valuetext', demandLabel);
@@ -402,7 +474,9 @@ byId('income-open').addEventListener('click',() => byId('income-dialog').showMod
 function selectProduct(id) {
   product = id;
   byId('scan-status').textContent = '';
+  cancelBubblePulses();
   render();
+  settledIntensity = demandIntensity;
 }
 
 for (const tag of document.querySelectorAll('.tag')) tag.addEventListener('click',() => selectProduct(tag.dataset.product));
@@ -419,7 +493,11 @@ byId('scan-form').addEventListener('submit',event => {
   field.value = '';
   selectProduct(match);
 });
-byId('demand').addEventListener('input',render);
+byId('demand').addEventListener('input',() => {
+  cancelBubblePulses();
+  render();
+});
+byId('demand').addEventListener('change',settleBubbles);
 byId('reset').addEventListener('click',() => {
   product = null;
   factor = 'demand';
@@ -427,7 +505,9 @@ byId('reset').addEventListener('click',() => {
   byId('demand').value = '0';
   byId('code').value = '';
   byId('scan-status').textContent = '';
+  cancelBubblePulses();
   render();
+  settledIntensity = demandIntensity;
   document.querySelector('.tag').focus({preventScroll:true});
 });
 render();
