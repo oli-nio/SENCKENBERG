@@ -998,3 +998,259 @@ ean_components_ms":3.94753,"resultant_wind_speed_ms":3.74224,"wind_direction_fro
     const yFor=(v)=>T+(maxY-v)/span*(H-T-B);
 
     const zero=document.createElementNS("http://www.w3.org/2000/svg","line");
+    zero.setAttribute("x1",L); zero.setAttribute("x2",W-R);
+    zero.setAttribute("y1",yFor(0)); zero.setAttribute("y2",yFor(0));
+    zero.setAttribute("class","mig-zero"); svg.appendChild(zero);
+
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("class","mig-line");
+    path.setAttribute("d",rows.map((r,i)=>`${i?"L":"M"} ${xFor(i).toFixed(1)} ${yFor(r.value).toFixed(1)}`).join(" "));
+    svg.appendChild(path);
+
+    const selectedIndex=rows.findIndex(r=>r.year===selectedYear);
+    if(selectedIndex>=0){
+      const r=rows[selectedIndex];
+      const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("class","mig-point"); c.setAttribute("r",3.6);
+      c.setAttribute("cx",xFor(selectedIndex)); c.setAttribute("cy",yFor(r.value));
+      svg.appendChild(c);
+    }
+
+    for(const yr of [rows[0].year, selectedYear, rows[rows.length-1].year]){
+      const i=rows.findIndex(r=>r.year===yr); if(i<0) continue;
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("class","mig-year-label");
+      t.setAttribute("x",xFor(i)); t.setAttribute("y",H-1);
+      t.setAttribute("text-anchor", i===0?"start":i===rows.length-1?"end":"middle");
+      t.textContent=String(yr); svg.appendChild(t);
+    }
+  }
+  function refreshRegionPanel(){
+    if(!selectedRegion || !stationData) return;
+
+    const r = stationData.regions[selectedRegion];
+    if(!r) return;
+
+    const d = selectedDate();
+    const year = livestockYearForDate(d);
+    const period = periodForDate(d);
+
+    document.getElementById("regionName").textContent = selectedRegion;
+    document.getElementById("regionNameMn").textContent = r.mongolian_name || "";
+
+    const livestock = r.livestock?.[year] || {};
+    document.getElementById("livestockTitle").textContent = `Tierbestand ${year}`;
+    document.getElementById("livestockTotal").textContent = fmtK(livestock.Total);
+
+    makeBars(
+      document.getElementById("livestockBars"),
+      SPECIES.map(([key,label])=>({label,value:livestock[key]}))
+    );
+
+    const losses = r.animal_losses?.[period] || {};
+    const periodLabel = {
+      "2023-4":"Q4 2023",
+      "2024-1":"Q1 2024",
+      "2024-2":"Q2 2024"
+    }[period] || period;
+
+    document.getElementById("lossTitle").textContent = "Tierverluste";
+    document.getElementById("lossTotal").textContent = fmtK(losses.Total);
+    document.getElementById("lossPeriod").textContent =
+      `NSO · ${periodLabel} · Werte in Tsd. Tieren`;
+
+    makeBars(
+      document.getElementById("lossBars"),
+      SPECIES.map(([key,label])=>({label,value:losses[key]}))
+    );
+
+    refreshMigrationPanel();
+  }
+
+  function showHint(ms=3500){
+    clearTimeout(hintTimer);
+    hint.classList.add("show");
+    hintTimer=setTimeout(()=>hint.classList.remove("show"),ms);
+  }
+
+  function frameToTime(i){
+    return Math.max(0,Math.min(LAST_FRAME,i))/FPS;
+  }
+
+  function timeToFrame(t){
+    return Math.max(0,Math.min(LAST_FRAME,Math.round(t*FPS)));
+  }
+
+  function updateStatus(){
+    const i=timeToFrame(video.currentTime||0);
+    status.textContent =
+      `${video.paused ? "SCRUB/PAUSE" : "IDLE LOOP"} · Tag ${i+1}/${FRAME_COUNT}`;
+  }
+
+  function syncFromVideo(){
+    if(!dragging){
+      scrubber.value=timeToFrame(video.currentTime);
+      refreshRegionPanel();
+      refreshClimatePanel();
+      refreshCorePanels();
+      if(activeTheme==="wind") updateWindLayer();
+      refreshThemeMetric();
+    }
+    updateStatus();
+  }
+
+  function seekFrame(i){
+    video.currentTime=frameToTime(Number(i));
+    refreshRegionPanel();
+    refreshClimatePanel();
+      refreshCorePanels();
+      if(activeTheme==="wind") updateWindLayer();
+      refreshThemeMetric();
+    updateStatus();
+  }
+
+  function stopIdle(){
+    clearTimeout(idleTimer);
+    video.pause();
+  }
+
+  async function startIdle(){
+    if(dragging || !video.duration) return;
+    clearTimeout(idleTimer);
+    video.playbackRate=IDLE_PLAYBACK_RATE;
+
+    if(timeToFrame(video.currentTime)>=LAST_FRAME){
+      video.currentTime=0;
+      scrubber.value=0;
+    }
+    try{ await video.play(); }catch(e){ showHint(3500); }
+    updateStatus();
+  }
+
+  function scheduleIdle(){
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{
+      if(!dragging) startIdle();
+    },RESUME_AFTER_MS);
+  }
+
+  scrubber.addEventListener("pointerdown",()=>{
+    dragging=true;
+    stopIdle();
+    hint.classList.remove("show");
+  });
+
+  scrubber.addEventListener("input",()=>{
+    stopIdle();
+    seekFrame(scrubber.value);
+  });
+
+  const endInteraction=()=>{
+    dragging=false;
+    video.pause();
+    refreshRegionPanel();
+    refreshClimatePanel();
+      refreshCorePanels();
+      if(activeTheme==="wind") updateWindLayer();
+      refreshThemeMetric();
+    scheduleIdle();
+  };
+
+  scrubber.addEventListener("pointerup",endInteraction);
+  scrubber.addEventListener("pointercancel",endInteraction);
+
+  video.addEventListener("timeupdate",syncFromVideo);
+  video.addEventListener("seeked",syncFromVideo);
+  video.addEventListener("ended",()=>{
+    video.currentTime=0;
+    scrubber.value=0;
+    refreshRegionPanel();
+    refreshClimatePanel();
+      refreshCorePanels();
+      if(activeTheme==="wind") updateWindLayer();
+      refreshThemeMetric();
+    startIdle();
+  });
+
+  video.addEventListener("loadedmetadata",()=>{
+    video.playbackRate=IDLE_PLAYBACK_RATE;
+    scrubber.value=0;
+    showHint(4000);
+    setTimeout(startIdle,700);
+    updateStatus();
+  });
+
+  document.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+      e.preventDefault();
+      stopIdle();
+      const delta=e.key==="ArrowRight" ? 1 : -1;
+      const next=Math.max(0,Math.min(LAST_FRAME,Number(scrubber.value)+delta));
+      scrubber.value=next;
+      seekFrame(next);
+      scheduleIdle();
+    }
+    if(e.code==="Space"){
+      e.preventDefault();
+      if(video.paused) startIdle();
+      else{ stopIdle(); scheduleIdle(); }
+    }
+    if(e.key.toLowerCase()==="d"){
+      stage.classList.toggle("debug");
+      updateStatus();
+    }
+  });
+
+
+  // ------------------------------------------------------------
+  // v9.4.2 — continuous wind particle field with day-to-day interpolation.
+  //
+  // IMPORTANT SCIENTIFIC NOTE:
+  // This preview does NOT yet embed the native ERA5 u/v grid.
+  // It interpolates the already embedded 22 Aimag daily wind vectors.
+  // Exact panel values remain the validated station-core values.
+  // ------------------------------------------------------------
+  const windParticleCanvas=document.getElementById("windParticleCanvas");
+  const windCtx=windParticleCanvas.getContext("2d");
+  const WIND_MAP_Y0=146, WIND_MAP_Y1=784;
+  const WIND_FIELD_COLS=128, WIND_FIELD_ROWS=44;
+  const WIND_PARTICLE_COUNT=1900;
+  const WIND_MAX_AGE=95;
+  let windParticles=[];
+  let windField=null;
+  let windFieldDay=-1;
+  let windRAF=0;
+  let windLastTs=0;
+  let windMaskPath=null;
+  let windMaskAvailable=false;
+
+  function buildWindMask(){
+    try{
+      if(typeof Path2D==="undefined") return;
+      const mask=new Path2D();
+      const aimags=[...document.querySelectorAll(".aimag")];
+      if(!aimags.length) return;
+      for(const p of aimags){
+        const d=p.getAttribute("d");
+        if(d) mask.addPath(new Path2D(d));
+      }
+      windMaskPath=mask;
+      windMaskAvailable=true;
+    }catch(err){
+      windMaskAvailable=false;
+      windMaskPath=null;
+      console.warn("Wind mask fallback:",err);
+    }
+  }
+
+  function pointInsideWindMask(x,y){
+    if(y<WIND_MAP_Y0 || y>WIND_MAP_Y1 || x<0 || x>1920) return false;
+    if(!windMaskAvailable || !windMaskPath) return true;
+    try{return windCtx.isPointInPath(windMaskPath,x,y);}
+    catch(_){return true;}
+  }
+
+  const windFieldCache=new Map();
+
+  function windTimeState(){
+    const maxIndex=(stationCore?.national?.daily_2023_24?.length || FRAME_CO
