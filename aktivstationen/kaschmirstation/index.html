@@ -263,6 +263,8 @@ html{scrollbar-gutter:stable}
   .test-label code{font-size:11pt}
 }
 
+.scanner-notice{position:fixed;z-index:5;right:clamp(10px,3vw,34px);bottom:clamp(10px,3vw,32px);max-width:calc(100% - 24px);padding:10px 14px;border:1px solid #d5bd8d;border-radius:4px;background:#283b32;color:#fff4da;box-shadow:0 3px 12px #29231c38;font-size:.95rem;font-weight:700;pointer-events:none}
+.scanner-notice[data-result="error"]{background:#713a2a}
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -386,7 +388,7 @@ html{scrollbar-gutter:stable}
     <details class="input-details" id="test-scan"><summary>Scanner testen · sechs Barcodes</summary>
 <form class="scan-form" id="scan-form"><input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="40" aria-label="Testbarcode" placeholder="z. B. 100000000001"><button type="submit">Scannen</button></form>
 <div class="stable-copy scan-feedback"><p id="scan-status" class="status" role="status"></p></div>
-<p class="controls-note">Klicke ins Eingabefeld und scanne einen Code. Die Übermittlung erfolgt per Enter. Für den Papierdruck wähle 100 %.</p>
+<p class="controls-note">Scanne ein Etikett bei aktivem Browserfenster. Für die manuelle Eingabe nutze das Feld. Für den Papierdruck wähle 100 %.</p>
 <button class="reset print-labels" id="print-labels" type="button">Testetiketten drucken</button>
 <div class="test-labels" id="test-labels" aria-label="Sechs Code-128-Testetiketten">
   <figure class="test-label">
@@ -446,6 +448,7 @@ html{scrollbar-gutter:stable}
 </ol>
 </dialog>
 </main>
+<div class="scanner-notice" id="scanner-notice" role="status" hidden></div>
 <script>
 const products = {
   pullover: {name:'Kaschmirpullover', grams:250, code:'100000000001'},
@@ -1002,24 +1005,120 @@ function selectProduct(id) {
 }
 
 for (const tag of document.querySelectorAll('.tag')) tag.addEventListener('click',() => selectProduct(tag.dataset.product));
-byId('scan-form').addEventListener('submit',event => {
-  event.preventDefault();
-  const field = byId('code');
-  const code = field.value.trim();
-  const productMatch = Object.keys(products).find(id => products[id].code === code);
-  const materialMatch = Object.keys(materials).find(id => materials[id].code === code);
-  if (!productMatch && !materialMatch) {
-    byId('scan-status').dataset.result = 'error';
-    byId('scan-status').textContent = copy.scanError[Number(Boolean(code))];
-    field.select();
+
+const scanField = byId('code');
+const scanStatus = byId('scan-status');
+const scannerNotice = byId('scanner-notice');
+const barcodeTargets = new Map([
+  ...Object.entries(products).map(([id,item]) => [item.code,{id,name:item.name,select:selectProduct}]),
+  ...Object.entries(materials).map(([id,item]) => [item.code,{id,name:item.name,select:selectMaterial}])
+]);
+let noticeTimer;
+
+function handleBarcode(value, fromScanner = false) {
+  const code = value.trim().replace(/^\]C[01]/,'');
+  const target = barcodeTargets.get(code);
+  if (target) {
+    target.select(target.id);
+    scanField.value = '';
+  }
+  const result = target ? 'recognized' : 'error';
+  const message = target ? 'Erkannt · ' + target.name : copy.scanError[Number(Boolean(code))];
+  scanStatus.dataset.result = result;
+  scanStatus.textContent = message;
+  if (fromScanner) {
+    scannerNotice.dataset.result = result;
+    scannerNotice.setAttribute('aria-hidden',String(byId('test-scan').open));
+    scannerNotice.hidden = false;
+    scannerNotice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      scannerNotice.hidden = true;
+      scannerNotice.textContent = '';
+    },3800);
+    if (target && !byId('test-scan').open) {
+      byId('product-name').scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+  } else if (target) {
+    scanField.focus({preventScroll:true});
+  } else {
+    scanField.select();
+  }
+}
+
+const maxKeyGap = 120;
+const endOfScanDelay = 155;
+let scanBuffer = '';
+let lastDigitAt = -Infinity;
+let lastAutomaticScanAt = -Infinity;
+let scanTimer;
+
+function clearScanBuffer() {
+  clearTimeout(scanTimer);
+  scanBuffer = '';
+  lastDigitAt = -Infinity;
+}
+
+function scannerCodeReady() {
+  return /^(?:\]C[01])?\d{12}$/.test(scanBuffer);
+}
+
+function finishScannerInput() {
+  const code = scanBuffer;
+  clearScanBuffer();
+  handleBarcode(code,true);
+}
+
+// USB scanners in keyboard mode send a rapid run of digits, often followed by Enter or Tab.
+document.addEventListener('keydown',event => {
+  const editable = event.target instanceof Element && event.target.closest('input:not(#code,[type="range"]),textarea,[contenteditable="true"]');
+  if (event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing || editable) {
+    clearScanBuffer();
     return;
   }
-  field.value = '';
-  if (productMatch) selectProduct(productMatch);
-  else selectMaterial(materialMatch);
-  byId('scan-status').dataset.result = 'recognized';
-  byId('scan-status').textContent = 'Erkannt · ' + (products[productMatch] ?? materials[materialMatch]).name;
-  field.focus({preventScroll:true});
+  const now = performance.now();
+  if (event.key === 'Enter' || event.key === 'Tab') {
+    if (scannerCodeReady() && now - lastDigitAt <= endOfScanDelay) {
+      event.preventDefault();
+      finishScannerInput();
+    } else if (now - lastAutomaticScanAt <= maxKeyGap) {
+      event.preventDefault();
+      lastAutomaticScanAt = -Infinity;
+    } else {
+      clearScanBuffer();
+    }
+    return;
+  }
+  lastAutomaticScanAt = -Infinity;
+  if (event.key === 'Shift' || event.key === 'CapsLock') return;
+  if (now - lastDigitAt > maxKeyGap) clearScanBuffer();
+  const isDigit = /^[0-9]$/.test(event.key);
+  const isPrefix = event.key === ']' || (event.key === 'C' && scanBuffer === ']');
+  if (!isDigit && !isPrefix) {
+    clearScanBuffer();
+    return;
+  }
+  if (event.key === ']') clearScanBuffer();
+  clearTimeout(scanTimer);
+  // One extra character preserves the distinction between an exact code and a longer scan.
+  scanBuffer = (scanBuffer + event.key).slice(0,16);
+  lastDigitAt = now;
+  if (scannerCodeReady()) {
+    scanTimer = setTimeout(() => {
+      lastAutomaticScanAt = performance.now();
+      finishScannerInput();
+    },endOfScanDelay);
+  }
+},true);
+window.addEventListener('blur',() => {
+  clearScanBuffer();
+  lastAutomaticScanAt = -Infinity;
+});
+
+byId('scan-form').addEventListener('submit',event => {
+  event.preventDefault();
+  clearScanBuffer();
+  handleBarcode(scanField.value);
 });
 byId('scanner').addEventListener('click',() => {
   byId('test-scan').open = true;
@@ -1032,6 +1131,10 @@ byId('demand').addEventListener('input',() => {
 });
 byId('demand').addEventListener('change',settleBubbles);
 byId('reset').addEventListener('click',() => {
+  clearScanBuffer();
+  clearTimeout(noticeTimer);
+  scannerNotice.hidden = true;
+  scannerNotice.textContent = '';
   showScenario();
   product = null;
   material = null;
