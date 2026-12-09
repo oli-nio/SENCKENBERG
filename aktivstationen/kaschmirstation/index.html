@@ -88,6 +88,19 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 .chain-stages{margin:0;padding:0;list-style:none;border-top:1px solid #bbab91}
 .chain-stages li{display:grid;grid-template-columns:minmax(105px,.62fr) minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #bbab91;font-size:.86rem}
 .chain-stages strong{color:#703b22}
+
+/* Overlaid copy reserves space for the longest state at the current width. */
+html{scrollbar-gutter:stable}
+.stable-copy{display:grid;align-items:start;min-width:0}
+.stable-copy > *{grid-area:1/1;min-width:0}
+.stable-copy > [data-layout-copy]{visibility:hidden;pointer-events:none}
+.product-profile[hidden],.income-open[hidden]{display:block!important;visibility:hidden}
+.readout[hidden]{display:grid!important;visibility:hidden}
+.readout strong,.demand-output{white-space:nowrap}
+.readout strong{min-block-size:1.45em}
+.demand-output{flex:none;text-align:right}
+.scan-feedback{margin-top:5px}
+.scan-feedback .status{display:block;min-block-size:1lh;margin:0}
 </style>
 <link rel="stylesheet" href="../../presentation.css">
 </head>
@@ -115,8 +128,9 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
         <button class="tag pullover" type="button" data-product="pullover" aria-pressed="false"><svg class="garment" viewBox="0 0 190 244" aria-hidden="true"><path d="M95 13V5m-3 7c-5 9-27 9-34 22m39-21c5 9 27 10 35 21"/><path class="fabric" d="M67 28c-9 5-25 7-36 20-7 8-11 21-14 40L5 196l5 23 16-1 4-22 8-52 4 53 5 16c32-5 66-5 96 0l6-17 4-54 8 54 4 22 16 1 4-22-12-109c-3-19-7-32-14-40-11-13-27-15-36-20-10 15-46 15-56 0Z"/><path d="M67 28c-4 19 9 30 28 30 20 0 32-11 28-30m-50 7c3 11 12 16 22 16s19-5 22-16M31 49c9 12 11 25 10 41l-3 54m121-95c-9 12-11 25-10 41l4 52M42 196c36-8 74-8 107 0M7 198c9-3 15-3 23-2m132 0c8-1 15-1 22 2M12 200l2 18m4-19 1 19m4-19v19m145-19v19m5-19-1 19m7-18-2 18m-128-22 2 16m5-17 2 16m6-17 2 16m5-17 2 17m6-18 1 17m6-18 1 18m8-18v18m7-18-1 18m8-17-1 17m9-17-2 17m9-16-2 17m9-16-2 16m9-15-3 16"/></svg><span class="garment-label"><span class="barcode" aria-hidden="true"></span>Pullover</span></button>
       </div>
       <div class="product-console"><div class="monitor product-screen" aria-live="polite">
-<div class="eyebrow" id="product-kicker">Bereit zum Scannen</div>
-<h2 id="product-name">Wähle ein Etikett</h2>
+<div class="stable-copy"><div class="eyebrow" id="product-kicker">Bereit zum Scannen</div></div>
+<div class="stable-copy"><h2 id="product-name">Wähle ein Etikett</h2></div>
+<div class="stable-copy">
 <p id="product-description">An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.</p>
 <div class="product-profile" id="product-profile" hidden>
 <dl class="profile-route">
@@ -125,6 +139,7 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
   <div><dt>Herstellungsort</dt><dd>Offen</dd></div>
 </dl>
 <p class="profile-note">Angaben zum konkreten Ausstellungsstück werden ergänzt.</p>
+</div>
 </div>
 <div class="readout" id="readout" hidden>
 <div><strong id="fiber-piece"></strong><small>Kaschmir pro Stück</small></div>
@@ -139,22 +154,22 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
 <button class="material-choice" type="button" data-material="carded" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M4 12c6-11 13-9 20-5s11 5 15 0m-34 7c7-8 12-8 19-4s10 4 15 0m-34 7c7-8 12-7 19-3s10 3 15-1"/></svg>Kardenband</button>
 <button class="material-choice" type="button" data-material="yarn" aria-pressed="false" aria-controls="material-text"><svg viewBox="0 0 43 20" class="material-sw" aria-hidden="true"><path d="M5 10c0-5 5-7 10-7h9c7 0 12 3 12 7s-5 7-12 7h-9c-5 0-10-2-10-7Zm8-6 9 13M18 3l10 13M22 3l11 12m-27-5 6 5m21 0c4 3 6 4 8 0"/></svg>Gesponnenes Garn</button>
   </div>
-  <p class="material-text" id="material-text" aria-live="polite">Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.</p>
+  <div class="stable-copy"><p class="material-text" id="material-text" aria-live="polite">Das feine Unterhaar bleibt übrig, wenn die gröberen Haare entfernt werden.</p></div>
 </section>
     </section>
     <section class="right-bay" aria-label="Hochkantmonitor und Nachfrageregler">
       <div class="monitor system-screen">
 <div class="eyebrow">Qualitatives Szenario</div><h2>Nachfrage und Steppe</h2>
-<p class="system-state" id="system-state">Ausgangsansicht · Knoten antippen</p>
+<div class="stable-copy"><p class="system-state" id="system-state">Ausgangsansicht · Knoten antippen</p></div>
 <div class="network" id="network" aria-label="Interaktive Systemkarte">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="edges"></svg>
 <div class="core">Mensch<br>Tier<br>Weide</div>
 </div>
-<div class="explanation" aria-live="polite"><strong id="node-title"></strong><p id="node-info"></p></div>
+<div class="explanation" aria-live="polite"><div class="stable-copy"><strong id="node-title"></strong></div><div class="stable-copy"><p id="node-info"></p></div></div>
 <button type="button" class="income-open" id="income-open" aria-haspopup="dialog" aria-controls="income-dialog" hidden>Vom Rohstoff zum Ladenpreis</button>
 </div>
 <div class="demand">
-<label for="demand">Wie viele kaufen ähnlich? <output id="people" for="demand">Etikett wählen</output></label>
+<label for="demand"><span>Wie viele kaufen ähnlich?</span><span class="stable-copy demand-output"><output id="people" for="demand">Etikett wählen</output></span></label>
 <input id="demand" type="range" min="0" max="4" value="0" step="1" disabled>
 <div class="ticks" aria-hidden="true"><span>Ein Kauf</span><span>Viele Käufe</span><span>Sehr viele</span></div>
 </div>
@@ -167,7 +182,8 @@ footer{padding:13px 2px 0;color:var(--soft);font-size:.77rem}
     <details class="input-details"><summary>Testbarcode eingeben</summary>
 <form class="scan-form" id="scan-form"><input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="40" aria-label="Testbarcode" placeholder="z. B. 100000000001"><button type="submit">Scannen</button></form>
 <p class="subtle controls-note">Pullover 100000000001 · Schal 100000000002 · Mütze 100000000003</p>
-</details><p id="scan-status" class="status" role="status"></p>
+<div class="stable-copy scan-feedback"><p id="scan-status" class="status" role="status"></p></div>
+</details>
   </section>
 </div>
 <section class="flow" aria-labelledby="logic">
@@ -238,6 +254,41 @@ for (const item of factors) {
   elements[item.id] = {button,edge};
 }
 
+const copy = {
+  kicker: ['Bereit zum Scannen', 'Scan erkannt · Beispieldaten'],
+  productName: 'Wähle ein Etikett',
+  productDescription: ['An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.', 'Der Kaschmiranteil dient als Beispiel für die Rechnung.'],
+  systemState: ['Ausgangsansicht · Knoten antippen', 'Reaktion im Beispiel · Knoten antippen'],
+  demandEmpty: 'Etikett wählen',
+  scanError: ['Gib einen Testbarcode ein.', 'Barcode unbekannt. Prüfe den Testcode oder wähle ein Etikett.']
+};
+
+function formatQuantity(quantity) {
+  return number.format(quantity) + (quantity === 1 ? ' Kauf' : ' Käufe');
+}
+
+function reserveCopy(id, variants) {
+  const target = byId(id);
+  for (const value of variants) {
+    const placeholder = target.cloneNode(false);
+    for (const attr of ['id', 'aria-live', 'role', 'for']) placeholder.removeAttribute(attr);
+    placeholder.textContent = value;
+    placeholder.dataset.layoutCopy = '';
+    placeholder.setAttribute('aria-hidden', 'true');
+    target.parentElement.append(placeholder);
+  }
+}
+
+reserveCopy('product-kicker', copy.kicker);
+reserveCopy('product-name', [copy.productName, ...Object.values(products).map(item => item.name)]);
+reserveCopy('product-description', copy.productDescription);
+reserveCopy('system-state', copy.systemState);
+reserveCopy('node-title', factors.map(item => item.title));
+reserveCopy('node-info', factors.map(item => item.text));
+reserveCopy('material-text', Object.values(materials));
+reserveCopy('people', [copy.demandEmpty, ...quantities.map(formatQuantity)]);
+reserveCopy('scan-status', copy.scanError);
+
 function render() {
   const slider = byId('demand');
   const quantity = quantities[Number(slider.value)];
@@ -245,17 +296,18 @@ function render() {
   const total = current ? current.grams * quantity : 0;
   const intensity = Math.min(1, Math.log10(1 + total / 900) / 3.2);
   slider.disabled = !current;
-  slider.setAttribute('aria-valuetext', number.format(quantity) + (quantity === 1 ? ' Kauf' : ' Käufe'));
-  byId('people').textContent = current ? slider.getAttribute('aria-valuetext') : 'Etikett wählen';
+  const demandLabel = formatQuantity(quantity);
+  slider.setAttribute('aria-valuetext', demandLabel);
+  byId('people').textContent = current ? demandLabel : copy.demandEmpty;
   byId('readout').hidden = !current;
   byId('product-profile').hidden = product !== 'pullover';
-  byId('product-kicker').textContent = current ? 'Scan erkannt · Beispieldaten' : 'Bereit zum Scannen';
-  byId('product-name').textContent = current ? current.name : 'Wähle ein Etikett';
+  byId('product-kicker').textContent = copy.kicker[Number(Boolean(current))];
+  byId('product-name').textContent = current ? current.name : copy.productName;
   byId('product-description').hidden = product === 'pullover';
-  byId('product-description').textContent = current ? 'Der Kaschmiranteil dient als Beispiel für die Rechnung.' : 'An der Station hältst du den Barcode vor den Scanner. Hier tippst du auf eines der Kleidungsstücke.';
+  byId('product-description').textContent = copy.productDescription[Number(Boolean(current))];
   byId('fiber-piece').textContent = current ? number.format(current.grams) + ' g' : '';
   byId('fiber-total').textContent = total >= 1000 ? number.format(total / 1000) + ' kg' : number.format(total) + ' g';
-  byId('system-state').textContent = current ? 'Reaktion im Beispiel · Knoten antippen' : 'Ausgangsansicht · Knoten antippen';
+  byId('system-state').textContent = copy.systemState[Number(Boolean(current))];
 
   for (const tag of document.querySelectorAll('.tag')) tag.setAttribute('aria-pressed',String(tag.dataset.product === product));
   for (const item of factors) {
@@ -301,7 +353,7 @@ byId('scan-form').addEventListener('submit',event => {
   const code = field.value.trim();
   const match = Object.keys(products).find(id => products[id].code === code);
   if (!match) {
-    byId('scan-status').textContent = code ? 'Barcode unbekannt. Prüfe den Testcode oder wähle ein Etikett.' : 'Gib einen Testbarcode ein.';
+    byId('scan-status').textContent = copy.scanError[Number(Boolean(code))];
     field.select();
     return;
   }
@@ -317,7 +369,7 @@ byId('reset').addEventListener('click',() => {
   byId('code').value = '';
   byId('scan-status').textContent = '';
   render();
-  document.querySelector('.tag').focus();
+  document.querySelector('.tag').focus({preventScroll:true});
 });
 render();
 </script>
