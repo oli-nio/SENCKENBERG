@@ -308,60 +308,26 @@ UNT)-1;
   };
 
 
-  // ------------------------------------------------------------
-  // v9.4.2 iPad single-file transport:
-  // the MP4 is embedded as Base64 chunks and reconstructed into a Blob URL.
-  // No sibling files, no fetch(), no network required.
-  // ------------------------------------------------------------
-  const __IPAD_VIDEO_PARTS = ["video/part-00.b64", "video/part-01.b64", "video/part-02.b64", "video/part-03.b64", "video/part-04.b64", "video/part-05.b64", "video/part-06.b64", "video/part-07.b64", "video/part-08.b64", "video/part-09.b64", "video/part-10.b64", "video/part-11.b64", "video/part-12.b64", "video/part-13.b64", "video/part-14.b64", "video/part-15.b64", "video/part-16.b64", "video/part-17.b64", "video/part-18.b64", "video/part-19.b64", "video/part-20.b64"];
-
-  async function __initEmbeddedVideo(){
-    try{
-      const parts=[];
-      let pending="";
-      const appendDecoded=encoded=>{
-        const bin=atob(encoded);
-        const bytes=new Uint8Array(bin.length);
-        for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-        parts.push(bytes);
-      };
-      for(const url of __IPAD_VIDEO_PARTS){
-        const response=await fetch(url,{cache:"force-cache"});
-        if(!response.ok) throw new Error(`Video part failed: ${url} ${response.status}`);
-        pending+=(await response.text()).trim();
-        // Transfer files can split individually padded blocks at any position.
-        for(let padding=pending.indexOf("=");padding!==-1;padding=pending.indexOf("=")){
-          const end=Math.ceil((padding+1)/4)*4;
-          if(pending.length<end) break;
-          appendDecoded(pending.slice(0,end));
-          pending=pending.slice(end);
-        }
+  function initWinterVideo(){
+    const resumeOnFirstGesture=()=>{
+      if(video.paused && video.readyState>=2){
+        video.play().catch(()=>{});
       }
-      if(pending) appendDecoded(pending);
-      const blob=new Blob(parts,{type:"video/mp4"});
-      const objectUrl=URL.createObjectURL(blob);
-      video.src=objectUrl;
-      video.load();
-
-      const resumeOnFirstGesture=()=>{
-        if(video.paused && video.readyState>=2){
-          video.play().catch(()=>{});
-        }
-      };
-      document.addEventListener("pointerdown",resumeOnFirstGesture,{once:true,capture:true});
-      document.addEventListener("touchstart",resumeOnFirstGesture,{once:true,capture:true,passive:true});
-      window.addEventListener("beforeunload",()=>URL.revokeObjectURL(objectUrl),{once:true});
+    };
+    document.addEventListener("pointerdown",resumeOnFirstGesture,{once:true,capture:true,passive:true});
+    document.addEventListener("touchstart",resumeOnFirstGesture,{once:true,capture:true,passive:true});
+    video.addEventListener("loadeddata",()=>{
       stage.dataset.embeddedVideoReady="1";
-    }catch(err){
-      console.error("Hosted video init failed",err);
+    },{once:true});
+    video.addEventListener("error",()=>{
       errorBox.textContent="Video konnte nicht geladen werden.";
       errorBox.classList.add("show");
-    }
+    },{once:true});
+    video.src="./dzud-winter-2023-24-1080p.mp4";
+    video.load();
   }
 
-  __initEmbeddedVideo();
-
-
+  initWinterVideo();
 
   loadData();
 })();
